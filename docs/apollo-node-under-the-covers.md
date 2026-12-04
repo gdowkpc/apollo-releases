@@ -42,7 +42,7 @@ A **local observation** is a saved piece of evidence. The runtime applies eviden
 
 **Signal History** in Build 440 presents retained local observations by frequency or individual hit. It supports time, band, signal strength, and tone filtering, plus a filtered CSV export. This view works with Public Reporting off. A detection may appear in Signals Now before it becomes a saved observation, so the two views can show different counts.
 
-In the 440.000 MHz example, the card showed that the event was awaiting a covered revisit. The screenshot did not establish why no decisive revisit was recorded. The proposed change expires a waiting detection 15 minutes after the last observation of that signal. It creates no carrier-down measurement or report and leaves previously saved history intact. This change is tracked separately from Build 440. [Signals Now expiry PR](https://github.com/gdowkpc/apollo/pull/1134)
+In Build 440, a detection can stay in Signals Now indefinitely if Apollo has no later observation that confirms whether the signal is still present. The proposed change expires a waiting detection 15 minutes after the last observation of that signal. It creates no carrier-down measurement or report and leaves previously saved history intact. This change is tracked separately from Build 440. [Signals Now expiry PR](https://github.com/gdowkpc/apollo/pull/1134)
 
 ## 5. What happens when Public Reporting is enabled
 
@@ -70,7 +70,7 @@ Audio evidence takes a separate path. It has its own opt-in, protected policy, r
 | Why is delivery held? | Reporting card and `GET /api/receiver-health` | Check the effective grant, receiver verification, authority refresh failure, reporting hold, queue depth, and last send outcome together. |
 | Did RepeaterBook receive it? | Last successful delivery and server evidence review | Match a specific accepted observation by node and time. Check the map separately for visibility. |
 
-The dashboard and Signal History use data from the local runtime. A tool such as Mike’s signal logger can read the same API while Apollo continues to control the radio. Flutter is a separate presentation layer in the broader project. Its available screens depend on the app and the node contract it connects to. The Mint `.deb` in this overview installs the local web dashboard.
+The dashboard and Signal History use data from the local runtime. An external signal logger can read the same API while Apollo continues to control the radio. Flutter is a separate presentation layer in the broader project. Its available screens depend on the app and the node contract it connects to. The Mint `.deb` in this overview installs the local web dashboard.
 
 ## Source references
 
