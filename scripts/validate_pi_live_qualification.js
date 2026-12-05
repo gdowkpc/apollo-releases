@@ -1,6 +1,7 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const {validateBridgeRepository} = require("./validate_pi_bridge_compatibility");
+const {validateDashboardUpdate} = require("./validate_pi_dashboard_application_update");
 const ROOT = path.resolve(__dirname, "..");
 const DOMAIN = Buffer.from("apollo-pi-live-qualification-v1\n", "utf8");
 const ONBOARDING_DOMAIN = Buffer.from("apollo-pi-onboarding-qualification-v1\n", "utf8");
@@ -186,7 +187,8 @@ function validateRepository(root = ROOT) {
       || bridges.some(v=>v.record.release.build===stable.build && v.record.release.source_commit===stable.source_commit
         && v.record.release.application_sha256===stable.sha256 && v.record.release.version===stable.version
         && v.record.minimum_updater_version===stable.minimum_pi_updater_version)
-      || exactBuild443UpdateOnlyException(stable, root), "stable_requires_matching_qualified_installer");
+      || exactBuild443UpdateOnlyException(stable, root)
+      || validateDashboardUpdate(root, stable, policy), "stable_requires_matching_qualified_installer");
   }
   return {records: validated.length, signed: validated.filter(v => !v.held).length};
 }

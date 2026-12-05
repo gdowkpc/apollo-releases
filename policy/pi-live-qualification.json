@@ -4,6 +4,7 @@
     "live_rf",
     "installer_onboarding",
     "dashboard_bridge_compatibility",
+    "dashboard_application_update",
     "installer_maintenance",
     "fresh_install"
   ],
