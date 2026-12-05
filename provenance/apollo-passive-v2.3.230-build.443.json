@@ -1,0 +1,34 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.230-build.443",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "82ea6e67bdece80f55c67b7971581f13c8c363eb"
+  },
+  "release": {
+    "version": "2.3.230",
+    "build": 443,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.230-build.443-linux-arm64.zip",
+    "byte_size": 25404275,
+    "sha256": "10480569dffcf0f5d3d7962819829c68bd302cac099ebf76e632eb9174f89699",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Scope: exact application package and owned registered Pi bench only. Native ARM64 tests, package Signal History and CSV smoke, and signed Build 428 to 443 upgrade passed; verified sweep progression and authenticated check-in after reboot.",
+      "Signed owned-bench authority: https://github.com/gdowkpc/apollo/actions/runs/47461800036. Build 429 packaged dashboard handoff passed with simulated updater commands. Physical Build 429 dashboard upgrade, rollback, fresh install and live RF reporting are unverified.",
+      "Stable discovery requires the owner-authorized update-only exception in qualifications/pi-build443-update-only-owner-exception.json. The public fresh installer remains Build 429."
+    ]
+  }
+}
