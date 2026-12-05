@@ -1,0 +1,37 @@
+{
+  "schema_version": "apollo-pi-update-only-owner-exception-v1",
+  "scope": "existing-pi-dashboard-update-only",
+  "installer_build": 429,
+  "owner_authorized": "2026-12-04",
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.120",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.230",
+    "build": 443,
+    "source_commit": "82ea6e67bdece80f55c67b7971581f13c8c363eb",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.230-build.443",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.230-build.443/ApolloPassiveReceive-2.3.230-build.443-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.230-build.443-linux-arm64.zip",
+    "byte_size": 25404275,
+    "sha256": "10480569dffcf0f5d3d7962819829c68bd302cac099ebf76e632eb9174f89699",
+    "short_release_notes": "Adds Signal History and CSV export. Update only. The Build 429 dashboard upgrade and rollback remain unverified on hardware."
+  },
+  "evidence": {
+    "owned_pi_private_upgrade": {
+      "predecessor_build": 428,
+      "target_build": 443,
+      "rollback_tested": false,
+      "reboot_and_server_checkin": true,
+      "signal_history_and_csv": true
+    },
+    "build429_dashboard": {
+      "packaged_fixture_passed": true,
+      "physical_upgrade_tested": false,
+      "physical_rollback_tested": false
+    },
+    "fresh_install_tested": false
+  }
+}

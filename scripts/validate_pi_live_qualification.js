@@ -164,6 +164,13 @@ function validateRecord(record, relative, root, policy) {
   return {held: false, record, scope: onboarding ? "installer_onboarding" : "live_rf"};
 }
 function stableInstallerEligible(v) { return !v.held && ["live_rf", "installer_onboarding", "installer_maintenance", "owner_release_exception"].includes(v.scope); }
+function exactBuild443UpdateOnlyException(stable, root) {
+  if (stable.build !== 443) return false;
+  const record = read(root, "qualifications/pi-build443-update-only-owner-exception.json").toString("utf8").replace(/\r\n/g, "\n");
+  requireGate(hash(record) === "872b2dad7a659c09b22e6f9d1c9d8432886dad3ea07e3173b0aa588b2d019aca", "build443_update_only_exception_changed");
+  const { published_at: _publishedAt, ...target } = stable;
+  return fingerprint(target) === fingerprint(JSON.parse(record).target);
+}
 function validateRepository(root = ROOT) {
   const policy = JSON.parse(read(root,"policy/pi-live-qualification.json"));
   requireGate(policy.required_lab_role === "owned-rtl-bench" && Object.keys(policy.trusted_keys || {}).length > 0, "trust_policy");
@@ -178,7 +185,8 @@ function validateRepository(root = ROOT) {
       && v.record.target?.version === stable.version && v.record.updater?.version === stable.minimum_pi_updater_version)
       || bridges.some(v=>v.record.release.build===stable.build && v.record.release.source_commit===stable.source_commit
         && v.record.release.application_sha256===stable.sha256 && v.record.release.version===stable.version
-        && v.record.minimum_updater_version===stable.minimum_pi_updater_version), "stable_requires_matching_qualified_installer");
+        && v.record.minimum_updater_version===stable.minimum_pi_updater_version)
+      || exactBuild443UpdateOnlyException(stable, root), "stable_requires_matching_qualified_installer");
   }
   return {records: validated.length, signed: validated.filter(v => !v.held).length};
 }
