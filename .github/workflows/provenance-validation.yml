@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -25,4 +27,8 @@ jobs:
       - run: python3 -B -m unittest discover -s tests -p 'pi_installer_maintenance_compare_test.py'
       - run: node --test tests/pi_bridge_compatibility_proposal.test.js tests/pi_bridge_repository.test.js tests/pi_updater_inventory_collector.test.js
       - run: node --test tests/pi_bridge_v2.test.js tests/pi_dashboard_delivery_probe.test.js
+      - run: node --test tests/pi_dashboard_application_update.test.js
       - run: node scripts/validate_pi_live_qualification.js
+      - name: Verify the dashboard update starts from the public predecessor
+        if: github.event_name == 'pull_request'
+        run: git show HEAD^1:stable/apollo-passive-receive-linux-arm64.json | node scripts/validate_pi_dashboard_application_update.js
