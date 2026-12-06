@@ -1,0 +1,34 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.244-build.457",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "907373c631f4d7f1ddad60a13c6f4c50f89a1060"
+  },
+  "release": {
+    "version": "2.3.244",
+    "build": 457,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.244-build.457-linux-arm64.zip",
+    "byte_size": 25414707,
+    "sha256": "a5ffe3fa43738d6eb6389409b46c6aacfd5a18aee5e2b87f9e05b3fcd1c4279e",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Owned RTL-SDR Pi, Build 443 to exact Build 457: dashboard completion, physical reboot with authenticated check-in, controlled activation rollback to Build 443 and resumed scanning. Both trials used the documented root-owned dashboard status-directory prerequisite.",
+      "qualifications/apollo-passive-v2.3.244-build.457.dashboard-update.json",
+      "docs/pi-build457-managed-update.md"
+    ]
+  }
+}
