@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const {validateBridgeRepository} = require("./validate_pi_bridge_compatibility");
-const {validateDashboardUpdate} = require("./validate_pi_dashboard_application_update");
+const {validateDashboardUpdate, dashboardReplacementRecord} = require("./validate_pi_dashboard_application_update");
 const ROOT = path.resolve(__dirname, "..");
 const DOMAIN = Buffer.from("apollo-pi-live-qualification-v1\n", "utf8");
 const ONBOARDING_DOMAIN = Buffer.from("apollo-pi-onboarding-qualification-v1\n", "utf8");
@@ -127,22 +127,6 @@ function expectedRelease(record) {
   return {version: record.target?.version, build: record.target?.build, source_commit: record.target?.source_commit,
     application_sha256: record.target?.sha256, updater_version: record.updater?.version, updater_sha256: updater?.sha256,
     installer_sha256: record.installer?.sha256, installer_bytes: record.installer?.bytes};
-}
-function dashboardReplacementRecord(record, relative, root) {
-  // Build 443 reads the legacy v3 wire format when replacing its updater. The
-  // published ZIP contains the three signed payload files only.
-  const expectedPath = "installers/apollo-pi-installer-v2.3.244-build.457-updater.1.0.129.json";
-  const exactRecordSha = "a46892c2ef882648180c63ec83cfd4564b950a6cf67ec227f4b88ab731ae802d";
-  const normalizedHash = file => hash(read(root, file).toString("utf8").replace(/\r\n/g, "\n"));
-  requireGate(relative === expectedPath && normalizedHash(relative) === exactRecordSha
-    && record.schema_version === "apollo-pi-installer-distribution-v3" && record.publication_status === "qualified",
-  "dashboard_replacement_record");
-  const evidence = record.dashboard_qualification;
-  requireGate(normalizedHash(evidence.path) === evidence.sha256, "dashboard_replacement_evidence");
-  const p = JSON.parse(read(root, `provenance/apollo-passive-v${record.target.version}-build.${record.target.build}.json`));
-  requireGate(p.source.commit === record.target.source_commit && p.package.sha256 === record.target.sha256,
-    "dashboard_replacement_application_provenance");
-  return {held: false, record, scope: "dashboard_updater_replacement"};
 }
 function validateRecord(record, relative, root, policy) {
   if (record.qualification_scope === "dashboard_updater_replacement")
