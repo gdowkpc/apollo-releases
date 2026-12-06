@@ -1,17 +1,17 @@
 {
   "schema_version": "apollo-stable-release-v2",
-  "minimum_pi_updater_version": "1.0.120",
+  "minimum_pi_updater_version": "1.0.129",
   "product_id": "apollo-passive-receive",
   "platform": "linux",
   "architecture": "arm64",
-  "version": "2.3.230",
-  "build": 443,
-  "source_commit": "82ea6e67bdece80f55c67b7971581f13c8c363eb",
-  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.230-build.443",
-  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.230-build.443/ApolloPassiveReceive-2.3.230-build.443-linux-arm64.zip",
-  "artifact_filename": "ApolloPassiveReceive-2.3.230-build.443-linux-arm64.zip",
-  "byte_size": 25404275,
-  "sha256": "10480569dffcf0f5d3d7962819829c68bd302cac099ebf76e632eb9174f89699",
-  "short_release_notes": "Adds Signal History and CSV export. Update only. The Build 429 dashboard upgrade and rollback remain unverified on hardware.",
-  "published_at": "2026-12-05T02:22:00Z"
+  "version": "2.3.244",
+  "build": 457,
+  "source_commit": "907373c631f4d7f1ddad60a13c6f4c50f89a1060",
+  "published_at": "2026-12-06T02:21:06Z",
+  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.244-build.457",
+  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.244-build.457/ApolloPassiveReceive-2.3.244-build.457-linux-arm64.zip",
+  "artifact_filename": "ApolloPassiveReceive-2.3.244-build.457-linux-arm64.zip",
+  "byte_size": 25414707,
+  "sha256": "a5ffe3fa43738d6eb6389409b46c6aacfd5a18aee5e2b87f9e05b3fcd1c4279e",
+  "short_release_notes": "Adds local listening holds with automatic and manual scan resume. The dashboard automatically installs signed Pi updater 1.0.129 when needed."
 }

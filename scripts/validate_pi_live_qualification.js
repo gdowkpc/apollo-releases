@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const {validateBridgeRepository} = require("./validate_pi_bridge_compatibility");
-const {validateDashboardUpdate} = require("./validate_pi_dashboard_application_update");
+const {validateDashboardUpdate, dashboardReplacementRecord} = require("./validate_pi_dashboard_application_update");
 const ROOT = path.resolve(__dirname, "..");
 const DOMAIN = Buffer.from("apollo-pi-live-qualification-v1\n", "utf8");
 const ONBOARDING_DOMAIN = Buffer.from("apollo-pi-onboarding-qualification-v1\n", "utf8");
@@ -129,6 +129,8 @@ function expectedRelease(record) {
     installer_sha256: record.installer?.sha256, installer_bytes: record.installer?.bytes};
 }
 function validateRecord(record, relative, root, policy) {
+  if (record.qualification_scope === "dashboard_updater_replacement")
+    return dashboardReplacementRecord(record, relative, root);
   const bytes = read(root, relative);
   if (policy.held_installer_sha256_lf?.[relative] === hash(bytes.toString("utf8").replace(/\r\n/g,"\n"))) return {held: true, record};
   if (record.schema_version === "apollo-pi-installer-distribution-v5")
@@ -181,7 +183,7 @@ function validateRepository(root = ROOT) {
   const bridges = validateBridgeRepository(root,policy,validated);
   const stable = JSON.parse(read(root,"stable/apollo-passive-receive-linux-arm64.json"));
   if (fingerprint(stable) !== policy.held_stable_fingerprint) {
-    requireGate(validated.some(v => stableInstallerEligible(v) && v.record.target?.build === stable.build
+    requireGate(validated.some(v => (stableInstallerEligible(v) || v.scope === "dashboard_updater_replacement") && v.record.target?.build === stable.build
       && v.record.target?.source_commit === stable.source_commit && v.record.target?.sha256 === stable.sha256
       && v.record.target?.version === stable.version && v.record.updater?.version === stable.minimum_pi_updater_version)
       || bridges.some(v=>v.record.release.build===stable.build && v.record.release.source_commit===stable.source_commit

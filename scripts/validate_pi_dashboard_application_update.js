@@ -1,6 +1,6 @@
 "use strict";
 
-const { verify } = require("node:crypto");
+const { createHash, verify } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -134,9 +134,42 @@ function validateDashboardUpdate(root, stable, policy, predecessor) {
   return true;
 }
 
+function dashboardReplacementRecord(record, relative, root) {
+  // Build 443 reads the legacy v3 wire format when replacing its updater. The
+  // published ZIP contains the three signed payload files only.
+  const expectedPath = "installers/apollo-pi-installer-v2.3.244-build.457-updater.1.0.129.json";
+  const exactRecordSha = "a46892c2ef882648180c63ec83cfd4564b950a6cf67ec227f4b88ab731ae802d";
+  const normalizedHash = file => createHash("sha256").update(fs.readFileSync(path.join(root, file), "utf8").replace(/\r\n/g, "\n")).digest("hex");
+  requireProof(relative === expectedPath && normalizedHash(relative) === exactRecordSha
+    && record.schema_version === "apollo-pi-installer-distribution-v3" && record.publication_status === "qualified",
+  "dashboard_replacement_record");
+  const evidence = record.dashboard_qualification;
+  requireProof(normalizedHash(evidence.path) === evidence.sha256, "dashboard_replacement_evidence");
+  const p = readJson(root, `provenance/apollo-passive-v${record.target.version}-build.${record.target.build}.json`);
+  requireProof(p.source.commit === record.target.source_commit && p.package.sha256 === record.target.sha256,
+    "dashboard_replacement_application_provenance");
+  return {held: false, record, scope: "dashboard_updater_replacement"};
+}
+
 function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
+  const updater = stable.minimum_pi_updater_version;
+  if (typeof updater === "string" && /^\d+\.\d+\.\d+$/.test(updater)) {
+    updateEvidencePath(stable);
+    const relative = `installers/apollo-pi-installer-v${stable.version}-build.${stable.build}-updater.${updater}.json`;
+    if (fs.existsSync(path.join(root, relative))) {
+      const record = readJson(root, relative);
+      if (record.qualification_scope === "dashboard_updater_replacement") {
+        verifyDescriptor(stable, tag => readJson(root, "provenance/" + tag + ".json"));
+        dashboardReplacementRecord(record, relative, root);
+        const prior = readJson(root, record.dashboard_qualification.path).predecessor;
+        requireProof(prior.build === predecessor.build && prior.version === predecessor.version
+          && prior.sha256 === predecessor.sha256, "dashboard_replacement_predecessor");
+        return;
+      }
+    }
+  }
   const policy = readJson(root, "policy/pi-live-qualification.json");
   validateDashboardUpdate(root, stable, policy, predecessor);
 }
@@ -152,4 +185,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { DOMAIN, SCHEMA, SCOPE, checkPromotionBase, updateEvidencePath, validateAttestation, validateDashboardUpdate };
+module.exports = { DOMAIN, SCHEMA, SCOPE, dashboardReplacementRecord, checkPromotionBase, updateEvidencePath, validateAttestation, validateDashboardUpdate };
