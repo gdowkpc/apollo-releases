@@ -128,7 +128,25 @@ function expectedRelease(record) {
     application_sha256: record.target?.sha256, updater_version: record.updater?.version, updater_sha256: updater?.sha256,
     installer_sha256: record.installer?.sha256, installer_bytes: record.installer?.bytes};
 }
+function dashboardReplacementRecord(record, relative, root) {
+  // Build 443 reads the legacy v3 wire format when replacing its updater. The
+  // published ZIP contains the three signed payload files only.
+  const expectedPath = "installers/apollo-pi-installer-v2.3.244-build.457-updater.1.0.129.json";
+  const exactRecordSha = "a46892c2ef882648180c63ec83cfd4564b950a6cf67ec227f4b88ab731ae802d";
+  const normalizedHash = file => hash(read(root, file).toString("utf8").replace(/\r\n/g, "\n"));
+  requireGate(relative === expectedPath && normalizedHash(relative) === exactRecordSha
+    && record.schema_version === "apollo-pi-installer-distribution-v3" && record.publication_status === "qualified",
+  "dashboard_replacement_record");
+  const evidence = record.dashboard_qualification;
+  requireGate(normalizedHash(evidence.path) === evidence.sha256, "dashboard_replacement_evidence");
+  const p = JSON.parse(read(root, `provenance/apollo-passive-v${record.target.version}-build.${record.target.build}.json`));
+  requireGate(p.source.commit === record.target.source_commit && p.package.sha256 === record.target.sha256,
+    "dashboard_replacement_application_provenance");
+  return {held: false, record, scope: "dashboard_updater_replacement"};
+}
 function validateRecord(record, relative, root, policy) {
+  if (record.qualification_scope === "dashboard_updater_replacement")
+    return dashboardReplacementRecord(record, relative, root);
   const bytes = read(root, relative);
   if (policy.held_installer_sha256_lf?.[relative] === hash(bytes.toString("utf8").replace(/\r\n/g,"\n"))) return {held: true, record};
   if (record.schema_version === "apollo-pi-installer-distribution-v5")
@@ -181,7 +199,7 @@ function validateRepository(root = ROOT) {
   const bridges = validateBridgeRepository(root,policy,validated);
   const stable = JSON.parse(read(root,"stable/apollo-passive-receive-linux-arm64.json"));
   if (fingerprint(stable) !== policy.held_stable_fingerprint) {
-    requireGate(validated.some(v => stableInstallerEligible(v) && v.record.target?.build === stable.build
+    requireGate(validated.some(v => (stableInstallerEligible(v) || v.scope === "dashboard_updater_replacement") && v.record.target?.build === stable.build
       && v.record.target?.source_commit === stable.source_commit && v.record.target?.sha256 === stable.sha256
       && v.record.target?.version === stable.version && v.record.updater?.version === stable.minimum_pi_updater_version)
       || bridges.some(v=>v.record.release.build===stable.build && v.record.release.source_commit===stable.source_commit

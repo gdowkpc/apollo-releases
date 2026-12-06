@@ -1,0 +1,59 @@
+{
+  "schema_version": "apollo-pi-dashboard-updater-replacement-v1",
+  "scope": "existing_nodes_only",
+  "predecessor": {
+    "build": 443,
+    "version": "2.3.230",
+    "sha256": "10480569dffcf0f5d3d7962819829c68bd302cac099ebf76e632eb9174f89699",
+    "bench_updater_version": "1.0.126"
+  },
+  "target": {
+    "build": 457,
+    "version": "2.3.244",
+    "source_commit": "907373c631f4d7f1ddad60a13c6f4c50f89a1060",
+    "sha256": "a5ffe3fa43738d6eb6389409b46c6aacfd5a18aee5e2b87f9e05b3fcd1c4279e"
+  },
+  "updater": {
+    "version": "1.0.129",
+    "signed_candidate_run": "47670179518",
+    "signed_candidate_manifest_sha256": "fbecfebf83da76472c90875628f4740b0434595dcd266fcf76873f503fa08b74",
+    "assets": {
+      "ApolloUniversalPiUpdater-1.0.129-linux-arm64.zip": {
+        "sha256": "f34f8c5ff38cd1cb52b068b99c10540c20c5aa9e0fd65fd7af7b2d03580fb364",
+        "bytes": 332192
+      },
+      "ApolloUniversalPiUpdater-1.0.129.authority.json": {
+        "sha256": "f97136873e1cbcfed3b62e2256e6bcc485f630029be031a646e52701c12abdc6",
+        "bytes": 1171
+      },
+      "ApolloUniversalPiUpdater-1.0.129.controller-capsule.json": {
+        "sha256": "2f87accb2364e93daeddf72028b62fa264d599788d390a0e25c6eaddc4b2d582",
+        "bytes": 6657
+      }
+    }
+  },
+  "bundle": {
+    "bench_archive_sha256": "12841bd079836c30e6d60371c23d17575d00d330498604a688116439608ff00a",
+    "public_archive_sha256": "79682c3ac14a817876cf147a174d3246e5f2be2a38f03ccca1ce04a0193bffc5",
+    "identical_updater_payloads": true,
+    "public_contains_installer_launcher": false
+  },
+  "verification": {
+    "lab_role": "owned-rtl-bench",
+    "owner_dashboard_completed": true,
+    "manual_permissions_fix": false,
+    "physical_reboot": true,
+    "authenticated_checkin_utc": "2026-12-06T16:57:28Z",
+    "forced_activation_restored_build": 443,
+    "retained_state_and_history": true
+  },
+  "evidence_sha256": {
+    "success-dashboard.jsonl": "dd96bd5a3d9019fda8cd29750e4e30d65e4eb26224a5a514147f08d011d9bea5",
+    "success-worker-evidence.jsonl": "bde960858a3d19ac16319988ef8bb51e21c3babe669b800e2911f23dabf4e3d2",
+    "reboot-checkin.json": "e35770c1a7bf5bdf31df4ed10c06d25bc36e5d73c7492bc61ee616f2ec7942a8",
+    "reboot-kernel-boot.sha256": "afb5d2f245c684e92ff10d911981ac6935fa95b6548fe0d575bb9b6323873e98",
+    "ROLLBACK-VERIFICATION.txt": "6059010b8580c0c5aaaa83e111785b387fc28d14e1e251ec3f8b6e494954ee23",
+    "rollback-worker-evidence.jsonl": "1e28fde9c49a46ca7e3f7ab8339754dcfd824ce526579996afacb5b9e15761a2",
+    "forced-activation-457.log": "82712dba3a793b5dc2f6ad90034ab2eab0ae69c3cd0617b9f7fadc1a3265f81c"
+  }
+}

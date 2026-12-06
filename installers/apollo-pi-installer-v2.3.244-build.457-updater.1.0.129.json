@@ -1,0 +1,38 @@
+{
+  "schema_version": "apollo-pi-installer-distribution-v3",
+  "publication_status": "qualified",
+  "qualification_scope": "dashboard_updater_replacement",
+  "release_tag": "apollo-pi-installer-v2.3.244-build.457-updater.1.0.129",
+  "target": {
+    "build": 457,
+    "version": "2.3.244",
+    "source_commit": "907373c631f4d7f1ddad60a13c6f4c50f89a1060",
+    "sha256": "a5ffe3fa43738d6eb6389409b46c6aacfd5a18aee5e2b87f9e05b3fcd1c4279e"
+  },
+  "updater": {
+    "version": "1.0.129",
+    "unchanged_asset_hashes": {
+      "ApolloUniversalPiUpdater-1.0.129-linux-arm64.zip": {
+        "sha256": "f34f8c5ff38cd1cb52b068b99c10540c20c5aa9e0fd65fd7af7b2d03580fb364",
+        "bytes": 332192
+      },
+      "ApolloUniversalPiUpdater-1.0.129.authority.json": {
+        "sha256": "f97136873e1cbcfed3b62e2256e6bcc485f630029be031a646e52701c12abdc6",
+        "bytes": 1171
+      },
+      "ApolloUniversalPiUpdater-1.0.129.controller-capsule.json": {
+        "sha256": "2f87accb2364e93daeddf72028b62fa264d599788d390a0e25c6eaddc4b2d582",
+        "bytes": 6657
+      }
+    }
+  },
+  "installer": {
+    "filename": "Apollo-Pi-Installer-2.3.244-build.457-updater.1.0.129-linux-arm64.zip",
+    "bytes": 329510,
+    "sha256": "79682c3ac14a817876cf147a174d3246e5f2be2a38f03ccca1ce04a0193bffc5"
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-pi-installer-v2.3.244-build.457-updater.1.0.129.dashboard-replacement.json",
+    "sha256": "6ef2ba83b1ff40e1f417d87cee7f87d819e283b4c8ea573f2862f4609ecb352a"
+  }
+}
