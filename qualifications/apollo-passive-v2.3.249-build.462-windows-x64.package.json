@@ -1,0 +1,49 @@
+{
+  "schema_version": "apollo-windows-stable-qualification-review-v1",
+  "version": "2.3.249",
+  "build": 462,
+  "source_commit": "567523200c46267e56c0252d60abd4ba2390b4ed",
+  "channel": "stable",
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.249-build.462-windows-x64.zip",
+    "sha256": "838cdcb64da2b52ea9bb292bdcbd89897efd8e3d35ff68d886c60de79a6b7a68",
+    "bytes": 53146595,
+    "principal_sha256": "8b1ecad3adca14363c794567556b4f31cfc52ef43667b3d7b0aa9ce7c785c824",
+    "architecture": "x64",
+    "inventory_files": 132,
+    "inventory_sha256": "653f382cda994617d179248a642f3e96b110c70f223bef3f60554cfe58dd2c15"
+  },
+  "qualification": {
+    "exact_inventory": true,
+    "extraction_byte_for_byte": true,
+    "embedded_identity_and_provenance": true,
+    "rtl_runtime_verified": true,
+    "installer_compiler_version": "6.7.3",
+    "reproducible_archive": true,
+    "owned_physical_normal_install": true,
+    "owned_physical_sampling": {
+      "four_ranges_fresh": true,
+      "all_four_ranges_advanced": true,
+      "observed_interval_ms": 1800248,
+      "additional_successful_sweeps": 254,
+      "new_sweep_failures": 0,
+      "sample_stream_stalls": 0,
+      "health_check_errors": 0,
+      "noaa_channels_passed": 7,
+      "live_observation_and_audio_delivery": true
+    },
+    "office_pc_usb_policy": "Existing device-scoped RTL-SDR USB stability policy, applied with a backup before the passing retest",
+    "signal_history_layout_sha256": "20f56281633714e16b431df6fcca15c6c47a91c9b14ac8e9e18f67fdc0b08070"
+  },
+  "limits": [
+    "An initial soak reproduced an RTL-SDR capture stall. Automatic recovery restored scanning. The subsequent 30-minute soak used the existing device-specific USB stability policy. The initiating cause remains unconfirmed.",
+    "This record covers the Windows x64 archive and an owned RTL-SDR Blog V4 receiver."
+  ],
+  "source_integration": {
+    "pull_request": 1164,
+    "merge_commit": "8ec57411af7b42c0b9a73e4110df06e3717216f7",
+    "head_commit": "deb3168fa4a874109bc9f0b9f127bfb04226a25d",
+    "required_checks_passed": 9,
+    "frozen_source_is_ancestor": true
+  }
+}
