@@ -1,0 +1,34 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.267-build.480",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "80a92d19543a450ff01a1a5cf3ddaba52f0584e9"
+  },
+  "release": {
+    "version": "2.3.267",
+    "build": 480,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.267-build.480-linux-arm64.zip",
+    "byte_size": 25443572,
+    "sha256": "778edf544affb2153340b4f3d2da66d8f4cc6e839946d16591f19ae4ab3508f6",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source CI passed and local listening was fixed in https://github.com/gdowkpc/apollo/pull/1199",
+      "The exact ARM64 archive passed a 60-second hold on 146.790 MHz and completed a full five-window RTL scan cycle afterward with reporting disabled.",
+      "Exact Build 480 archive passed physical ARM64 target-state convergence with production updater 1.0.129, packaged receiver runtime checks, and native KA9Q streaming through the embedded application. https://github.com/gdowkpc/apollo/actions/runs/49133401746"
+    ]
+  }
+}
