@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.263-build.476",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "e561688a9742a0546f1ed74a2b3e919d8b6b1eb9"
+  },
+  "release": {
+    "version": "2.3.263",
+    "build": 476,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.263-build.476-linux-arm64.zip",
+    "byte_size": 25436174,
+    "sha256": "29e7437572209e88a1c5a715ca9d54d351cd93a9ae98e25ea44563b3219d4141",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Exact Build 476 archive passed physical ARM64 target-state, packaged KA9Q and service-user qualification (workflow 48982482420).",
+      "Exact Build 457 to 476 filesystem upgrade and rollback preserved the registered RTL fixture (workflow 49051879615).",
+      "Packaged Signal Log, fixture history and CSV export passed on apollo-builder.",
+      "qualifications/apollo-passive-v2.3.263-build.476.dashboard-update.json"
+    ]
+  }
+}
