@@ -1,0 +1,34 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.265-build.478",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "05a3f858d877cf685be62f25f9d8e59e8e0231f0"
+  },
+  "release": {
+    "version": "2.3.265",
+    "build": 478,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.265-build.478-linux-arm64.zip",
+    "byte_size": 25439826,
+    "sha256": "78d40ca368e16a68a275c403e4f28c23d2e5dc583b354868c77cd46752036efc",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Exact Build 478 ARM64 archive passed target-state convergence with production updater 1.0.129 on Apollo Builder. https://github.com/gdowkpc/apollo/actions/runs/49062795152",
+      "Packaged localhost startup, audio buffer diagnostics, Signal Log and CSV export passed. Exact-archive DMR compatibility verified.",
+      "Source release allocation https://github.com/gdowkpc/apollo/pull/1196"
+    ]
+  }
+}
