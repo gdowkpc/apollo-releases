@@ -1,0 +1,33 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.272-build.485",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "43af7c50b94c4a94510444b6111784dc383f87b0"
+  },
+  "release": {
+    "version": "2.3.272",
+    "build": 485,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.272-build.485-linux-arm64.zip",
+    "byte_size": 25461487,
+    "sha256": "a55f9ec387d295d2c88adbffc48214b285914da8e6bed64a5b193b29004326c4",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Merged Pi first-time setup fix and source regression: https://github.com/gdowkpc/apollo/pull/1209",
+      "Exact ARM64 ZIP passed packaged clean and legacy target-state convergence with updater 1.0.129 and native KA9Q streaming: https://github.com/gdowkpc/apollo/actions/runs/49202242204"
+    ]
+  }
+}
