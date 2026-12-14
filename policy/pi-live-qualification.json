@@ -52,6 +52,22 @@
       "evidence_sha256": "c2518724fd42f2c47af4d5fa2b4d21230bf8e2361f8492e09599100347feae69",
       "updater_record_path": "installers/apollo-pi-installer-v2.3.191-build.404-updater.1.0.116.json",
       "updater_record_sha256_lf": "a222722cc12e842b30565e71341f683de15495e6b1c2c69a9435d8829eaaecab"
+    },
+    "installers/apollo-pi-installer-v2.3.267-build.480-updater.1.0.129.json": {
+      "release": {
+        "version": "2.3.267",
+        "build": 480,
+        "source_commit": "80a92d19543a450ff01a1a5cf3ddaba52f0584e9",
+        "application_sha256": "778edf544affb2153340b4f3d2da66d8f4cc6e839946d16591f19ae4ab3508f6",
+        "updater_version": "1.0.129",
+        "updater_sha256": "f34f8c5ff38cd1cb52b068b99c10540c20c5aa9e0fd65fd7af7b2d03580fb364",
+        "installer_sha256": "e10a7748becde5002c9b23560c16ef6ca099d496fe36b32d3da3b3df8a5be9d0",
+        "installer_bytes": 368197
+      },
+      "launcher_source_commit": "80a92d19543a450ff01a1a5cf3ddaba52f0584e9",
+      "evidence_sha256": "b16eed5dbbf18aef890c15408c35eb21e4d4d6e65f5f5892dd8bd8178f026b79",
+      "updater_record_path": "installers/apollo-pi-installer-v2.3.244-build.457-updater.1.0.129.json",
+      "updater_record_sha256_lf": "a46892c2ef882648180c63ec83cfd4564b950a6cf67ec227f4b88ab731ae802d"
     }
   }
 }

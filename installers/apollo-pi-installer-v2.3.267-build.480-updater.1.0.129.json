@@ -1,0 +1,50 @@
+{
+  "schema_version": "apollo-pi-installer-distribution-v3",
+  "publication_status": "qualified",
+  "launcher_source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "80a92d19543a450ff01a1a5cf3ddaba52f0584e9"
+  },
+  "target": {
+    "version": "2.3.267",
+    "build": 480,
+    "source_commit": "80a92d19543a450ff01a1a5cf3ddaba52f0584e9",
+    "release_tag": "apollo-passive-v2.3.267-build.480",
+    "sha256": "778edf544affb2153340b4f3d2da66d8f4cc6e839946d16591f19ae4ab3508f6"
+  },
+  "installer": {
+    "filename": "Apollo-Pi-Installer-2.3.267-build.480-updater.1.0.129-linux-arm64.zip",
+    "bytes": 368197,
+    "sha256": "e10a7748becde5002c9b23560c16ef6ca099d496fe36b32d3da3b3df8a5be9d0"
+  },
+  "updater": {
+    "version": "1.0.129",
+    "unchanged_asset_hashes": {
+      "ApolloUniversalPiUpdater-1.0.129-linux-arm64.zip": {
+        "sha256": "f34f8c5ff38cd1cb52b068b99c10540c20c5aa9e0fd65fd7af7b2d03580fb364",
+        "bytes": 332192
+      },
+      "ApolloUniversalPiUpdater-1.0.129.authority.json": {
+        "sha256": "f97136873e1cbcfed3b62e2256e6bcc485f630029be031a646e52701c12abdc6",
+        "bytes": 1171
+      },
+      "ApolloUniversalPiUpdater-1.0.129.controller-capsule.json": {
+        "sha256": "2f87accb2364e93daeddf72028b62fa264d599788d390a0e25c6eaddc4b2d582",
+        "bytes": 6657
+      }
+    }
+  },
+  "release_tag": "apollo-pi-installer-v2.3.267-build.480-updater.1.0.129",
+  "qualification": {
+    "scope": "Exact clean-card installation and equal-version retry on an owned unenrolled Raspberry Pi Zero 2 W over Wi-Fi without a receiver. Configuration bytes and access metadata were preserved through retry and physical reboot. The Windows dashboard served Build 480 after reboot."
+  },
+  "qualification_scope": "fresh_install",
+  "live_rf_reporting": {
+    "qualified": false,
+    "reason": "separate_live_rf_qualification_required"
+  },
+  "fresh_install_qualification": {
+    "path": "qualifications/apollo-pi-installer-v2.3.267-build.480-updater.1.0.129.fresh-install.json",
+    "sha256": "b16eed5dbbf18aef890c15408c35eb21e4d4d6e65f5f5892dd8bd8178f026b79"
+  }
+}
