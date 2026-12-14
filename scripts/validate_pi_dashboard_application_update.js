@@ -154,6 +154,8 @@ function dashboardReplacementRecord(record, relative, root) {
 function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
+  const policy = readJson(root, "policy/pi-live-qualification.json");
+  const { requireFreshInstallFor } = require("./validate_pi_live_qualification");
   const updater = stable.minimum_pi_updater_version;
   if (typeof updater === "string" && /^\d+\.\d+\.\d+$/.test(updater)) {
     updateEvidencePath(stable);
@@ -166,12 +168,13 @@ function checkPromotionBase(root, predecessor) {
         const prior = readJson(root, record.dashboard_qualification.path).predecessor;
         requireProof(prior.build === predecessor.build && prior.version === predecessor.version
           && prior.sha256 === predecessor.sha256, "dashboard_replacement_predecessor");
+        requireFreshInstallFor(root, stable, policy);
         return;
       }
     }
   }
-  const policy = readJson(root, "policy/pi-live-qualification.json");
-  validateDashboardUpdate(root, stable, policy, predecessor);
+  requireProof(validateDashboardUpdate(root, stable, policy, predecessor), "upgrade_evidence_required");
+  requireFreshInstallFor(root, stable, policy);
 }
 
 if (require.main === module) {

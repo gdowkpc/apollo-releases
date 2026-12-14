@@ -44,9 +44,14 @@ Publication sequence:
    verifies its sole asset's digest and size, then publishes and checks
    immutability. A failed draft verification leaves publication held. Inspect any
    ambiguous final publication response before retrying.
-5. Separately review public download catalog activation and stable promotion.
-   Any changed Pi stable pointer must match a signed v2 installer and its exact
-   tested updater version. Verify the public page and unauthenticated download.
+5. Promote each public Pi build only when both install paths are ready. CI
+   requires signed dashboard evidence against the current public predecessor,
+   including reboot and rollback, and a signed physical fresh-card receipt for
+   a complete installer targeting the same version, build, source commit and ZIP
+   SHA-256. An install on a previously registered Pi, legacy bridge, updater
+   replacement or owner exception does not establish fresh-card installation. Leave the current stable pointer and public downloads in
+   place until both paths qualify. Verify the public page and anonymous
+   downloads for the application and installer when promoting the pair.
 
 Use this publisher for complete installers. Do not bypass it with direct release
 uploads or remove required CI. Repository administrators can still change
