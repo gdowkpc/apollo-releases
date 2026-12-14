@@ -1,0 +1,33 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.273-build.486",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "6500b5a5349dcb350873100c80c833e3a221e9ca"
+  },
+  "release": {
+    "version": "2.3.273",
+    "build": 486,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.273-build.486-linux-arm64.zip",
+    "byte_size": 25463657,
+    "sha256": "204e39c6e2ee16605a570722bd46cd92d7f6dc695663d034c37fd0057505ad6a",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Pi enrollment and KA9Q service recovery: https://github.com/gdowkpc/apollo/pull/1213",
+      "ARM64 package qualification for the exact Build 486 application ZIP: https://github.com/gdowkpc/apollo/actions/runs/49218264797"
+    ]
+  }
+}
