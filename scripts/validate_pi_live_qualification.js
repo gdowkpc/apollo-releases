@@ -133,7 +133,8 @@ function validateRecord(record, relative, root, policy) {
     return dashboardReplacementRecord(record, relative, root);
   const bytes = read(root, relative);
   if (policy.held_installer_sha256_lf?.[relative] === hash(bytes.toString("utf8").replace(/\r\n/g,"\n"))) return {held: true, record};
-  if (record.schema_version === "apollo-pi-installer-distribution-v5")
+  if (record.schema_version === "apollo-pi-installer-distribution-v5"
+    || (record.schema_version === "apollo-pi-installer-distribution-v3" && record.qualification_scope === "fresh_install"))
     return require("./validate_pi_fresh_install").validateRecord(record,relative,root,policy,{read,expectedRelease,validateRecord});
   if (record.schema_version === "apollo-pi-installer-distribution-v4")
     return require("./validate_pi_installer_maintenance").validateRecord(record,relative,root,policy,{read,expectedRelease,validateRecord});
@@ -169,12 +170,16 @@ function validateRecord(record, relative, root, policy) {
 function requireFreshInstallFor(root, stable, policy) {
   const directory = path.join(root, "installers");
   const files = fs.existsSync(directory) ? fs.readdirSync(directory) : [];
+  const expectedName = `apollo-pi-installer-v${stable.version}-build.${stable.build}-updater.${stable.minimum_pi_updater_version}.json`;
   const matching = files.some(name => {
-    if (!name.endsWith(".json")) return false;
+    if (name !== expectedName) return false;
     const relative = "installers/" + name;
     const record = JSON.parse(read(root, relative));
     const target = record.target;
-    if (!target || target.version !== stable.version || target.build !== stable.build
+    // Already-installed Pi dashboards require the unsuffixed v3 record to obtain a newer updater.
+    if (record.schema_version !== "apollo-pi-installer-distribution-v3"
+      || record.updater?.version !== stable.minimum_pi_updater_version || !target
+      || target.version !== stable.version || target.build !== stable.build
       || target.source_commit !== stable.source_commit || target.sha256 !== stable.sha256) return false;
     const validated = validateRecord(record, relative, root, policy);
     return !validated.held && validated.scope === "fresh_install";

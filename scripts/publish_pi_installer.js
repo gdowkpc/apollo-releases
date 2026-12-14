@@ -26,7 +26,7 @@ function publish(root,tag,archive) {
   const fresh = prepared.record.qualification_scope === "fresh_install";
   const maintenance = prepared.record.qualification_scope === "installer_maintenance";
   const notes = prepared.ownerException ? prepared.ownerException.release_notes : fresh
-    ? "Fresh-card installation-only qualification: exact installer clean-OS installation, retry, preserved configuration, actual reboot and Windows HTTP dashboard passed on an owned unenrolled Pi3B+ over Wi-Fi without a receiver. No registered-node, backend, live RF/reporting or uncoached-usability claim. Builder cooling remains a separate unresolved item. Signed proof: " + prepared.record.fresh_install_qualification.path
+    ? "Fresh-card installation-only qualification: exact installer clean-OS installation, retry, preserved configuration, actual reboot and Windows HTTP dashboard passed on an owned unenrolled Raspberry Pi without a receiver. No registered-node, backend, live RF/reporting or uncoached-usability claim. Builder cooling remains a separate unresolved item. Signed proof: " + prepared.record.fresh_install_qualification.path
     : maintenance
     ? `Installer-maintenance qualification: identical already-qualified application/updater; exact installer installation, retry, preserved configuration, SSH support details, reboot and browser access on an owned unenrolled Pi without a receiver. No new fresh-card, registered-node, backend check-in or RF qualification is claimed. Signed proof: ${prepared.record.maintenance_qualification.path}`
     : onboarding

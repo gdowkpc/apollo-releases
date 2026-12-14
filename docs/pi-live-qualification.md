@@ -48,9 +48,11 @@ Publication sequence:
    requires signed dashboard evidence against the current public predecessor,
    including reboot and rollback, and a signed physical fresh-card receipt for
    a complete installer targeting the same version, build, source commit and ZIP
-   SHA-256. An install on a previously registered Pi, legacy bridge, updater
-   replacement or owner exception does not establish fresh-card installation. Leave the current stable pointer and public downloads in
-   place until both paths qualify. Verify the public page and anonymous
+   SHA-256. Use the unsuffixed v3 installer record for the minimum updater
+   named by the stable descriptor so older dashboards can fetch it. The record
+   still requires the signed fresh-card proof. A registered install, legacy
+   bridge, updater replacement or owner exception cannot substitute for that
+   proof. Leave the stable pointer and downloads in place until both paths qualify. Verify the public page and anonymous
    downloads for the application and installer when promoting the pair.
 
 Use this publisher for complete installers. Do not bypass it with direct release

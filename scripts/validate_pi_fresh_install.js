@@ -36,7 +36,7 @@ function validateEvidence(envelope,expected,policy,now=Date.now()){
 }
 function validateRecord(record,relative,root,policy,helpers){
  gate(policy.allowed_qualification_scopes?.includes(SCOPE),'scope_not_authorized');
- gate(exact(record,['schema_version','publication_status','launcher_source','target','installer','updater','release_tag','qualification','qualification_scope','live_rf_reporting','fresh_install_qualification'])&&record.schema_version==='apollo-pi-installer-distribution-v5'&&record.publication_status==='qualified'&&record.qualification_scope===SCOPE,'record');
+ gate(exact(record,['schema_version','publication_status','launcher_source','target','installer','updater','release_tag','qualification','qualification_scope','live_rf_reporting','fresh_install_qualification'])&&['apollo-pi-installer-distribution-v3','apollo-pi-installer-distribution-v5'].includes(record.schema_version)&&record.publication_status==='qualified'&&record.qualification_scope===SCOPE,'record');
  const allowed=policy.fresh_install_releases?.[relative];gate(exact(allowed,['release','launcher_source_commit','evidence_sha256','updater_record_path','updater_record_sha256_lf']),'exact_release_not_authorized');
  gate(exact(record.launcher_source,['repository','commit'])&&exact(record.target,['version','build','source_commit','release_tag','sha256'])&&exact(record.installer,['filename','bytes','sha256'])&&exact(record.qualification,['scope'])&&typeof record.qualification.scope==='string'&&record.qualification.scope.length>0&&record.qualification.scope.length<=1600,'nested_record_fields');
  const expected=helpers.expectedRelease(record);gate(record.target.release_tag==='apollo-passive-v'+expected.version+'-build.'+expected.build,'application_tag');gate(equal(expected,allowed.release)&&record.launcher_source?.repository==='gdowkpc/apollo'&&record.launcher_source.commit===allowed.launcher_source_commit&&allowed.launcher_source_commit===expected.source_commit,'reviewed_identity');
@@ -48,7 +48,7 @@ function validateRecord(record,relative,root,policy,helpers){
  gate(provenance.qualification?.status==='qualified'&&provenance.source?.commit===expected.source_commit&&provenance.package?.sha256===expected.application_sha256,'application_provenance');
  const priorBytes=helpers.read(root,allowed.updater_record_path);gate(hash(priorBytes.toString().replace(/\r\n/g,'\n'))===allowed.updater_record_sha256_lf,'updater_reference_digest');
  const prior=JSON.parse(priorBytes);gate(['apollo-pi-installer-distribution-v2','apollo-pi-installer-distribution-v3'].includes(prior.schema_version),'updater_reference_scope');
- const checked=helpers.validateRecord(prior,allowed.updater_record_path,root,policy);gate(!checked.held&&['live_rf','installer_onboarding'].includes(checked.scope)&&equal(record.updater,prior.updater),'unchanged_qualified_updater');
+ const checked=helpers.validateRecord(prior,allowed.updater_record_path,root,policy);gate(!checked.held&&['live_rf','installer_onboarding','dashboard_updater_replacement'].includes(checked.scope)&&equal(record.updater,prior.updater),'unchanged_qualified_updater');
  const ref=record.fresh_install_qualification;gate(exact(ref,['path','sha256'])&&ref.path==='qualifications/'+tag+'.fresh-install.json'&&hex(ref.sha256)&&ref.sha256===allowed.evidence_sha256,'receipt_reference');
  const evidence=helpers.read(root,ref.path);gate(hash(evidence)===ref.sha256,'receipt_digest');validateEvidence(JSON.parse(evidence),expected,policy);
  return {held:false,record,scope:SCOPE};
