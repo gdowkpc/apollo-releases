@@ -13,9 +13,10 @@ function fixture(){
  return {root,record,policy,payload,archive};
 }
 function save(f,domain=fresh.DOMAIN){
+ const recordPath=f.relative??relative;
  const bytes=Buffer.from(JSON.stringify(f.payload)),envelope={schema_version:'apollo-pi-fresh-install-qualification-attestation-v1',key_id:'fixture',payload:bytes.toString('base64'),signature:crypto.sign(null,Buffer.concat([domain,bytes]),privateKey).toString('base64')},text=JSON.stringify(envelope,null,2)+'\n';
- f.record.fresh_install_qualification.sha256=fresh.hash(text);f.policy.fresh_install_releases[relative].evidence_sha256=fresh.hash(text);
- fs.writeFileSync(path.join(f.root,f.record.fresh_install_qualification.path),text);fs.writeFileSync(path.join(f.root,relative),JSON.stringify(f.record));fs.writeFileSync(path.join(f.root,'policy/pi-live-qualification.json'),JSON.stringify(f.policy));return envelope;
+ f.record.fresh_install_qualification.sha256=fresh.hash(text);f.policy.fresh_install_releases[recordPath].evidence_sha256=fresh.hash(text);
+ fs.writeFileSync(path.join(f.root,f.record.fresh_install_qualification.path),text);fs.writeFileSync(path.join(f.root,recordPath),JSON.stringify(f.record));fs.writeFileSync(path.join(f.root,'policy/pi-live-qualification.json'),JSON.stringify(f.policy));return envelope;
 }
 function check(f){return main.validateRecord(f.record,relative,f.root,f.policy);}
 function withFixture(fn){const f=fixture();try{return fn(f);}finally{const resolved=path.resolve(f.root);assert.equal(path.dirname(resolved),path.resolve(os.tmpdir()));assert.match(path.basename(resolved),/^apollo-fresh-install-/);fs.rmSync(resolved,{recursive:true,force:true});}}
@@ -56,10 +57,39 @@ test('does not allow a fresh-only installer to satisfy stable promotion',()=>wit
 
 test('rejects a changed application release tag',()=>withFixture(f=>{save(f);f.record.target.release_tag='apollo-passive-v2.3.191-build.404';assert.throws(()=>check(f),/application_tag/);}));
 test('rejects extra nested readiness claims',()=>withFixture(f=>{save(f);f.record.target.production_ready=true;assert.throws(()=>check(f),/nested_record_fields/);}));
-test('a fresh-card receipt can qualify only its exact application for paired promotion',()=>{
- const policy=JSON.parse(fs.readFileSync(path.join(source,'policy/pi-live-qualification.json')));
- const record=JSON.parse(fs.readFileSync(path.join(source,relative)));
- const target=record.target;
- assert.doesNotThrow(()=>main.requireFreshInstallFor(source,target,policy));
- assert.throws(()=>main.requireFreshInstallFor(source,{...target,sha256:'a'.repeat(64)},policy),/stable_requires_matching_qualified_fresh_install/);
-});
+test('paired promotion requires fresh-card proof in the v3 record accepted by installed dashboards',()=>withFixture(f=>{
+ const target={...f.record.target,minimum_pi_updater_version:f.record.updater.version};
+ save(f);
+ assert.throws(()=>main.requireFreshInstallFor(f.root,target,f.policy),/stable_requires_matching_qualified_fresh_install/);
+ f.record.schema_version='apollo-pi-installer-distribution-v3';
+ save(f);
+ assert.equal(check(f).scope,'fresh_install');
+ assert.equal(prepare(f.root,tag,f.archive).record.schema_version,'apollo-pi-installer-distribution-v3');
+ assert.doesNotThrow(()=>main.requireFreshInstallFor(f.root,target,f.policy));
+ assert.throws(()=>main.requireFreshInstallFor(f.root,{...target,sha256:'a'.repeat(64)},f.policy),/stable_requires_matching_qualified_fresh_install/);
+ assert.throws(()=>main.requireFreshInstallFor(f.root,{...target,minimum_pi_updater_version:'1.0.129'},f.policy),/stable_requires_matching_qualified_fresh_install/);
+ f.payload.lab.physical_fresh_card=false;
+ save(f);
+ assert.throws(()=>main.requireFreshInstallFor(f.root,target,f.policy),/pi_fresh_install_lab/);
+}));
+
+test('fresh proof can reuse the exact updater bytes from a qualified dashboard replacement',()=>withFixture(f=>{
+ const priorPath='installers/apollo-pi-installer-v2.3.244-build.457-updater.1.0.129.json';
+ const priorBytes=fs.readFileSync(path.join(f.root,priorPath),'utf8');
+ f.record.updater=JSON.parse(priorBytes).updater;
+ f.record.schema_version='apollo-pi-installer-distribution-v3';
+ const newTag=tag.replace('1.0.116','1.0.129');
+ f.relative='installers/'+newTag+'.json';
+ f.record.release_tag=newTag;
+ f.record.installer.filename=f.record.installer.filename.replace('1.0.116','1.0.129');
+ f.record.fresh_install_qualification.path='qualifications/'+newTag+'.fresh-install.json';
+ f.payload.release=main.expectedRelease(f.record);
+ f.policy.fresh_install_releases[f.relative]={
+  ...f.policy.fresh_install_releases[relative],release:clone(f.payload.release),
+  updater_record_path:priorPath,updater_record_sha256_lf:fresh.hash(priorBytes.replace(/\r\n/g,'\n'))
+ };
+ save(f);
+ assert.equal(main.validateRecord(f.record,f.relative,f.root,f.policy).scope,'fresh_install');
+ f.record.updater.unchanged_asset_hashes['ApolloUniversalPiUpdater-1.0.129.authority.json'].sha256='a'.repeat(64);
+ assert.throws(()=>main.validateRecord(f.record,f.relative,f.root,f.policy),/unchanged_qualified_updater/);
+}));
