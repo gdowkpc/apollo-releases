@@ -1,0 +1,33 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.270-build.483",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "60d91b93d84fcd9bd82d9eb654d6aa1bfb0a3093"
+  },
+  "release": {
+    "version": "2.3.270",
+    "build": 483,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.270-build.483-linux-arm64.zip",
+    "byte_size": 25446534,
+    "sha256": "7aa9bbed18a960c867a92af014a5a5b3a928aa78f12d2a799c10a325a4369544",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Merged source review and RTL-SDR provenance regression: https://github.com/gdowkpc/apollo/pull/1203",
+      "Exact application archive passed packaged clean and legacy target-state convergence with updater 1.0.129 and native KA9Q streaming: https://github.com/gdowkpc/apollo/actions/runs/49180528545"
+    ]
+  }
+}
