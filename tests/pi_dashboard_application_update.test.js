@@ -52,7 +52,7 @@ function provenance(release) {
     qualification: { status: "qualified" } };
 }
 
-test("a signed dashboard update can qualify without installer evidence", t => {
+test("a signed dashboard update needs fresh install evidence for promotion", t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "dashboard-update-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   function write(file, value) {
@@ -67,7 +67,8 @@ test("a signed dashboard update can qualify without installer evidence", t => {
   write("provenance/" + tag(candidate) + ".json", provenance(candidate));
   write(updateEvidencePath(stable), envelope(good));
   assert.equal(validateDashboardUpdate(root, stable, policy), true);
-  assert.doesNotThrow(() => checkPromotionBase(root, previous));
+  assert.doesNotThrow(() => checkPromotionBase(root, stable));
+  assert.throws(() => checkPromotionBase(root, previous), /stable_requires_matching_qualified_fresh_install/);
   assert.throws(() => checkPromotionBase(root, { ...previous, sha256: hex("e") }), /stale_predecessor/);
   write("provenance/" + tag(previous) + ".json", provenance({ ...previous, sha256: hex("0") }));
   assert.throws(() => validateDashboardUpdate(root, stable, policy), /predecessor_provenance/);

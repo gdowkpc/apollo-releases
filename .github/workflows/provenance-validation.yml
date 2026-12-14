@@ -29,6 +29,6 @@ jobs:
       - run: node --test tests/pi_bridge_v2.test.js tests/pi_dashboard_delivery_probe.test.js
       - run: node --test tests/pi_dashboard_application_update.test.js
       - run: node scripts/validate_pi_live_qualification.js
-      - name: Verify the dashboard update starts from the public predecessor
+      - name: Verify dashboard upgrade and fresh install for the same Pi release
         if: github.event_name == 'pull_request'
         run: git show HEAD^1:stable/apollo-passive-receive-linux-arm64.json | node scripts/validate_pi_dashboard_application_update.js

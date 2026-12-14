@@ -56,3 +56,10 @@ test('does not allow a fresh-only installer to satisfy stable promotion',()=>wit
 
 test('rejects a changed application release tag',()=>withFixture(f=>{save(f);f.record.target.release_tag='apollo-passive-v2.3.191-build.404';assert.throws(()=>check(f),/application_tag/);}));
 test('rejects extra nested readiness claims',()=>withFixture(f=>{save(f);f.record.target.production_ready=true;assert.throws(()=>check(f),/nested_record_fields/);}));
+test('a fresh-card receipt can qualify only its exact application for paired promotion',()=>{
+ const policy=JSON.parse(fs.readFileSync(path.join(source,'policy/pi-live-qualification.json')));
+ const record=JSON.parse(fs.readFileSync(path.join(source,relative)));
+ const target=record.target;
+ assert.doesNotThrow(()=>main.requireFreshInstallFor(source,target,policy));
+ assert.throws(()=>main.requireFreshInstallFor(source,{...target,sha256:'a'.repeat(64)},policy),/stable_requires_matching_qualified_fresh_install/);
+});

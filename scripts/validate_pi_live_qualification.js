@@ -166,6 +166,22 @@ function validateRecord(record, relative, root, policy) {
   (onboarding ? validateOnboardingEvidence : validateEvidence)(JSON.parse(evidence), expected, policy);
   return {held: false, record, scope: onboarding ? "installer_onboarding" : "live_rf"};
 }
+function requireFreshInstallFor(root, stable, policy) {
+  const directory = path.join(root, "installers");
+  const files = fs.existsSync(directory) ? fs.readdirSync(directory) : [];
+  const matching = files.some(name => {
+    if (!name.endsWith(".json")) return false;
+    const relative = "installers/" + name;
+    const record = JSON.parse(read(root, relative));
+    const target = record.target;
+    if (!target || target.version !== stable.version || target.build !== stable.build
+      || target.source_commit !== stable.source_commit || target.sha256 !== stable.sha256) return false;
+    const validated = validateRecord(record, relative, root, policy);
+    return !validated.held && validated.scope === "fresh_install";
+  });
+  requireGate(matching, "stable_requires_matching_qualified_fresh_install");
+}
+
 function stableInstallerEligible(v) { return !v.held && ["live_rf", "installer_onboarding", "installer_maintenance", "owner_release_exception"].includes(v.scope); }
 function exactBuild443UpdateOnlyException(stable, root) {
   if (stable.build !== 443) return false;
@@ -198,4 +214,4 @@ if (require.main === module) {
   try { console.log("pi-live-qualification: PASS " + JSON.stringify(validateRepository())); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-module.exports = {DOMAIN, ONBOARDING_DOMAIN, ERRORS, hash, fingerprint, validateEvidence, validateOnboardingEvidence, expectedRelease, validateRecord, stableInstallerEligible, validateRepository};
+module.exports = {DOMAIN, ONBOARDING_DOMAIN, ERRORS, hash, fingerprint, validateEvidence, validateOnboardingEvidence, expectedRelease, validateRecord, requireFreshInstallFor, stableInstallerEligible, validateRepository};
