@@ -1,0 +1,51 @@
+{
+  "schema_version": "apollo-pi499-existing-installations-v1",
+  "scope": "existing_installations",
+  "fresh_card_qualified": false,
+  "predecessor": {
+    "version": "2.3.267",
+    "build": 480,
+    "source_commit": "80a92d19543a450ff01a1a5cf3ddaba52f0584e9",
+    "sha256": "778edf544affb2153340b4f3d2da66d8f4cc6e839946d16591f19ae4ab3508f6",
+    "byte_size": 25443572,
+    "minimum_pi_updater_version": "1.0.129"
+  },
+  "target": {
+    "version": "2.3.286",
+    "build": 499,
+    "source_commit": "eaec77cae71aef853d5b9b7e6dbe8382d78b4cc6",
+    "sha256": "be5b9c17425fb9392ccd370dfa1e93619a350f5a86d2ec22f02b1e6c76ddda17",
+    "byte_size": 24197496,
+    "minimum_pi_updater_version": "1.0.138"
+  },
+  "bench": {
+    "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+    "lab_role": "owned-rsp1b-bench",
+    "service_profile": "existing_ka9q_rsp1b",
+    "receiver_sha256": "978edc4f4178ce1f2cced74e81db4ea5f43bad7222dff25f9db0fd498cbdc316"
+  },
+  "updater_change": {
+    "updater": {
+      "version": "1.0.138",
+      "unchanged_asset_hashes": {
+        "ApolloUniversalPiUpdater-1.0.138-linux-arm64.zip": {
+          "bytes": 344888,
+          "sha256": "a7c55584f2d66c20bc5a779553375b83f4e49067b0402111ed8254ebffd35124"
+        },
+        "ApolloUniversalPiUpdater-1.0.138.authority.json": {
+          "bytes": 1171,
+          "sha256": "d1d77fa72c240ec6014a98d36b27828222d47fb5fb12cf07f4ce985d106adef0"
+        },
+        "ApolloUniversalPiUpdater-1.0.138.controller-capsule.json": {
+          "bytes": 6657,
+          "sha256": "dbdbb3777d64335ae4dd095e6f1427f2f5c287420409716671e06cf3f9687e60"
+        }
+      }
+    },
+    "installer_bytes": 382447,
+    "installer_sha256": "a051168a41945d5927b67c4c7ddc4625614d5f91b9c94bd299b6e8d991ae970b",
+    "replacement_receipt_sha256": "2e430ddce04119b40ad608c2659780534b1eeb3801696e29bb9ce84d5dd8a2dd"
+  },
+  "dashboard_qualification": "qualifications/apollo-passive-v2.3.286-build.499.dashboard-update.json",
+  "release_notes": "Build 499 is for updating existing Apollo Pi installations. The registered RSP1B bench passed upgrade from 480, reboot, authenticated check-in and forced rollback. No fresh-card install, first boot, enrollment or live reporting qualification is claimed. Use the regular Pi downloads page for new installations."
+}
