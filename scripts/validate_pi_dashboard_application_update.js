@@ -68,6 +68,23 @@ function validUpdater(value) {
     && value.split(".").every(n => Number.isSafeInteger(Number(n)));
 }
 
+// A replacement uses a separate signed domain. Pin the owned bench for this
+// exact target; no lab profile is implicitly authorized by the signing key.
+function validateBench(p, policy, keyId) {
+  const approval = policy.dashboard_updater_benches?.[updateEvidencePath(p.target)];
+  const receiver = p.receiver;
+  requireProof(exact(approval, ["key_id", "lab_role", "service_profile", "receiver_sha256"])
+    && typeof keyId === "string" && approval.key_id === keyId && approval.lab_role === p.lab_role
+    && exact(receiver, ["service_profile", "upgrade_sha256", "reboot_sha256", "rollback_sha256"])
+    && receiver.service_profile === approval.service_profile && p.registered_before_install === true, "bench_approval");
+  const rtl = p.lab_role === "owned-rtl-bench" && receiver.service_profile === "rtl_sdr";
+  const rsp = p.lab_role === "owned-rsp1b-bench" && receiver.service_profile === "existing_ka9q_rsp1b";
+  requireProof(rtl || rsp, "bench_profile");
+  requireProof(sha(approval.receiver_sha256) && receiver.upgrade_sha256 === approval.receiver_sha256
+    && receiver.reboot_sha256 === approval.receiver_sha256
+    && receiver.rollback_sha256 === approval.receiver_sha256, "bench_receiver");
+}
+
 function validateChange(p, policy) {
   const before = p.predecessor.minimum_pi_updater_version, after = p.target.minimum_pi_updater_version;
   requireProof(policy.allowed_qualification_scopes?.includes(CHANGE_SCOPE)
@@ -102,17 +119,20 @@ function validateFreshUpdater(envelope, record, provenance, root, policy) {
   matchChange(proof, record);
 }
 
-function assertPayload(p, stable, predecessor, policy, now = Date.now(), schema = SCHEMA) {
+function assertPayload(p, stable, predecessor, policy, now = Date.now(), schema = SCHEMA, keyId) {
   requireProof(policy.allowed_qualification_scopes?.includes(SCOPE), "scope");
   const changing = schema === CHANGE_SCHEMA;
   const fields = ["schema_version", "target", "predecessor", "lab_role", "started_at", "completed_at", "upgrade", "reboot", "rollback"];
-  if (changing) fields.push("updater_change");
-  requireProof(exact(p, fields) && p.schema_version === schema && p.lab_role === policy.required_lab_role, "payload");
+  if (changing) fields.push("updater_change", "receiver", "registered_before_install");
+  requireProof(exact(p, fields) && p.schema_version === schema && (changing || p.lab_role === policy.required_lab_role), "payload");
   requireProof(validIdentity(p.target) && canonical(p.target) === canonical(identity(stable)), "target");
   requireProof(validIdentity(p.predecessor) && p.predecessor.build < p.target.build
     && newerVersion(p.target.version, p.predecessor.version)
     && (changing || p.predecessor.minimum_pi_updater_version === stable.minimum_pi_updater_version), "predecessor_or_updater_changed");
-  if (changing) validateChange(p, policy);
+  if (changing) {
+    validateBench(p, policy, keyId);
+    validateChange(p, policy);
+  }
   if (predecessor) requireProof(canonical(p.predecessor) === canonical(identity(predecessor)), "stale_predecessor");
 
   const start = time(p.started_at), end = time(p.completed_at);
@@ -155,7 +175,7 @@ function validateAttestation(envelope, stable, predecessor, policy, now) {
   requireProof(signature.length === 64 && verify(null, Buffer.concat([changing ? CHANGE_DOMAIN : DOMAIN, payload]), key, signature), "signature");
   const parsed = JSON.parse(payload.toString("utf8"));
   requireProof(JSON.stringify(parsed) === payload.toString("utf8"), "noncanonical_payload");
-  assertPayload(parsed, stable, predecessor, policy, now, schema);
+  assertPayload(parsed, stable, predecessor, policy, now, schema, envelope.key_id);
   return parsed;
 }
 

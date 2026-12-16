@@ -113,6 +113,14 @@ function changedUpdater(f) {
   f.record.fresh_install_qualification.path = "qualifications/" + next + ".fresh-install.json";
   f.record.updater = JSON.parse(JSON.stringify(f.record.updater).replaceAll("1.0.129", "1.0.130"));
   run.schema_version = dashboard.CHANGE_SCHEMA;
+  const receiver = fresh.hash("fixture run-bound receiver");
+  const bench = f.policy.dashboard_updater_benches[receipt] = {
+    key_id: "fixture", lab_role: run.lab_role, service_profile: "rtl_sdr", receiver_sha256: receiver
+  };
+  run.registered_before_install = true;
+  run.receiver = { service_profile: bench.service_profile, upgrade_sha256: receiver,
+    reboot_sha256: receiver, rollback_sha256: receiver };
+
   run.target.minimum_pi_updater_version = "1.0.130";
   run.updater_change = {
     updater: clone(f.record.updater), installer_bytes: f.record.installer.bytes,
@@ -138,7 +146,7 @@ function changedUpdater(f) {
     fs.writeFileSync(path.join(f.root, receipt), text);
     save(f);
   }
-  return { run, seal, pin, prior, verify: () => dashboard.checkPromotionBase(f.root, prior) };
+  return { run, bench, seal, pin, prior, verify: () => dashboard.checkPromotionBase(f.root, prior) };
 }
 
 test("a higher updater floor requires both signatures against the same installer and three assets", () => withFixture(f => {
@@ -175,4 +183,43 @@ for (const [reason, change, failure] of [
   change(run);
   seal();
   assert.throws(verify, failure);
+}));
+
+function rspBench(f) {
+  const trial = changedUpdater(f);
+  trial.bench.lab_role = trial.run.lab_role = "owned-rsp1b-bench";
+  trial.bench.service_profile = trial.run.receiver.service_profile = "existing_ka9q_rsp1b";
+  return trial;
+}
+
+test("a specifically approved RSP1B bench can qualify a paired updater change", () => withFixture(f => {
+  const { seal, verify } = rspBench(f);
+  seal();
+  assert.doesNotThrow(verify);
+  assert.equal(f.policy.required_lab_role, "owned-rtl-bench");
+  f.payload.lab.receiver_attached = true;
+  save(f);
+  assert.throws(verify, /fresh_install_lab/);
+}));
+
+for (const [reason, change, failure] of [
+  ["missing per-release grant", (t, f) => { f.policy.dashboard_updater_benches = {}; }, /bench_approval/],
+  ["different signing key", t => t.bench.key_id = "other", /bench_approval/],
+  ["unregistered receiver", t => t.run.registered_before_install = false, /bench_approval/],
+  ["wrong role", t => t.run.lab_role = "owned-rtl-bench", /bench_approval/],
+  ["incorrectly labelled hardware", t => t.bench.service_profile = t.run.receiver.service_profile = "rtl_sdr", /bench_profile/],
+  ["unknown radio", t => t.bench.service_profile = t.run.receiver.service_profile = "other", /bench_profile/],
+  ["unexpected receiver", t => t.bench.receiver_sha256 = "a".repeat(64), /bench_receiver/],
+  ["changed radio after reboot", t => t.run.receiver.reboot_sha256 = "b".repeat(64), /bench_receiver/],
+  ["changed rollback radio", t => t.run.receiver.rollback_sha256 = "c".repeat(64), /bench_receiver/],
+  ["missing registration proof", t => delete t.run.registered_before_install, /payload/],
+  ["reused boot", t => t.run.reboot.boot_fingerprint = t.run.upgrade.boot_fingerprint, /reboot/],
+  ["early rollback", t => t.run.rollback.completed_at = t.run.reboot.completed_at, /phase_order/],
+  ["stale check-in", t => t.run.reboot.checkin_at = t.run.upgrade.completed_at, /phase_order/],
+  ["failed state restoration", t => t.run.rollback.restored_state_sha256 = "d".repeat(64), /failed_activation_rollback/]
+]) test("RSP1B updater change rejects " + reason, () => withFixture(f => {
+  const trial = rspBench(f);
+  change(trial, f);
+  trial.seal();
+  assert.throws(trial.verify, failure);
 }));

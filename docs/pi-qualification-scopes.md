@@ -48,9 +48,32 @@ For an increased minimum updater version, use the dashboard evidence path for
 the target application. Sign the complete dashboard upgrade, reboot and forced
 rollback payload using schema `apollo-pi-dashboard-updater-change-v1` and its
 own signature domain (the schema name plus a newline). Use that schema with
-the `-attestation` suffix for the envelope. Keep the current registered RTL
-bench, exact stable predecessor, protected-state checks and real check-in.
-The application-only signature remains valid only for unchanged updater versions.
+the `-attestation` suffix for the envelope. Keep the exact stable predecessor,
+protected-state checks and real check-in. The application-only signature remains
+valid only for unchanged updater versions.
+
+Use a registered, owned RTL-SDR or RSP1B bench for the replacement scope.
+Run the upgrade, physically reboot and confirm a fresh authenticated check-in,
+then force an activation failure in the independent rollback guest. Require
+the same receiver across all three phases and confirm restored host services.
+Check registration before the run and sign `registered_before_install: true`
+only when that check succeeds.
+
+The reviewed policy must include an entry in `dashboard_updater_benches`
+under the exact dashboard evidence path for the target. The entry has four
+fields. Set `key_id` to the approved trusted signer and `receiver_sha256` to
+the run-specific digest verified in all three phases. Use one of these pairs.
+
+| lab_role | service_profile |
+| --- | --- |
+| `owned-rtl-bench` | `rtl_sdr` |
+| `owned-rsp1b-bench` | `existing_ka9q_rsp1b` |
+
+Copy the verified `receiver` object into the signed payload. It contains
+`service_profile`, `upgrade_sha256`, `reboot_sha256` and `rollback_sha256`.
+Keep the per-run salt, serial, machine identity and private grant off the
+public repository. An empty approval map authorizes no replacement. Other
+qualification scopes retain their existing lab requirements.
 
 Include `updater_change` in the signed payload. Its fields are the exact v3
 installer record's `updater` object with all three asset sizes and SHA-256
