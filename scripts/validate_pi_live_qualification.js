@@ -129,6 +129,9 @@ function expectedRelease(record) {
     installer_sha256: record.installer?.sha256, installer_bytes: record.installer?.bytes};
 }
 function validateRecord(record, relative, root, policy) {
+  const existing499 = require("./validate_pi499_existing_installations");
+  if (existing499.matches(relative, record))
+    return existing499.validateRecord(record, relative, root, policy, {read});
   if (record.qualification_scope === "dashboard_updater_replacement")
     return dashboardReplacementRecord(record, relative, root);
   const bytes = read(root, relative);

@@ -4,6 +4,7 @@ const { createHash, verify } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 
+const existing499 = require("./validate_pi499_existing_installations");
 const SCOPE = "dashboard_application_update";
 const SCHEMA = "apollo-pi-dashboard-application-update-v1";
 const DOMAIN = Buffer.from(SCHEMA + "\n");
@@ -189,6 +190,10 @@ function updateEvidencePath(stable) {
 }
 
 function validateDashboardUpdate(root, stable, policy, predecessor) {
+  return Boolean(validatedScope(root, stable, policy, predecessor));
+}
+
+function validatedScope(root, stable, policy, predecessor) {
   const file = updateEvidencePath(stable);
   if (!fs.existsSync(path.join(root, file))) return false;
   verifyDescriptor(stable, tag => readJson(root, "provenance/" + tag + ".json"));
@@ -198,12 +203,19 @@ function validateDashboardUpdate(root, stable, policy, predecessor) {
     const name = "apollo-pi-installer-v" + stable.version + "-build." + stable.build
       + "-updater." + stable.minimum_pi_updater_version + ".json";
     const relative = "installers/" + name;
+    const record = readJson(root, relative);
+    if (existing499.matches(relative, record)) {
+      // The signed comparison above checks the actual promotion base. The
+      // publisher also checks the frozen 480 predecessor and installer bytes.
+      const { validateRecord } = require("./validate_pi_live_qualification");
+      return validateRecord(record, relative, root, policy).scope;
+    }
     const policyEntry = policy.fresh_install_releases?.[relative];
     requireProof(policyEntry?.updater_record_path === file, "replacement_reference");
-    matchChange(evidence, readJson(root, relative));
+    matchChange(evidence, record);
     require("./validate_pi_live_qualification").requireFreshInstallFor(root, stable, policy);
   }
-  return true;
+  return evidence.schema_version === CHANGE_SCHEMA ? CHANGE_SCOPE : SCOPE;
 }
 
 function verifyPredecessor(root, prior) {
@@ -253,8 +265,9 @@ function checkPromotionBase(root, predecessor) {
       }
     }
   }
-  requireProof(validateDashboardUpdate(root, stable, policy, predecessor), "upgrade_evidence_required");
-  requireFreshInstallFor(root, stable, policy);
+  const scope = validatedScope(root, stable, policy, predecessor);
+  requireProof(scope, "upgrade_evidence_required");
+  if (scope !== existing499.SCOPE) requireFreshInstallFor(root, stable, policy);
 }
 
 if (require.main === module) {
@@ -268,4 +281,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { CHANGE_SCHEMA, CHANGE_DOMAIN, validateFreshUpdater, DOMAIN, SCHEMA, SCOPE, dashboardReplacementRecord, checkPromotionBase, updateEvidencePath, validateAttestation, validateDashboardUpdate };
+module.exports = { verifyPredecessor, CHANGE_SCHEMA, CHANGE_DOMAIN, validateFreshUpdater, DOMAIN, SCHEMA, SCOPE, dashboardReplacementRecord, checkPromotionBase, updateEvidencePath, validateAttestation, validateDashboardUpdate };
