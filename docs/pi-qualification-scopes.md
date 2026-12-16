@@ -41,3 +41,23 @@ all updater payloads may use [installer-maintenance qualification](pi-installer-
 It has a separate signed receipt and inherits an unchanged fully qualified
 predecessor record. It does not claim new fresh-card, registration, backend or RF
 qualification and cannot authorize a new runtime release.
+
+## Dashboard upgrades that replace the updater
+
+For an increased minimum updater version, use the dashboard evidence path for
+the target application. Sign the complete dashboard upgrade, reboot and forced
+rollback payload using schema `apollo-pi-dashboard-updater-change-v1` and its
+own signature domain (the schema name plus a newline). Use that schema with
+the `-attestation` suffix for the envelope. Keep the current registered RTL
+bench, exact stable predecessor, protected-state checks and real check-in.
+The application-only signature remains valid only for unchanged updater versions.
+
+Include `updater_change` in the signed payload. Its fields are the exact v3
+installer record's `updater` object with all three asset sizes and SHA-256
+digests, `installer_bytes`, `installer_sha256` and `replacement_receipt_sha256`
+from the actual updater replacement. Verify the installed updater against those
+assets before signing. The reviewed fresh-install policy must pin the path and
+LF-normalized digest of this dashboard attestation in `updater_record_path`
+and `updater_record_sha256_lf`. Submit both proofs and the matching unsuffixed
+v3 installer record together. The physical fresh-card run still needs its own
+signature. Neither signature can substitute for the other.

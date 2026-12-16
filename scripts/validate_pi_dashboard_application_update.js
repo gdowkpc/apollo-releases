@@ -59,14 +59,60 @@ function newerVersion(target, baseline) {
   return difference >= 0 && targetParts[difference] > baselineParts[difference];
 }
 
-function assertPayload(p, stable, predecessor, policy, now = Date.now()) {
+const CHANGE_SCOPE = "dashboard_updater_change";
+const CHANGE_SCHEMA = "apollo-pi-dashboard-updater-change-v1";
+const CHANGE_DOMAIN = Buffer.from(CHANGE_SCHEMA + "\n");
+
+function validUpdater(value) {
+  return typeof value === "string" && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value)
+    && value.split(".").every(n => Number.isSafeInteger(Number(n)));
+}
+
+function validateChange(p, policy) {
+  const before = p.predecessor.minimum_pi_updater_version, after = p.target.minimum_pi_updater_version;
+  requireProof(policy.allowed_qualification_scopes?.includes(CHANGE_SCOPE)
+    && validUpdater(before) && validUpdater(after) && newerVersion(after, before), "updater_change");
+  const change = p.updater_change;
+  requireProof(exact(change, ["updater", "installer_sha256", "installer_bytes", "replacement_receipt_sha256"])
+    && sha(change.installer_sha256) && Number.isSafeInteger(change.installer_bytes) && change.installer_bytes > 0
+    && sha(change.replacement_receipt_sha256)
+    && exact(change.updater, ["version", "unchanged_asset_hashes"]) && change.updater.version === after, "replacement");
+  const files = change.updater.unchanged_asset_hashes;
+  const names = ["-linux-arm64.zip", ".authority.json", ".controller-capsule.json"]
+    .map(suffix => "ApolloUniversalPiUpdater-" + after + suffix);
+  requireProof(exact(files, names) && names.every(name => exact(files[name], ["bytes", "sha256"])
+    && Number.isSafeInteger(files[name].bytes) && files[name].bytes > 0 && sha(files[name].sha256)), "replacement_assets");
+}
+
+// A new updater has no earlier installer to inherit from. Instead the fresh
+// record pins the signed dashboard proof for these exact bytes and target.
+function matchChange(p, record) {
+  const change = p.updater_change;
+  requireProof(p.schema_version === CHANGE_SCHEMA && record.schema_version === "apollo-pi-installer-distribution-v3"
+    && record.qualification_scope === "fresh_install"
+    && change.installer_sha256 === record.installer.sha256 && change.installer_bytes === record.installer.bytes
+    && require("node:util").isDeepStrictEqual(change.updater, record.updater), "replacement_pair");
+}
+
+function validateFreshUpdater(envelope, record, provenance, root, policy) {
+  const target = { version: record.target.version, build: record.target.build, source_commit: record.target.source_commit,
+    sha256: record.target.sha256, byte_size: provenance.package.byte_size, minimum_pi_updater_version: record.updater.version };
+  const proof = validateAttestation(envelope, target, undefined, policy);
+  verifyPredecessor(root, proof.predecessor);
+  matchChange(proof, record);
+}
+
+function assertPayload(p, stable, predecessor, policy, now = Date.now(), schema = SCHEMA) {
   requireProof(policy.allowed_qualification_scopes?.includes(SCOPE), "scope");
-  requireProof(exact(p, ["schema_version", "target", "predecessor", "lab_role", "started_at", "completed_at", "upgrade", "reboot", "rollback"])
-    && p.schema_version === SCHEMA && p.lab_role === policy.required_lab_role, "payload");
+  const changing = schema === CHANGE_SCHEMA;
+  const fields = ["schema_version", "target", "predecessor", "lab_role", "started_at", "completed_at", "upgrade", "reboot", "rollback"];
+  if (changing) fields.push("updater_change");
+  requireProof(exact(p, fields) && p.schema_version === schema && p.lab_role === policy.required_lab_role, "payload");
   requireProof(validIdentity(p.target) && canonical(p.target) === canonical(identity(stable)), "target");
   requireProof(validIdentity(p.predecessor) && p.predecessor.build < p.target.build
     && newerVersion(p.target.version, p.predecessor.version)
-    && p.predecessor.minimum_pi_updater_version === stable.minimum_pi_updater_version, "predecessor_or_updater_changed");
+    && (changing || p.predecessor.minimum_pi_updater_version === stable.minimum_pi_updater_version), "predecessor_or_updater_changed");
+  if (changing) validateChange(p, policy);
   if (predecessor) requireProof(canonical(p.predecessor) === canonical(identity(predecessor)), "stale_predecessor");
 
   const start = time(p.started_at), end = time(p.completed_at);
@@ -98,16 +144,18 @@ function assertPayload(p, stable, predecessor, policy, now = Date.now()) {
 }
 
 function validateAttestation(envelope, stable, predecessor, policy, now) {
+  const changing = envelope?.schema_version === CHANGE_SCHEMA + "-attestation";
+  const schema = changing ? CHANGE_SCHEMA : SCHEMA;
   requireProof(exact(envelope, ["schema_version", "key_id", "payload", "signature"])
-    && envelope.schema_version === SCHEMA + "-attestation", "envelope");
+    && envelope.schema_version === schema + "-attestation", "envelope");
   const key = policy.trusted_keys?.[envelope.key_id];
   requireProof(typeof key === "string", "untrusted_key");
   const payload = decode(envelope.payload, 128 * 1024);
   const signature = decode(envelope.signature, 64);
-  requireProof(signature.length === 64 && verify(null, Buffer.concat([DOMAIN, payload]), key, signature), "signature");
+  requireProof(signature.length === 64 && verify(null, Buffer.concat([changing ? CHANGE_DOMAIN : DOMAIN, payload]), key, signature), "signature");
   const parsed = JSON.parse(payload.toString("utf8"));
   requireProof(JSON.stringify(parsed) === payload.toString("utf8"), "noncanonical_payload");
-  assertPayload(parsed, stable, predecessor, policy, now);
+  assertPayload(parsed, stable, predecessor, policy, now, schema);
   return parsed;
 }
 
@@ -125,13 +173,25 @@ function validateDashboardUpdate(root, stable, policy, predecessor) {
   if (!fs.existsSync(path.join(root, file))) return false;
   verifyDescriptor(stable, tag => readJson(root, "provenance/" + tag + ".json"));
   const evidence = validateAttestation(readJson(root, file), stable, predecessor, policy);
-  const prior = evidence.predecessor;
+  verifyPredecessor(root, evidence.predecessor);
+  if (evidence.schema_version === CHANGE_SCHEMA) {
+    const name = "apollo-pi-installer-v" + stable.version + "-build." + stable.build
+      + "-updater." + stable.minimum_pi_updater_version + ".json";
+    const relative = "installers/" + name;
+    const policyEntry = policy.fresh_install_releases?.[relative];
+    requireProof(policyEntry?.updater_record_path === file, "replacement_reference");
+    matchChange(evidence, readJson(root, relative));
+    require("./validate_pi_live_qualification").requireFreshInstallFor(root, stable, policy);
+  }
+  return true;
+}
+
+function verifyPredecessor(root, prior) {
   const provenance = readJson(root, "provenance/apollo-passive-v" + prior.version + "-build." + prior.build + ".json");
   requireProof(provenance.release.version === prior.version && provenance.release.build === prior.build
     && provenance.release.platform === "linux" && provenance.release.architecture === "arm64"
     && provenance.source.commit === prior.source_commit && provenance.package.sha256 === prior.sha256
     && provenance.package.byte_size === prior.byte_size, "predecessor_provenance");
-  return true;
 }
 
 function dashboardReplacementRecord(record, relative, root) {
@@ -188,4 +248,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { DOMAIN, SCHEMA, SCOPE, dashboardReplacementRecord, checkPromotionBase, updateEvidencePath, validateAttestation, validateDashboardUpdate };
+module.exports = { CHANGE_SCHEMA, CHANGE_DOMAIN, validateFreshUpdater, DOMAIN, SCHEMA, SCOPE, dashboardReplacementRecord, checkPromotionBase, updateEvidencePath, validateAttestation, validateDashboardUpdate };

@@ -5,6 +5,7 @@
     "installer_onboarding",
     "dashboard_bridge_compatibility",
     "dashboard_application_update",
+    "dashboard_updater_change",
     "installer_maintenance",
     "fresh_install"
   ],

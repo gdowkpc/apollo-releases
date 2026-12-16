@@ -93,3 +93,86 @@ test('fresh proof can reuse the exact updater bytes from a qualified dashboard r
  f.record.updater.unchanged_asset_hashes['ApolloUniversalPiUpdater-1.0.129.authority.json'].sha256='a'.repeat(64);
  assert.throws(()=>main.validateRecord(f.record,f.relative,f.root,f.policy),/unchanged_qualified_updater/);
 }));
+
+const dashboard = require("../scripts/validate_pi_dashboard_application_update");
+function changedUpdater(f) {
+  const readJson = file => JSON.parse(fs.readFileSync(path.join(f.root, file)));
+  const target = JSON.parse(fs.readFileSync(path.join(source, "stable/apollo-passive-receive-linux-arm64.json")));
+  // Keep this fixture on the archived 480 pairing when the live pointer moves.
+  const old = "apollo-pi-installer-v2.3.267-build.480-updater.1.0.129";
+  const original = "installers/" + old + ".json";
+  f.record = readJson(original);
+  f.payload = JSON.parse(Buffer.from(readJson(f.record.fresh_install_qualification.path).payload, "base64"));
+  const receipt = dashboard.updateEvidencePath(f.record.target);
+  const run = JSON.parse(Buffer.from(readJson(receipt).payload, "base64"));
+  const prior = clone(run.predecessor);
+  const next = old.replace("1.0.129", "1.0.130");
+  f.relative = "installers/" + next + ".json";
+  f.record.release_tag = next;
+  f.record.installer.filename = f.record.installer.filename.replace("1.0.129", "1.0.130");
+  f.record.fresh_install_qualification.path = "qualifications/" + next + ".fresh-install.json";
+  f.record.updater = JSON.parse(JSON.stringify(f.record.updater).replaceAll("1.0.129", "1.0.130"));
+  run.schema_version = dashboard.CHANGE_SCHEMA;
+  run.target.minimum_pi_updater_version = "1.0.130";
+  run.updater_change = {
+    updater: clone(f.record.updater), installer_bytes: f.record.installer.bytes,
+    installer_sha256: f.record.installer.sha256, replacement_receipt_sha256: fresh.hash("fixture transaction")
+  };
+  const app = f.record.target.release_tag;
+  const filename = readJson("provenance/" + app + ".json").package.filename;
+  const url = "https://github.com/gdowkpc/apollo-releases/releases/";
+  Object.assign(target, run.target, { artifact_filename: filename, release_page_url: url + "tag/" + app,
+    artifact_download_url: url + "download/" + app + "/" + filename });
+  fs.mkdirSync(path.join(f.root, "stable"));
+  fs.writeFileSync(path.join(f.root, "stable/apollo-passive-receive-linux-arm64.json"), JSON.stringify(target));
+  f.payload.release = main.expectedRelease(f.record);
+  const pin = f.policy.fresh_install_releases[f.relative] = {
+    ...f.policy.fresh_install_releases[original], release: clone(f.payload.release), updater_record_path: receipt
+  };
+  function seal(domain = dashboard.CHANGE_DOMAIN) {
+    const bytes = Buffer.from(JSON.stringify(run));
+    const envelope = { schema_version: dashboard.CHANGE_SCHEMA + "-attestation", key_id: "fixture",
+      payload: bytes.toString("base64"), signature: crypto.sign(null, Buffer.concat([domain, bytes]), privateKey).toString("base64") };
+    const text = JSON.stringify(envelope);
+    pin.updater_record_sha256_lf = fresh.hash(text);
+    fs.writeFileSync(path.join(f.root, receipt), text);
+    save(f);
+  }
+  return { run, seal, pin, prior, verify: () => dashboard.checkPromotionBase(f.root, prior) };
+}
+
+test("a higher updater floor requires both signatures against the same installer and three assets", () => withFixture(f => {
+  const { seal, verify, prior } = changedUpdater(f);
+  seal();
+  assert.doesNotThrow(verify);
+  prior.sha256 = "c".repeat(64);
+  assert.throws(verify, /stale_predecessor/);
+  f.payload.lab.physical_fresh_card = false;
+  save(f);
+  assert.throws(() => main.validateRecord(f.record, f.relative, f.root, f.policy), /fresh_install_lab/);
+}));
+
+test("a new updater rejects another signature domain and an unpinned envelope", () => withFixture(f => {
+  const { seal, pin, verify } = changedUpdater(f);
+  seal(dashboard.DOMAIN);
+  assert.throws(verify, /signature/);
+  seal();
+  pin.updater_record_sha256_lf = "0".repeat(64);
+  save(f);
+  assert.throws(verify, /updater_reference_digest/);
+}));
+
+for (const [reason, change, failure] of [
+  ["missing updater transaction", r => delete r.updater_change.replacement_receipt_sha256, /replacement/],
+  ["substituted installer", r => r.updater_change.installer_sha256 = "a".repeat(64), /replacement_pair/],
+  ["changed authority", r => r.updater_change.updater.unchanged_asset_hashes["ApolloUniversalPiUpdater-1.0.130.authority.json"].sha256 = "b".repeat(64), /replacement_pair/],
+  ["missing capsule", r => delete r.updater_change.updater.unchanged_asset_hashes["ApolloUniversalPiUpdater-1.0.130.controller-capsule.json"], /replacement_assets/],
+  ["downgrade", r => r.predecessor.minimum_pi_updater_version = "1.0.131", /updater_change/],
+  ["same boot", r => r.reboot.boot_fingerprint = r.upgrade.boot_fingerprint, /reboot/],
+  ["failed rollback", r => r.rollback.restored_archive_sha256 = r.target.sha256, /failed_activation_rollback/]
+]) test("updater change rejects " + reason, () => withFixture(f => {
+  const { run, seal, verify } = changedUpdater(f);
+  change(run);
+  seal();
+  assert.throws(verify, failure);
+}));
