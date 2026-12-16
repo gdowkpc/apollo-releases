@@ -47,8 +47,13 @@ function validateRecord(record,relative,root,policy,helpers){
  const provenance=JSON.parse(helpers.read(root,'provenance/apollo-passive-v'+expected.version+'-build.'+expected.build+'.json'));
  gate(provenance.qualification?.status==='qualified'&&provenance.source?.commit===expected.source_commit&&provenance.package?.sha256===expected.application_sha256,'application_provenance');
  const priorBytes=helpers.read(root,allowed.updater_record_path);gate(hash(priorBytes.toString().replace(/\r\n/g,'\n'))===allowed.updater_record_sha256_lf,'updater_reference_digest');
- const prior=JSON.parse(priorBytes);gate(['apollo-pi-installer-distribution-v2','apollo-pi-installer-distribution-v3'].includes(prior.schema_version),'updater_reference_scope');
- const checked=helpers.validateRecord(prior,allowed.updater_record_path,root,policy);gate(!checked.held&&['live_rf','installer_onboarding','dashboard_updater_replacement'].includes(checked.scope)&&equal(record.updater,prior.updater),'unchanged_qualified_updater');
+ const dashboard=require('./validate_pi_dashboard_application_update');
+ if(allowed.updater_record_path===dashboard.updateEvidencePath(record.target)){
+  dashboard.validateFreshUpdater(JSON.parse(priorBytes),record,provenance,root,policy);
+ }else{
+  const prior=JSON.parse(priorBytes);gate(['apollo-pi-installer-distribution-v2','apollo-pi-installer-distribution-v3'].includes(prior.schema_version),'updater_reference_scope');
+  const checked=helpers.validateRecord(prior,allowed.updater_record_path,root,policy);gate(!checked.held&&['live_rf','installer_onboarding','dashboard_updater_replacement'].includes(checked.scope)&&equal(record.updater,prior.updater),'unchanged_qualified_updater');
+ }
  const ref=record.fresh_install_qualification;gate(exact(ref,['path','sha256'])&&ref.path==='qualifications/'+tag+'.fresh-install.json'&&hex(ref.sha256)&&ref.sha256===allowed.evidence_sha256,'receipt_reference');
  const evidence=helpers.read(root,ref.path);gate(hash(evidence)===ref.sha256,'receipt_digest');validateEvidence(JSON.parse(evidence),expected,policy);
  return {held:false,record,scope:SCOPE};
