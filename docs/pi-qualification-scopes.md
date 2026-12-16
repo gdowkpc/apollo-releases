@@ -84,3 +84,21 @@ LF-normalized digest of this dashboard attestation in `updater_record_path`
 and `updater_record_sha256_lf`. Submit both proofs and the matching unsuffixed
 v3 installer record together. The physical fresh-card run still needs its own
 signature. Neither signature can substitute for the other.
+
+## Build 499 on existing installations
+
+The proposed exception concerns only the exact 2.3.286 Build 499 installer
+with updater 1.0.138 after stable 480. The two files in
+`fixtures/pi499-review/` are test inputs. They confer no approval.
+The production installer path, LF-normalized record and declaration digests,
+receiver binding, replacement receipt, all three updater assets and both
+application identities must match. The reviewed receiver entry and a trusted
+dashboard updater-change signature are mandatory. No fresh-install claim is
+accepted. Other releases keep their ordinary qualification requirements.
+
+Separate owner approval is required for the exact policy and release records.
+Installing the rule alone publishes nothing. The dashboard needs public access
+to the installer ZIP. Stable promotion would reach eligible automatic-update
+clients, including older versions. Keep the new-install page on 480 pending a
+physical fresh-card test. This exception does not verify a first boot or
+guarantee recovery if a 480 node exhausts the 499 download attempt.

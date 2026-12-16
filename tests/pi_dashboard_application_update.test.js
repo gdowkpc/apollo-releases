@@ -101,3 +101,99 @@ test("rollback and reboot must be observed, separate from the successful upgrade
     assert.throws(() => validateAttestation(envelope(payload), stable, previous, policy), expected);
   }
 });
+
+// These two templates only exist under fixtures. Never install the disposable
+// key or the synthetic traces in policy or in the release evidence tree.
+function example499(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pi499-review-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const decision = structuredClone(require("../fixtures/pi499-review/decision.template.json"));
+  const record = structuredClone(require("../fixtures/pi499-review/installer.template.json"));
+  const { target, predecessor, bench } = decision;
+  const relative = "installers/" + record.release_tag + ".json";
+  const receipt = updateEvidencePath(target);
+  const dashboard = require("../scripts/validate_pi_dashboard_application_update");
+  const live = require("../scripts/validate_pi_live_qualification");
+  const localPolicy = {
+    ...policy, allowed_qualification_scopes: [SCOPE, "dashboard_updater_change"],
+    trusted_keys: { [bench.key_id]: policy.trusted_keys.test },
+    dashboard_updater_benches: { [receipt]: structuredClone(bench) }
+  };
+  const next = { ...stable, ...target, artifact_filename: name(target),
+    release_page_url: origin + "tag/" + tag(target),
+    artifact_download_url: origin + "download/" + tag(target) + "/" + name(target) };
+  const radio = bench.receiver_sha256;
+  const proof = {
+    ...structuredClone(good), schema_version: dashboard.CHANGE_SCHEMA, predecessor, target,
+    lab_role: bench.lab_role, registered_before_install: true,
+    receiver: { service_profile: bench.service_profile, upgrade_sha256: radio,
+      reboot_sha256: radio, rollback_sha256: radio },
+    updater_change: structuredClone(decision.updater_change)
+  };
+  proof.upgrade.activated_archive_sha256 = proof.reboot.application_sha256 =
+    proof.rollback.attempted_archive_sha256 = target.sha256;
+  proof.rollback.restored_archive_sha256 = predecessor.sha256;
+  function write(file, value) {
+    const filePath = path.join(root, file);
+    fs.mkdirSync(path.dirname(filePath), {recursive: true});
+    fs.writeFileSync(filePath, JSON.stringify(value, null, 2) + "\n");
+  }
+  function seal() {
+    const signed = envelope(proof, dashboard.CHANGE_DOMAIN);
+    signed.key_id = bench.key_id;
+    signed.schema_version = dashboard.CHANGE_SCHEMA + "-attestation";
+    write(receipt, signed);
+  }
+  write("stable/apollo-passive-receive-linux-arm64.json", next);
+  write("policy/pi-live-qualification.json", localPolicy);
+  for (const release of [target, predecessor]) write("provenance/" + tag(release) + ".json", provenance(release));
+  write(relative, record);
+  write(record.owner_exception.path, decision);
+  seal();
+  const publish = () => live.validateRecord(record, relative, root, localPolicy);
+  const promote = () => checkPromotionBase(root, predecessor);
+  return {root, record, proof, decision, relative, next, localPolicy, live, write, seal, publish, promote, receipt};
+}
+
+test("499 accepts only the existing-installation scope and never reports a fresh install", t => {
+  const f = example499(t);
+  assert.equal(f.publish().scope, "pi499_existing_installations");
+  assert.equal(f.live.stableInstallerEligible(f.publish()), false);
+  assert.doesNotThrow(f.promote);
+  assert.equal(f.live.validateRepository(f.root).records, 1);
+  const archive = path.join(f.root, f.record.installer.filename);
+  fs.writeFileSync(archive, Buffer.alloc(f.record.installer.bytes));
+  assert.throws(() => require("../scripts/publish_pi_installer").prepare(
+    f.root, f.record.release_tag, archive), /qualified_installer_bytes_mismatch/);
+  assert.throws(() => f.live.requireFreshInstallFor(f.root, f.next, f.localPolicy), /fresh_install/);
+  assert.throws(() => checkPromotionBase(f.root, previous), /stale_predecessor/);
+  assert.throws(() => f.live.validateRecord(f.record, f.relative.replace("499", "500"), f.root, f.localPolicy));
+});
+
+for (const [reason, change] of [
+  ["wrong receiver", f => { f.proof.receiver.reboot_sha256 = hex("9"); f.seal(); }],
+  ["different replacement receipt", f => { f.proof.updater_change.replacement_receipt_sha256 = hex("7"); f.seal(); }],
+  ["changed signed installer size", f => { f.proof.updater_change.installer_bytes++; f.seal(); }],
+  ["altered updater asset", f => { Object.values(f.proof.updater_change.updater.unchanged_asset_hashes)[0].bytes++; f.seal(); }],
+  ["missing approval", f => { delete f.localPolicy.dashboard_updater_benches[f.receipt]; f.write("policy/pi-live-qualification.json", f.localPolicy); }],
+  ["unregistered baseline", f => { f.proof.registered_before_install = false; f.seal(); }],
+  ["missing signature", f => f.write(f.receipt, {})],
+  ["missing attestation", f => fs.unlinkSync(path.join(f.root, f.receipt))],
+  ["unapproved predecessor", f => { f.proof.predecessor = previous; f.seal(); }],
+  ["changed protected state", f => { f.proof.rollback.restored_state_sha256 = hex("8"); f.seal(); }],
+  ["forged signature", f => {
+    const signed = JSON.parse(fs.readFileSync(path.join(f.root, f.receipt)));
+    signed.signature = Buffer.alloc(64).toString("base64");
+    f.write(f.receipt, signed);
+  }],
+  ["different build", f => { f.record.target.build++; f.write(f.relative, f.record); }],
+  ["changed ZIP", f => { f.record.installer.sha256 = hex("1"); f.write(f.relative, f.record); }],
+  ["false fresh-install claim", f => { f.decision.fresh_card_qualified = true; f.write(f.record.owner_exception.path, f.decision); }],
+  ["missing rollback", f => { delete f.proof.rollback; f.seal(); }],
+  ["wrong target provenance", f => { f.write("provenance/" + tag(f.next) + ".json", provenance({...f.next, sha256: hex("8")})); }]
+]) test("499 refuses " + reason + " for both installer publication and promotion", t => {
+  const f = example499(t);
+  change(f);
+  assert.throws(f.publish);
+  assert.throws(f.promote);
+});
