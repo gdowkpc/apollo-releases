@@ -155,6 +155,30 @@ function example499(t) {
   return {root, record, proof, decision, relative, next, localPolicy, live, write, seal, publish, promote, receipt};
 }
 
+test("both validator commands handle the 499 transition and reject an invalid signature", t => {
+  const {spawnSync} = require("node:child_process");
+  const f = example499(t);
+  const scripts = path.join(f.root, "scripts");
+  fs.cpSync(path.resolve(__dirname, "../scripts"), scripts, {recursive: true});
+  const run = file => spawnSync(process.execPath, [path.join(scripts, file)], {
+    input: JSON.stringify(f.proof.predecessor), encoding: "utf8", timeout: 15000, windowsHide: true, shell: false
+  });
+  const entries = ["validate_pi_live_qualification.js", "validate_pi_dashboard_application_update.js"];
+  for (const file of entries) {
+    const result = run(file);
+    assert.equal(result.status, 0, result.stderr);
+    assert.doesNotMatch(result.stderr, /circular dependency/i);
+  }
+  const bad = JSON.parse(fs.readFileSync(path.join(f.root, f.receipt)));
+  bad.signature = Buffer.alloc(64).toString("base64");
+  f.write(f.receipt, bad);
+  for (const file of entries) {
+    const result = run(file);
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, /pi_dashboard_application_update_signature/);
+  }
+});
+
 test("499 accepts only the existing-installation scope and never reports a fresh install", t => {
   const f = example499(t);
   assert.equal(f.publish().scope, "pi499_existing_installations");

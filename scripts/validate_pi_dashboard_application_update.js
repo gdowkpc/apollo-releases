@@ -270,6 +270,9 @@ function checkPromotionBase(root, predecessor) {
   if (scope !== existing499.SCOPE) requireFreshInstallFor(root, stable, policy);
 }
 
+// The CLI can call the other validator, which imports this module in turn.
+module.exports = { verifyPredecessor, CHANGE_SCHEMA, CHANGE_DOMAIN, validateFreshUpdater, DOMAIN, SCHEMA, SCOPE, dashboardReplacementRecord, checkPromotionBase, updateEvidencePath, validateAttestation, validateDashboardUpdate };
+
 if (require.main === module) {
   try {
     requireProof(process.argv.length === 2, "usage");
@@ -280,5 +283,3 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-
-module.exports = { verifyPredecessor, CHANGE_SCHEMA, CHANGE_DOMAIN, validateFreshUpdater, DOMAIN, SCHEMA, SCOPE, dashboardReplacementRecord, checkPromotionBase, updateEvidencePath, validateAttestation, validateDashboardUpdate };

@@ -218,8 +218,10 @@ function validateRepository(root = ROOT) {
   }
   return {records: validated.length, signed: validated.filter(v => !v.held).length};
 }
+// The CLI can call the other validator, which imports this module in turn.
+module.exports = {DOMAIN, ONBOARDING_DOMAIN, ERRORS, hash, fingerprint, validateEvidence, validateOnboardingEvidence, expectedRelease, validateRecord, requireFreshInstallFor, stableInstallerEligible, validateRepository};
+
 if (require.main === module) {
   try { console.log("pi-live-qualification: PASS " + JSON.stringify(validateRepository())); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-module.exports = {DOMAIN, ONBOARDING_DOMAIN, ERRORS, hash, fingerprint, validateEvidence, validateOnboardingEvidence, expectedRelease, validateRecord, requireFreshInstallFor, stableInstallerEligible, validateRepository};
