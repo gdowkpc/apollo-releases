@@ -1,0 +1,33 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.286-build.499",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "eaec77cae71aef853d5b9b7e6dbe8382d78b4cc6"
+  },
+  "release": {
+    "version": "2.3.286",
+    "build": 499,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.286-build.499-linux-arm64.zip",
+    "byte_size": 24197496,
+    "sha256": "be5b9c17425fb9392ccd370dfa1e93619a350f5a86d2ec22f02b1e6c76ddda17",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Apollo Build 499 application source and recovery fix: https://github.com/gdowkpc/apollo/pull/1265",
+      "ARM64 qualification of the frozen Build 499 application with updater 1.0.138: https://github.com/gdowkpc/apollo/actions/runs/49847399489"
+    ]
+  }
+}
