@@ -1,17 +1,17 @@
 {
   "schema_version": "apollo-stable-release-v2",
-  "minimum_pi_updater_version": "1.0.129",
+  "minimum_pi_updater_version": "1.0.138",
   "product_id": "apollo-passive-receive",
   "platform": "linux",
   "architecture": "arm64",
-  "version": "2.3.267",
-  "build": 480,
-  "source_commit": "80a92d19543a450ff01a1a5cf3ddaba52f0584e9",
-  "published_at": "2026-12-13T17:22:38Z",
-  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.267-build.480",
-  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.267-build.480/ApolloPassiveReceive-2.3.267-build.480-linux-arm64.zip",
-  "artifact_filename": "ApolloPassiveReceive-2.3.267-build.480-linux-arm64.zip",
-  "byte_size": 25443572,
-  "sha256": "778edf544affb2153340b4f3d2da66d8f4cc6e839946d16591f19ae4ab3508f6",
-  "short_release_notes": "Adds a live signal-strength graph to single-frequency holds and fixes an RTL-SDR channel-release timeout when scanning resumes."
+  "version": "2.3.286",
+  "build": 499,
+  "source_commit": "eaec77cae71aef853d5b9b7e6dbe8382d78b4cc6",
+  "published_at": "2026-12-16T16:55:41Z",
+  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.286-build.499",
+  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.286-build.499/ApolloPassiveReceive-2.3.286-build.499-linux-arm64.zip",
+  "artifact_filename": "ApolloPassiveReceive-2.3.286-build.499-linux-arm64.zip",
+  "byte_size": 24197496,
+  "sha256": "be5b9c17425fb9392ccd370dfa1e93619a350f5a86d2ec22f02b1e6c76ddda17",
+  "short_release_notes": "For existing Pi installations. Fixes a setup warning during normal scan changes, clears stale update warnings and retries confirmed download failures once 499 is installed. Includes updater 1.0.138. Fresh-card installation has not been verified."
 }
