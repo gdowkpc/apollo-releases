@@ -265,6 +265,11 @@ function checkPromotionBase(root, predecessor) {
       }
     }
   }
+  if (stable.build === 501) {
+    requireProof(predecessor?.build === 500, "pi501_predecessor");
+    require("./validate_pi501_existing_installations").validatePromotion(root, stable, policy, predecessor);
+    return;
+  }
   if (stable.build === 500) {
     requireProof(predecessor?.build === 499, "pi500_predecessor");
     require("./validate_pi500_existing_installations").validatePromotion(root, stable, predecessor);

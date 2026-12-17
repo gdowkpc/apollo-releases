@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.288-build.501",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "adc7fb678d13e071ce564baa394cabe6848e94fb"
+  },
+  "release": {
+    "version": "2.3.288",
+    "build": 501,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.288-build.501-linux-arm64.zip",
+    "byte_size": 24200585,
+    "sha256": "cef029cd6ea361c4b4163a2faf698b00ae53e003c4a1c53394402b67ff181f4d",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "ARM64 application repair and package checks https://github.com/gdowkpc/apollo/pull/1273",
+      "Release security and recovery tests https://github.com/gdowkpc/apollo/actions/runs/50117019101",
+      "Signed RTL-SDR dashboard upgrade, reboot, authenticated check-in and forced rollback from 500 in qualifications/apollo-passive-v2.3.288-build.501.dashboard-update.json",
+      "Existing Pi installations only. Fresh installation and live observation delivery remain unverified."
+    ]
+  }
+}

@@ -270,3 +270,57 @@ test("500 binds one update decision and cannot supply fresh-install or signed be
   write(limited.RECORD, { ...record, installer: { ...record.installer, bytes: 1 } });
   assert.throws(() => checkPromotionBase(root, prior), /digest/);
 });
+
+test("501 requires signed dashboard evidence and cannot qualify a fresh install", t => {
+  const limited = require("../scripts/validate_pi501_existing_installations");
+  const live = require("../scripts/validate_pi_live_qualification");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pi501-review-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  function copy(relative) {
+    const dest = path.join(root, relative);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(__dirname, "..", relative), dest);
+    return JSON.parse(fs.readFileSync(dest));
+  }
+  function write(relative, value) { fs.writeFileSync(path.join(root, relative), JSON.stringify(value, null, 2) + "\n"); }
+  const localPolicy = copy("policy/pi-live-qualification.json");
+  const record = copy(limited.RECORD);
+  const decision = copy(record.owner_exception.path);
+  const prior = decision.predecessor;
+  copy("installers/apollo-pi-installer-v2.3.287-build.500-updater.1.0.138.json");
+  const proof = copy(decision.dashboard_qualification.path);
+  copy("provenance/apollo-passive-v2.3.287-build.500.json");
+  const targetPath = "provenance/" + record.target.release_tag + ".json";
+  const source = copy(targetPath);
+  const stable = { ...decision.target, published_at: "2026-12-17T23:50:00Z" };
+  const file = "stable/apollo-passive-receive-linux-arm64.json";
+  fs.mkdirSync(path.join(root, "stable"));
+  write(file, stable);
+  assert.doesNotThrow(() => checkPromotionBase(root, prior));
+  const result = live.validateRecord(record, limited.RECORD, root, localPolicy);
+  assert.equal(result.scope, limited.SCOPE);
+  assert.equal(live.stableInstallerEligible(result), false);
+  assert.throws(() => live.requireFreshInstallFor(root, stable, localPolicy), /fresh_install/);
+  assert.equal(validateDashboardUpdate(root, stable, localPolicy, prior), true);
+  assert.throws(() => checkPromotionBase(root, { ...prior, sha256: hex("1") }), /predecessor/);
+  assert.throws(() => checkPromotionBase(root, { ...prior, build: 480 }), /predecessor/);
+  for (const change of [{ sha256: hex("2") }, { source_commit: "1".repeat(40) },
+    { byte_size: 1 }, { minimum_pi_updater_version: "1.0.139" }, { artifact_download_url: "https://example.org/x" },
+    { short_release_notes: "Hardware verified" }, { published_at: prior.published_at }]) {
+    write(file, { ...stable, ...change });
+    assert.throws(() => checkPromotionBase(root, prior));
+  }
+  write(file, stable);
+  write(targetPath, { ...source, package: { ...source.package, sha256: hex("a") } });
+  assert.throws(() => checkPromotionBase(root, prior), /provenance/);
+  copy(targetPath);
+  assert.throws(() => limited.validateRecord(record, limited.RECORD, root, { ...localPolicy, trusted_keys: {} }), /untrusted_key/);
+  write(decision.dashboard_qualification.path, { ...proof, signature: Buffer.alloc(64).toString("base64") });
+  assert.throws(() => checkPromotionBase(root, prior), /digest/);
+  copy(decision.dashboard_qualification.path);
+  write(record.owner_exception.path, { ...decision, fresh_install_verified: true });
+  assert.throws(() => checkPromotionBase(root, prior), /digest/);
+  copy(record.owner_exception.path);
+  write(limited.RECORD, { ...record, installer: { ...record.installer, bytes: 1 } });
+  assert.throws(() => checkPromotionBase(root, prior), /digest/);
+});
