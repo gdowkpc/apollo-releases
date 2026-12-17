@@ -129,6 +129,8 @@ function expectedRelease(record) {
     installer_sha256: record.installer?.sha256, installer_bytes: record.installer?.bytes};
 }
 function validateRecord(record, relative, root, policy) {
+  if (relative === "installers/apollo-pi-installer-v2.3.287-build.500-updater.1.0.138.json")
+    return require("./validate_pi500_existing_installations").validateRecord(record, relative, root);
   const existing499 = require("./validate_pi499_existing_installations");
   if (existing499.matches(relative, record))
     return existing499.validateRecord(record, relative, root, policy, {read});
@@ -214,9 +216,10 @@ function validateRepository(root = ROOT) {
         && v.record.release.application_sha256===stable.sha256 && v.record.release.version===stable.version
         && v.record.minimum_updater_version===stable.minimum_pi_updater_version)
       || exactBuild443UpdateOnlyException(stable, root)
+      || (stable.build === 500 && require("./validate_pi500_existing_installations").validatePromotion(root, stable))
       || validateDashboardUpdate(root, stable, policy), "stable_requires_matching_qualified_installer");
   }
-  return {records: validated.length, signed: validated.filter(v => !v.held).length};
+  return {records: validated.length, signed: validated.filter(v => !v.held && !v.owner_exception).length};
 }
 // The CLI can call the other validator, which imports this module in turn.
 module.exports = {DOMAIN, ONBOARDING_DOMAIN, ERRORS, hash, fingerprint, validateEvidence, validateOnboardingEvidence, expectedRelease, validateRecord, requireFreshInstallFor, stableInstallerEligible, validateRepository};

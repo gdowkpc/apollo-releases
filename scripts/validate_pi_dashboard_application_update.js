@@ -265,6 +265,11 @@ function checkPromotionBase(root, predecessor) {
       }
     }
   }
+  if (stable.build === 500) {
+    requireProof(predecessor?.build === 499, "pi500_predecessor");
+    require("./validate_pi500_existing_installations").validatePromotion(root, stable, predecessor);
+    return;
+  }
   const scope = validatedScope(root, stable, policy, predecessor);
   requireProof(scope, "upgrade_evidence_required");
   if (scope !== existing499.SCOPE) requireFreshInstallFor(root, stable, policy);
