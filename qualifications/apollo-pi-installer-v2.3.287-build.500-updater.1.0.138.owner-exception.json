@@ -1,0 +1,48 @@
+{
+  "schema_version": "apollo-pi500-existing-installations-v1",
+  "scope": "existing_installations",
+  "policy": "https://github.com/gdowkpc/apollo/pull/1272",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.138",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.286",
+    "build": 499,
+    "source_commit": "eaec77cae71aef853d5b9b7e6dbe8382d78b4cc6",
+    "published_at": "2026-12-16T16:55:41Z",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.286-build.499",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.286-build.499/ApolloPassiveReceive-2.3.286-build.499-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.286-build.499-linux-arm64.zip",
+    "byte_size": 24197496,
+    "sha256": "be5b9c17425fb9392ccd370dfa1e93619a350f5a86d2ec22f02b1e6c76ddda17",
+    "short_release_notes": "For existing Pi installations. Fixes a setup warning during normal scan changes, clears stale update warnings and retries confirmed download failures once 499 is installed. Includes updater 1.0.138. Fresh-card installation has not been verified."
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.138",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.287",
+    "build": 500,
+    "source_commit": "8e994e4b24dfee154a3927acc221be64ad20f812",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.287-build.500",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.287-build.500/ApolloPassiveReceive-2.3.287-build.500-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.287-build.500-linux-arm64.zip",
+    "byte_size": 24197728,
+    "sha256": "d36c9a5367ca28e209d9a61b197acf39fff0d8963617cde3d153e6c437151172",
+    "short_release_notes": "Fixes a Step 3 prompt that could return during quiet periods on an approved Pi. Keeps updater 1.0.138. Physical upgrade, reboot, check-in and rollback testing is pending. Keep your existing registration and settings."
+  },
+  "new_install_listing": 499,
+  "hardware_verification": {
+    "registered_upgrade": false,
+    "reboot": false,
+    "authenticated_checkin": false,
+    "forced_rollback": false,
+    "live_reporting": false,
+    "fresh_install": false
+  },
+  "release_notes": "This download is for the built-in dashboard on existing Raspberry Pi installations. It contains the unchanged signed updater 1.0.138 files only. Use the RepeaterBook Live downloads page for a new installation. Build 500 fixes a recurring Step 3 prompt. Physical upgrade, reboot, authenticated check-in, rollback and clean-install tests are deferred. A failed installation may need manual recovery."
+}
