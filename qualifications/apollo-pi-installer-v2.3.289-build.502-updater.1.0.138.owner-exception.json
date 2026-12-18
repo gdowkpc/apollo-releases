@@ -1,0 +1,44 @@
+{
+  "schema_version": "apollo-pi502-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.138",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.288",
+    "build": 501,
+    "source_commit": "adc7fb678d13e071ce564baa394cabe6848e94fb",
+    "published_at": "2026-12-17T23:54:05Z",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.288-build.501",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.288-build.501/ApolloPassiveReceive-2.3.288-build.501-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.288-build.501-linux-arm64.zip",
+    "byte_size": 24200585,
+    "sha256": "cef029cd6ea361c4b4163a2faf698b00ae53e003c4a1c53394402b67ff181f4d",
+    "short_release_notes": "Helps restart a failed RTL-SDR radio service, improves installation diagnostics and corrects the support email address. Keeps updater 1.0.138. Tested upgrades from 499 and 500. For existing installations only."
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.138",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.289",
+    "build": 502,
+    "source_commit": "33919c72aeb7709068b259b41769abb2381ebd16",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.289-build.502",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.289-build.502/ApolloPassiveReceive-2.3.289-build.502-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.289-build.502-linux-arm64.zip",
+    "byte_size": 24203575,
+    "sha256": "e488a99ce46ca40728e6eb223acde67aeabc292e3eb502fbbe7db53d5e611db6",
+    "short_release_notes": "Keeps approved receivers renewing reporting during quiet periods when the saved map pin differs. Avoids repeating Step 3 and adds radio recovery diagnostics. Existing installations only. Updater 1.0.138 is unchanged."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.289-build.502.dashboard-update.json",
+    "sha256": "59080adca0be8610774c2b440d7c578df42e518e99931a11953be760fe66c07b"
+  },
+  "new_install_listing_build": 499,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "Existing installations only. Signed dashboard upgrade, reboot, check-in and rollback proof from Build 501. The unchanged updater ZIP has no new-install launcher."
+}

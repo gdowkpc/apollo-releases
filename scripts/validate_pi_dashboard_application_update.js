@@ -247,6 +247,11 @@ function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
   const policy = readJson(root, "policy/pi-live-qualification.json");
+  if (stable.build === 502) {
+    requireProof(predecessor?.build === 501, "pi502_predecessor");
+    require("./validate_pi502_existing_installations").validatePromotion(root, stable, policy, predecessor);
+    return;
+  }
   const { requireFreshInstallFor } = require("./validate_pi_live_qualification");
   const updater = stable.minimum_pi_updater_version;
   if (typeof updater === "string" && /^\d+\.\d+\.\d+$/.test(updater)) {
