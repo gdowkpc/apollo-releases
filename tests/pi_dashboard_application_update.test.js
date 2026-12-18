@@ -271,10 +271,12 @@ test("500 binds one update decision and cannot supply fresh-install or signed be
   assert.throws(() => checkPromotionBase(root, prior), /digest/);
 });
 
-test("501 requires signed dashboard evidence and cannot qualify a fresh install", t => {
-  const limited = require("../scripts/validate_pi501_existing_installations");
+for (const [build, limited, previousInstaller, published_at] of [
+  [501, require("../scripts/validate_pi501_existing_installations"), "installers/apollo-pi-installer-v2.3.287-build.500-updater.1.0.138.json", "2026-12-17T23:50:00Z"],
+  [502, require("../scripts/validate_pi502_existing_installations"), "installers/apollo-pi-installer-v2.3.288-build.501-updater.1.0.138.json", "2026-12-18T03:35:00Z"]
+]) test(build + " requires signed dashboard evidence and cannot qualify a fresh install", t => {
   const live = require("../scripts/validate_pi_live_qualification");
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pi501-review-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pi" + build + "-review-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   function copy(relative) {
     const dest = path.join(root, relative);
@@ -287,12 +289,14 @@ test("501 requires signed dashboard evidence and cannot qualify a fresh install"
   const record = copy(limited.RECORD);
   const decision = copy(record.owner_exception.path);
   const prior = decision.predecessor;
-  copy("installers/apollo-pi-installer-v2.3.287-build.500-updater.1.0.138.json");
+  const transport = copy(previousInstaller);
+  assert.equal(prior.build, build - 1);
+  assert.equal(decision.target.build, build);
   const proof = copy(decision.dashboard_qualification.path);
-  copy("provenance/apollo-passive-v2.3.287-build.500.json");
+  copy("provenance/apollo-passive-v" + prior.version + "-build." + prior.build + ".json");
   const targetPath = "provenance/" + record.target.release_tag + ".json";
   const source = copy(targetPath);
-  const stable = { ...decision.target, published_at: "2026-12-17T23:50:00Z" };
+  const stable = { ...decision.target, published_at };
   const file = "stable/apollo-passive-receive-linux-arm64.json";
   fs.mkdirSync(path.join(root, "stable"));
   write(file, stable);
@@ -321,6 +325,11 @@ test("501 requires signed dashboard evidence and cannot qualify a fresh install"
   write(record.owner_exception.path, { ...decision, fresh_install_verified: true });
   assert.throws(() => checkPromotionBase(root, prior), /digest/);
   copy(record.owner_exception.path);
+  write(previousInstaller, { ...transport, updater: { ...transport.updater, version: "1.0.139" } });
+  assert.throws(() => checkPromotionBase(root, prior), /digest/);
+  fs.unlinkSync(path.join(root, previousInstaller));
+  assert.throws(() => checkPromotionBase(root, prior), /ENOENT/);
+  copy(previousInstaller);
   write(limited.RECORD, { ...record, installer: { ...record.installer, bytes: 1 } });
   assert.throws(() => checkPromotionBase(root, prior), /digest/);
 });
