@@ -129,6 +129,8 @@ function expectedRelease(record) {
     installer_sha256: record.installer?.sha256, installer_bytes: record.installer?.bytes};
 }
 function validateRecord(record, relative, root, policy) {
+  const existing503 = require("./validate_pi503_existing_installations");
+  if (relative === existing503.RECORD) return existing503.validateRecord(record, relative, root, policy);
   const existing502 = require("./validate_pi502_existing_installations");
   if (relative === existing502.RECORD) return existing502.validateRecord(record, relative, root, policy);
   const existing501 = require("./validate_pi501_existing_installations");
@@ -212,7 +214,9 @@ function validateRepository(root = ROOT) {
   const validated = records.map(n => ({...validateRecord(JSON.parse(read(root,`installers/${n}`)),`installers/${n}`,root,policy),relative:`installers/${n}`}));
   const bridges = validateBridgeRepository(root,policy,validated);
   const stable = JSON.parse(read(root,"stable/apollo-passive-receive-linux-arm64.json"));
-  if (stable.build === 502) {
+  if (stable.build === 503) {
+    require("./validate_pi503_existing_installations").validatePromotion(root, stable, policy);
+  } else if (stable.build === 502) {
     require("./validate_pi502_existing_installations").validatePromotion(root, stable, policy);
   } else if (fingerprint(stable) !== policy.held_stable_fingerprint) {
     requireGate(validated.some(v => (stableInstallerEligible(v) || v.scope === "dashboard_updater_replacement") && v.record.target?.build === stable.build

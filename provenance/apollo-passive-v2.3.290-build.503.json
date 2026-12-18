@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.290-build.503",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "e9ecdc4409923d08b5862f1f4997762be2b87e39"
+  },
+  "release": {
+    "version": "2.3.290",
+    "build": 503,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.290-build.503-linux-arm64.zip",
+    "byte_size": 24204090,
+    "sha256": "dc86920b84742f97ba884490cabc6d5b23fbe9774903321f4a59cc6f5db7666f",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "ARM64 application repairs and package checks https://github.com/gdowkpc/apollo/pull/1279",
+      "Release security and recovery tests https://github.com/gdowkpc/apollo/actions/runs/50316995724",
+      "Signed RTL-SDR dashboard upgrade, reboot, authenticated check-in and forced rollback from 502 in qualifications/apollo-passive-v2.3.290-build.503.dashboard-update.json",
+      "Separate RTL-SDR upgrade, rollback and timer retry from 499 passed with a local transfer interruption and shortened retry wait. Existing installations only. Fresh installation and live observation delivery remain unverified."
+    ]
+  }
+}
