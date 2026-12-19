@@ -274,7 +274,8 @@ test("500 binds one update decision and cannot supply fresh-install or signed be
 for (const [build, limited, previousInstaller, published_at] of [
   [501, require("../scripts/validate_pi501_existing_installations"), "installers/apollo-pi-installer-v2.3.287-build.500-updater.1.0.138.json", "2026-12-17T23:50:00Z"],
   [502, require("../scripts/validate_pi502_existing_installations"), "installers/apollo-pi-installer-v2.3.288-build.501-updater.1.0.138.json", "2026-12-18T03:35:00Z"],
-  [503, require("../scripts/validate_pi503_existing_installations"), "installers/apollo-pi-installer-v2.3.289-build.502-updater.1.0.138.json", "2026-12-18T16:30:00Z"]
+  [503, require("../scripts/validate_pi503_existing_installations"), "installers/apollo-pi-installer-v2.3.289-build.502-updater.1.0.138.json", "2026-12-18T16:30:00Z"],
+  [504, require("../scripts/validate_pi504_existing_installations"), "installers/apollo-pi-installer-v2.3.290-build.503-updater.1.0.138.json", "2026-12-19T00:42:00Z"]
 ]) test(build + " requires signed dashboard evidence and cannot qualify a fresh install", t => {
   const live = require("../scripts/validate_pi_live_qualification");
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pi" + build + "-review-"));

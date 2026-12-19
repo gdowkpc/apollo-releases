@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.291-build.504",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "ea0d53093e4093d9afdadc3a53395b07fe79bd13"
+  },
+  "release": {
+    "version": "2.3.291",
+    "build": 504,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.291-build.504-linux-arm64.zip",
+    "byte_size": 24206304,
+    "sha256": "13b24989ffd58d7bc9bdc9d2baedf9c68fa7bf6d89eb01e1168b98c4938b39b0",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "ARM64 reliability repairs https://github.com/gdowkpc/apollo/pull/1282",
+      "Linux security suite https://github.com/gdowkpc/apollo/actions/runs/50397048272",
+      "Signed RTL-SDR dashboard upgrade, reboot, authenticated check-in and forced rollback from 503 in qualifications/apollo-passive-v2.3.291-build.504.dashboard-update.json",
+      "Separate 499 upgrade and rollback passed. One organic report matched production intake in a separate 504 guest. Packaged scheduler recovered a real interrupted download using the 502 to 503 fixture with simulated activation. No fresh installation tested."
+    ]
+  }
+}
