@@ -1,0 +1,45 @@
+{
+  "schema_version": "apollo-pi507-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.138",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.293",
+    "build": 506,
+    "source_commit": "b853cba48fea4e665fb2393d5746007b9e8fd11a",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.293-build.506",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.293-build.506/ApolloPassiveReceive-2.3.293-build.506-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.293-build.506-linux-arm64.zip",
+    "byte_size": 24207621,
+    "sha256": "0e9f2f4461c77b084ede9e41100ea712d047acdb8f4ffc4bb72d1ba66699b646",
+    "short_release_notes": "Restarts the RTL-SDR radio service after an unexpected exit. Service check-ins can include a failed update’s build number and a short reason. Existing installations only. Updater 1.0.138 is unchanged.",
+    "published_at": "2026-12-19T15:08:00Z"
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.138",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.294",
+    "build": 507,
+    "source_commit": "6d2635ffd4d7d230ab2e33ce4fba4c99c8821f97",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.294-build.507",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.294-build.507/ApolloPassiveReceive-2.3.294-build.507-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.294-build.507-linux-arm64.zip",
+    "byte_size": 24208091,
+    "sha256": "cea67074c4561a867ae84943d91059d7aa826069d51fac6b33a103dbca238866",
+    "short_release_notes": "Adds scan progress and report queue status to routine check-ins. Reporting preferences are unchanged. Existing installations only. Updater 1.0.138 is unchanged."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.294-build.507.dashboard-update.json",
+    "sha256": "effcf3ee60934bec5ffc2bd49719a9231599731da8163e06b99c55b6a11f771d"
+  },
+  "new_install_listing_build": 499,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "Existing installations only. Signed dashboard upgrade, reboot, check-in and rollback from Build 506. The unchanged updater ZIP has no new-install launcher. Live observation delivery and fresh installation are unverified.",
+  "release_notes": "Dashboard update files for Build 507 with updater 1.0.138. Existing Raspberry Pi installations only. This ZIP contains the updater, its signed authority and controller capsule. It has no fresh-install launcher. Use Build 499 for new installations."
+}

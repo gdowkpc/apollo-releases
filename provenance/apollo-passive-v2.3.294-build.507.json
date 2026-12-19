@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.294-build.507",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "6d2635ffd4d7d230ab2e33ce4fba4c99c8821f97"
+  },
+  "release": {
+    "version": "2.3.294",
+    "build": 507,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.294-build.507-linux-arm64.zip",
+    "byte_size": 24208091,
+    "sha256": "cea67074c4561a867ae84943d91059d7aa826069d51fac6b33a103dbca238866",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Scan and queue status https://github.com/gdowkpc/apollo/pull/1290",
+      "ARM64 security suite https://github.com/gdowkpc/apollo/actions/runs/50512835253",
+      "Signed RTL-SDR upgrade, reboot, authenticated check-in and forced rollback from Build 506 in qualifications/apollo-passive-v2.3.294-build.507.dashboard-update.json",
+      "Separate 499 upgrade and rollback passed. Both recovered after a forced radio exit. Reporting off. Fresh installation and live observation delivery unverified."
+    ]
+  }
+}
