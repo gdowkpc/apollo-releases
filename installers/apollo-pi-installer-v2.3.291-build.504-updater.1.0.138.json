@@ -1,0 +1,39 @@
+{
+  "schema_version": "apollo-pi-installer-owner-exception-v1",
+  "publication_status": "owner_authorized_exception",
+  "qualification_scope": "owner_release_exception",
+  "release_tag": "apollo-pi-installer-v2.3.291-build.504-updater.1.0.138",
+  "target": {
+    "version": "2.3.291",
+    "build": 504,
+    "source_commit": "ea0d53093e4093d9afdadc3a53395b07fe79bd13",
+    "release_tag": "apollo-passive-v2.3.291-build.504",
+    "sha256": "13b24989ffd58d7bc9bdc9d2baedf9c68fa7bf6d89eb01e1168b98c4938b39b0"
+  },
+  "installer": {
+    "filename": "Apollo-Pi-Installer-2.3.291-build.504-updater.1.0.138-linux-arm64.zip",
+    "bytes": 342113,
+    "sha256": "317bd7a62a3c6de615625f73e4a332368ff4afe215e20800358ce58bb80db6b3"
+  },
+  "updater": {
+    "version": "1.0.138",
+    "unchanged_asset_hashes": {
+      "ApolloUniversalPiUpdater-1.0.138-linux-arm64.zip": {
+        "bytes": 344888,
+        "sha256": "a7c55584f2d66c20bc5a779553375b83f4e49067b0402111ed8254ebffd35124"
+      },
+      "ApolloUniversalPiUpdater-1.0.138.authority.json": {
+        "bytes": 1171,
+        "sha256": "d1d77fa72c240ec6014a98d36b27828222d47fb5fb12cf07f4ce985d106adef0"
+      },
+      "ApolloUniversalPiUpdater-1.0.138.controller-capsule.json": {
+        "bytes": 6657,
+        "sha256": "dbdbb3777d64335ae4dd095e6f1427f2f5c287420409716671e06cf3f9687e60"
+      }
+    }
+  },
+  "owner_exception": {
+    "path": "qualifications/apollo-pi-installer-v2.3.291-build.504-updater.1.0.138.owner-exception.json",
+    "sha256": "25d22e172e549091ebcf2b95e5e4625c923234b06b58594ec4bcca50f8da45cf"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "apollo-pi504-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.138",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.290",
+    "build": 503,
+    "source_commit": "e9ecdc4409923d08b5862f1f4997762be2b87e39",
+    "published_at": "2026-12-18T17:35:30Z",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.290-build.503",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.290-build.503/ApolloPassiveReceive-2.3.290-build.503-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.290-build.503-linux-arm64.zip",
+    "byte_size": 24204090,
+    "sha256": "dc86920b84742f97ba884490cabc6d5b23fbe9774903321f4a59cc6f5db7666f",
+    "short_release_notes": "Retries a timed-out RTL-SDR startup and rechecks temporarily unavailable receivers without repeating Step 3 when saved map pins differ. Existing installations only. Updater 1.0.138 is unchanged."
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.138",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.291",
+    "build": 504,
+    "source_commit": "ea0d53093e4093d9afdadc3a53395b07fe79bd13",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.291-build.504",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.291-build.504/ApolloPassiveReceive-2.3.291-build.504-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.291-build.504-linux-arm64.zip",
+    "byte_size": 24206304,
+    "sha256": "13b24989ffd58d7bc9bdc9d2baedf9c68fa7bf6d89eb01e1168b98c4938b39b0",
+    "short_release_notes": "Avoids redundant downloads and reporting checks, and keeps approved receivers from repeating setup during temporary radio interruptions. Existing installations only. Updater 1.0.138 is unchanged."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.291-build.504.dashboard-update.json",
+    "sha256": "2d00fd6bc4a4b331e2315ab687ec6bf1fec17502cb51026ba66eef1eeda2bb9d"
+  },
+  "new_install_listing_build": 499,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "Existing installations only. Signed dashboard upgrade, reboot, check-in and rollback from Build 503. The unchanged updater ZIP has no new-install launcher. Live delivery was verified separately outside this signed dashboard scope."
+}
