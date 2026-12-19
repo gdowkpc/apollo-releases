@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.293-build.506",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "b853cba48fea4e665fb2393d5746007b9e8fd11a"
+  },
+  "release": {
+    "version": "2.3.293",
+    "build": 506,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.293-build.506-linux-arm64.zip",
+    "byte_size": 24207621,
+    "sha256": "0e9f2f4461c77b084ede9e41100ea712d047acdb8f4ffc4bb72d1ba66699b646",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Radio recovery and bounded health diagnostics https://github.com/gdowkpc/apollo/pull/1287",
+      "ARM64 security suite https://github.com/gdowkpc/apollo/actions/runs/50494646528",
+      "Signed RTL-SDR dashboard upgrade, reboot, authenticated check-in and forced rollback from 504 in qualifications/apollo-passive-v2.3.293-build.506.dashboard-update.json",
+      "Separate 499 upgrade and rollback passed. Both guests recovered after a forced radio exit. Reporting disabled. No fresh installation or public delivery tested."
+    ]
+  }
+}
