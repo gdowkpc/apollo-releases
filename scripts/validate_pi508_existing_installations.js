@@ -7,7 +7,7 @@ const path = require("node:path");
 const { isDeepStrictEqual: equal } = require("node:util");
 const { validate } = require("./validate_pi_updater_requirement");
 const RECORD = "installers/apollo-pi-installer-v2.3.295-build.508-updater.1.0.138.json";
-const DIGEST = "a825d1eb662811ed7da7293dede465b05388fca3bc5d348d5639e53ffe334742";
+const DIGEST = "97499fd8141ded4f46a25f5af6cb0ed644bedb7a120337543a6937eb63c58f09";
 const SCOPE = "pi508_existing_installations";
 
 function check(ok, field) {
@@ -23,6 +23,8 @@ function pinned(root, relative, digest) {
 }
 
 function validateRecord(record, relative, root, policy) {
+  // Shipped dashboards reject draft records even when their digest is pinned.
+  check(record?.publication_status === "owner_authorized_exception", "publication_status");
   check(relative === RECORD && equal(record, pinned(root, RECORD, DIGEST)), "record");
   const ref = record.owner_exception;
   const decision = pinned(root, ref.path, ref.sha256);

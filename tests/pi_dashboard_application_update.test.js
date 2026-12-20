@@ -311,6 +311,11 @@ for (const [build, limited, previousInstaller, published_at] of [
   assert.equal(live.stableInstallerEligible(result), false);
   assert.throws(() => live.requireFreshInstallFor(root, stable, localPolicy), /fresh_install/);
   assert.equal(validateDashboardUpdate(root, stable, localPolicy, prior), true);
+  if (build === 508) {
+    assert.equal(record.publication_status, "owner_authorized_exception");
+    assert.throws(() => limited.validateRecord({ ...record, publication_status: "pending_owner_review" },
+      limited.RECORD, root, localPolicy), /publication_status/);
+  }
   if (build === 506 || build === 507 || build === 508) {
     assert.throws(() => checkPromotionBase(root, { ...prior, build: 505 }), /predecessor/);
     assert.match(result.owner_exception.release_notes, /no fresh-install launcher/);

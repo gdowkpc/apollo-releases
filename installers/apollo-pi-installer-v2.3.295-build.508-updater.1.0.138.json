@@ -1,6 +1,6 @@
 {
   "schema_version": "apollo-pi-installer-owner-exception-v1",
-  "publication_status": "pending_owner_review",
+  "publication_status": "owner_authorized_exception",
   "qualification_scope": "owner_release_exception",
   "release_tag": "apollo-pi-installer-v2.3.295-build.508-updater.1.0.138",
   "target": {
