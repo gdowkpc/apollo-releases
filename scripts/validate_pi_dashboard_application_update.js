@@ -71,8 +71,7 @@ function validUpdater(value) {
 
 // A replacement uses a separate signed domain. Pin the owned bench for this
 // exact target; no lab profile is implicitly authorized by the signing key.
-function validateBench(p, policy, keyId) {
-  const approval = policy.dashboard_updater_benches?.[updateEvidencePath(p.target)];
+function validateBench(p, policy, keyId, approval = policy.dashboard_updater_benches?.[updateEvidencePath(p.target)]) {
   const receiver = p.receiver;
   requireProof(exact(approval, ["key_id", "lab_role", "service_profile", "receiver_sha256"])
     && typeof keyId === "string" && approval.key_id === keyId && approval.lab_role === p.lab_role
@@ -124,15 +123,26 @@ function assertPayload(p, stable, predecessor, policy, now = Date.now(), schema 
   requireProof(policy.allowed_qualification_scopes?.includes(SCOPE), "scope");
   const changing = schema === CHANGE_SCHEMA;
   const fields = ["schema_version", "target", "predecessor", "lab_role", "started_at", "completed_at", "upgrade", "reboot", "rollback"];
-  if (changing) fields.push("updater_change", "receiver", "registered_before_install");
-  requireProof(exact(p, fields) && p.schema_version === schema && (changing || p.lab_role === policy.required_lab_role), "payload");
+  // Build 508 only. The app-only exception binds all phases to the reviewed RSP1B run.
+  const rsp508 = !changing && stable.build === 508 && p?.lab_role === "owned-rsp1b-bench";
+  if (changing) fields.push("updater_change");
+  if (changing || rsp508) fields.push("receiver", "registered_before_install");
+  requireProof(exact(p, fields) && p.schema_version === schema && (changing || rsp508 || p.lab_role === policy.required_lab_role), "payload");
   requireProof(validIdentity(p.target) && canonical(p.target) === canonical(identity(stable)), "target");
   requireProof(validIdentity(p.predecessor) && p.predecessor.build < p.target.build
     && newerVersion(p.target.version, p.predecessor.version)
     && (changing || p.predecessor.minimum_pi_updater_version === stable.minimum_pi_updater_version), "predecessor_or_updater_changed");
-  if (changing) {
-    validateBench(p, policy, keyId);
-    validateChange(p, policy);
+  if (changing) validateBench(p, policy, keyId);
+  if (changing) validateChange(p, policy);
+  if (rsp508) {
+    validateBench(p, policy, keyId, {
+      key_id: "owned-rtl-lab-3bf54ad6d4986de4", lab_role: "owned-rsp1b-bench",
+      service_profile: "existing_ka9q_rsp1b",
+      receiver_sha256: "8cae7844ef88608479f68652874965cef01370c049c1f95eaf98ac08ae158ed9"
+    });
+    requireProof(p.predecessor.build === 507 && p.target.minimum_pi_updater_version === "1.0.138"
+      && createHash("sha256").update(JSON.stringify(p)).digest("hex") ===
+        "3f250e6b031018252fdb0680393f421656703dc70bf6ccaa928158fa59b7c036", "pi508_run");
   }
   if (predecessor) requireProof(canonical(p.predecessor) === canonical(identity(predecessor)), "stale_predecessor");
 
@@ -247,6 +257,11 @@ function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
   const policy = readJson(root, "policy/pi-live-qualification.json");
+  if (stable.build === 508) {
+    requireProof(predecessor?.build === 507, "pi508_predecessor");
+    require("./validate_pi508_existing_installations").validatePromotion(root, stable, policy, predecessor);
+    return;
+  }
   if (stable.build === 507) {
     requireProof(predecessor?.build === 506, "pi507_predecessor");
     require("./validate_pi507_existing_installations").validatePromotion(root, stable, policy, predecessor);
