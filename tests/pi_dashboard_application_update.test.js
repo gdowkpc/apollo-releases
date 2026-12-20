@@ -278,7 +278,8 @@ for (const [build, limited, previousInstaller, published_at] of [
   [504, require("../scripts/validate_pi504_existing_installations"), "installers/apollo-pi-installer-v2.3.290-build.503-updater.1.0.138.json", "2026-12-19T00:42:00Z"],
   [506, require("../scripts/validate_pi506_existing_installations"), "installers/apollo-pi-installer-v2.3.291-build.504-updater.1.0.138.json", "2026-12-19T15:08:00Z"],
   [507, require("../scripts/validate_pi507_existing_installations"), "installers/apollo-pi-installer-v2.3.293-build.506-updater.1.0.138.json", "2026-12-19T19:00:00Z"],
-  [508, require("../scripts/validate_pi508_existing_installations"), "installers/apollo-pi-installer-v2.3.294-build.507-updater.1.0.138.json", "2026-12-20T16:30:00Z"]
+  [508, require("../scripts/validate_pi508_existing_installations"), "installers/apollo-pi-installer-v2.3.294-build.507-updater.1.0.138.json", "2026-12-20T16:30:00Z"],
+  [509, require("../scripts/validate_pi509_existing_installations"), "installers/apollo-pi-installer-v2.3.294-build.507-updater.1.0.138.json", "2026-12-20T18:52:00Z"]
 ]) test(build + " requires signed dashboard evidence and cannot qualify a fresh install", t => {
   const live = require("../scripts/validate_pi_live_qualification");
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pi" + build + "-review-"));
@@ -295,7 +296,7 @@ for (const [build, limited, previousInstaller, published_at] of [
   const decision = copy(record.owner_exception.path);
   const prior = decision.predecessor;
   const transport = copy(previousInstaller);
-  assert.equal(prior.build, build === 506 ? 504 : build - 1);
+  assert.equal(prior.build, build === 506 ? 504 : build === 509 ? 507 : build - 1);
   assert.equal(decision.target.build, build);
   const proof = copy(decision.dashboard_qualification.path);
   copy("provenance/apollo-passive-v" + prior.version + "-build." + prior.build + ".json");
@@ -336,7 +337,14 @@ for (const [build, limited, previousInstaller, published_at] of [
     assert.throws(() => limited.validateRecord({ ...record, publication_status: "pending_owner_review" },
       limited.RECORD, root, localPolicy), /publication_status/);
   }
-  if (build === 506 || build === 507 || build === 508) {
+  if (build === 509) {
+    assert.equal(decision.new_install_listing_build, 508);
+    assert.equal(decision.rtl_sdr_verified, false);
+    assert.equal(decision.fresh_install_verified, false);
+    assert.throws(() => checkPromotionBase(root, { ...prior, build: 508 }), /predecessor/);
+    assert.throws(() => limited.validateRecord({ ...record, publication_status: "pending_owner_review" }, limited.RECORD, root, localPolicy), /publication_status/);
+  }
+  if (build === 506 || build === 507 || build === 508 || build === 509) {
     assert.throws(() => checkPromotionBase(root, { ...prior, build: 505 }), /predecessor/);
     assert.match(result.owner_exception.release_notes, /no fresh-install launcher/);
   }
@@ -356,7 +364,7 @@ for (const [build, limited, previousInstaller, published_at] of [
   write(decision.dashboard_qualification.path, { ...proof, signature: Buffer.alloc(64).toString("base64") });
   assert.throws(() => checkPromotionBase(root, prior), /digest/);
   copy(decision.dashboard_qualification.path);
-  for (const change of [{ new_install_listing_build: build }, { observation_delivery_verified: true }]) {
+  for (const change of [{ new_install_listing_build: build }, { observation_delivery_verified: true }, { rtl_sdr_verified: true }, { fresh_install_verified: true }]) {
     write(record.owner_exception.path, { ...decision, ...change });
     assert.throws(() => checkPromotionBase(root, prior), /digest/);
   }

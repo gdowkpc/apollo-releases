@@ -126,8 +126,9 @@ function assertPayload(p, stable, predecessor, policy, now = Date.now(), schema 
   // Build 508 only. The app-only exception binds all phases to the reviewed RSP1B run.
   const rsp508 = !changing && stable.build === 508 && p?.lab_role === "owned-rsp1b-bench";
   if (changing) fields.push("updater_change");
-  if (changing || rsp508) fields.push("receiver", "registered_before_install");
-  requireProof(exact(p, fields) && p.schema_version === schema && (changing || rsp508 || p.lab_role === policy.required_lab_role), "payload");
+  const rsp509 = !changing && stable.build === 509 && p?.lab_role === "owned-rsp1b-bench";
+  if (changing || rsp508 || rsp509) fields.push("receiver", "registered_before_install");
+  requireProof(exact(p, fields) && p.schema_version === schema && (changing || rsp508 || rsp509 || p.lab_role === policy.required_lab_role), "payload");
   requireProof(validIdentity(p.target) && canonical(p.target) === canonical(identity(stable)), "target");
   requireProof(validIdentity(p.predecessor) && p.predecessor.build < p.target.build
     && newerVersion(p.target.version, p.predecessor.version)
@@ -143,6 +144,16 @@ function assertPayload(p, stable, predecessor, policy, now = Date.now(), schema 
     requireProof(p.predecessor.build === 507 && p.target.minimum_pi_updater_version === "1.0.138"
       && createHash("sha256").update(JSON.stringify(p)).digest("hex") ===
         "3f250e6b031018252fdb0680393f421656703dc70bf6ccaa928158fa59b7c036", "pi508_run");
+  }
+  if (rsp509) {
+    validateBench(p, policy, keyId, {
+      key_id: "owned-rtl-lab-3bf54ad6d4986de4", lab_role: "owned-rsp1b-bench",
+      service_profile: "existing_ka9q_rsp1b",
+      receiver_sha256: "0836baaae893cf5274626ba6d8a498308ecdf2e75f1ee2c92ea1eb04b34cceee"
+    });
+    requireProof(p.predecessor.build === 507 && p.target.minimum_pi_updater_version === "1.0.138"
+      && createHash("sha256").update(JSON.stringify(p)).digest("hex") ===
+        "5c58a1c58a05f802e7ceae9f5431dd68353dfcb0143ed693f85c75c5ae678100", "pi509_run");
   }
   if (predecessor) requireProof(canonical(p.predecessor) === canonical(identity(predecessor)), "stale_predecessor");
 
@@ -257,6 +268,11 @@ function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
   const policy = readJson(root, "policy/pi-live-qualification.json");
+  if (stable.build === 509) {
+    requireProof(predecessor?.build === 507, "pi509_predecessor");
+    require("./validate_pi509_existing_installations").validatePromotion(root, stable, policy, predecessor);
+    return;
+  }
   if (stable.build === 508) {
     requireProof(predecessor?.build === 507, "pi508_predecessor");
     require("./validate_pi508_existing_installations").validatePromotion(root, stable, policy, predecessor);
