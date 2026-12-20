@@ -277,7 +277,8 @@ for (const [build, limited, previousInstaller, published_at] of [
   [503, require("../scripts/validate_pi503_existing_installations"), "installers/apollo-pi-installer-v2.3.289-build.502-updater.1.0.138.json", "2026-12-18T16:30:00Z"],
   [504, require("../scripts/validate_pi504_existing_installations"), "installers/apollo-pi-installer-v2.3.290-build.503-updater.1.0.138.json", "2026-12-19T00:42:00Z"],
   [506, require("../scripts/validate_pi506_existing_installations"), "installers/apollo-pi-installer-v2.3.291-build.504-updater.1.0.138.json", "2026-12-19T15:08:00Z"],
-  [507, require("../scripts/validate_pi507_existing_installations"), "installers/apollo-pi-installer-v2.3.293-build.506-updater.1.0.138.json", "2026-12-19T19:00:00Z"]
+  [507, require("../scripts/validate_pi507_existing_installations"), "installers/apollo-pi-installer-v2.3.293-build.506-updater.1.0.138.json", "2026-12-19T19:00:00Z"],
+  [508, require("../scripts/validate_pi508_existing_installations"), "installers/apollo-pi-installer-v2.3.294-build.507-updater.1.0.138.json", "2026-12-20T16:30:00Z"]
 ]) test(build + " requires signed dashboard evidence and cannot qualify a fresh install", t => {
   const live = require("../scripts/validate_pi_live_qualification");
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pi" + build + "-review-"));
@@ -310,7 +311,7 @@ for (const [build, limited, previousInstaller, published_at] of [
   assert.equal(live.stableInstallerEligible(result), false);
   assert.throws(() => live.requireFreshInstallFor(root, stable, localPolicy), /fresh_install/);
   assert.equal(validateDashboardUpdate(root, stable, localPolicy, prior), true);
-  if (build === 506 || build === 507) {
+  if (build === 506 || build === 507 || build === 508) {
     assert.throws(() => checkPromotionBase(root, { ...prior, build: 505 }), /predecessor/);
     assert.match(result.owner_exception.release_notes, /no fresh-install launcher/);
   }
