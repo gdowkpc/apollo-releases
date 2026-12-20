@@ -129,6 +129,8 @@ function expectedRelease(record) {
     installer_sha256: record.installer?.sha256, installer_bytes: record.installer?.bytes};
 }
 function validateRecord(record, relative, root, policy) {
+  const clean508 = require("./validate_pi508_clean_exception");
+  if (relative === clean508.RECORD) return clean508.validateRecord(record, relative, root, policy);
   const existing508 = require("./validate_pi508_existing_installations");
   if (relative === existing508.RECORD) return existing508.validateRecord(record, relative, root, policy);
   const existing507 = require("./validate_pi507_existing_installations");

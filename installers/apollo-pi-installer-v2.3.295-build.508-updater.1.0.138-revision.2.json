@@ -1,0 +1,39 @@
+{
+  "schema_version": "apollo-pi508-clean-exception-v1",
+  "release_tag": "apollo-pi-installer-v2.3.295-build.508-updater.1.0.138-revision.2",
+  "installer_revision": 2,
+  "qualification_scope": "pi508_clean_install_exception",
+  "target": {
+    "version": "2.3.295",
+    "build": 508,
+    "source_commit": "4928a8dbeaf880dff6217aac640a1eeea1ca06e1",
+    "release_tag": "apollo-passive-v2.3.295-build.508",
+    "sha256": "5ae046eed32c7c45b215cd8c6121d73d1a144720f830bd971235421081d1ab1b"
+  },
+  "updater": {
+    "version": "1.0.138",
+    "unchanged_asset_hashes": {
+      "ApolloUniversalPiUpdater-1.0.138-linux-arm64.zip": {
+        "bytes": 344888,
+        "sha256": "a7c55584f2d66c20bc5a779553375b83f4e49067b0402111ed8254ebffd35124"
+      },
+      "ApolloUniversalPiUpdater-1.0.138.authority.json": {
+        "bytes": 1171,
+        "sha256": "d1d77fa72c240ec6014a98d36b27828222d47fb5fb12cf07f4ce985d106adef0"
+      },
+      "ApolloUniversalPiUpdater-1.0.138.controller-capsule.json": {
+        "bytes": 6657,
+        "sha256": "dbdbb3777d64335ae4dd095e6f1427f2f5c287420409716671e06cf3f9687e60"
+      }
+    }
+  },
+  "installer": {
+    "filename": "Apollo-Pi-Installer-2.3.295-build.508-updater.1.0.138-revision.2-linux-arm64.zip",
+    "bytes": 382447,
+    "sha256": "cef3ea51a0997ac91954c81bae68c44b02c09a4b979ec52841b6796df521d761"
+  },
+  "launcher_sha256": "ad254086c68c91873ad578f1740ce842f5a97847834d41054fdeacb08cc913bb",
+  "source_tests": "https://github.com/gdowkpc/apollo/actions/runs/50649535249",
+  "fresh_install_verified": false,
+  "release_notes": "Complete installer for Apollo Build 508 on 64-bit Raspberry Pi OS (Trixie). Build 508 has not been tested on a fresh SD card. Use a spare card and keep your working card intact. Existing installations should use the dashboard. The installer includes updater 1.0.138 and downloads the verified application."
+}
