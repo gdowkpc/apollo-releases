@@ -312,6 +312,26 @@ for (const [build, limited, previousInstaller, published_at] of [
   assert.throws(() => live.requireFreshInstallFor(root, stable, localPolicy), /fresh_install/);
   assert.equal(validateDashboardUpdate(root, stable, localPolicy, prior), true);
   if (build === 508) {
+    // Only the actual 508 feed can be withdrawn to the exact 507 predecessor.
+    const withdrawn = { ...stable, published_at: "2026-12-20T16:10:10Z" };
+    const decision507 = copy(transport.owner_exception.path);
+    copy("installers/apollo-pi-installer-v2.3.293-build.506-updater.1.0.138.json");
+    copy("provenance/apollo-passive-v2.3.293-build.506.json");
+    const proof507 = copy(decision507.dashboard_qualification.path);
+    write(file, prior);
+    assert.doesNotThrow(() => checkPromotionBase(root, withdrawn));
+    assert.throws(() => checkPromotionBase(root, stable), /withdrawal_identity/);
+    assert.throws(() => checkPromotionBase(root, { ...withdrawn, build: 509 }), /pi507_predecessor/);
+    write(file, { ...prior, published_at });
+    assert.throws(() => checkPromotionBase(root, withdrawn), /withdrawal_identity/);
+    write(file, prior);
+    for (const [ref, envelope] of [[decision507.dashboard_qualification, proof507],
+      [decision.dashboard_qualification, proof]]) {
+      write(ref.path, { ...envelope, signature: "" });
+      assert.throws(() => checkPromotionBase(root, withdrawn), /digest/);
+      copy(ref.path);
+    }
+    write(file, stable);
     assert.equal(record.publication_status, "owner_authorized_exception");
     assert.throws(() => limited.validateRecord({ ...record, publication_status: "pending_owner_review" },
       limited.RECORD, root, localPolicy), /publication_status/);

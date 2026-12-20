@@ -263,6 +263,17 @@ function checkPromotionBase(root, predecessor) {
     return;
   }
   if (stable.build === 507) {
+    // Emergency withdrawal only. Bind both full descriptors, including publication
+    // times, then authenticate the signed predecessor chain for both releases.
+    if (predecessor?.build === 508) {
+      const digest = value => createHash("sha256").update(canonical(value)).digest("hex");
+      requireProof(digest(predecessor) === "c3794faa243971797b8ed13e44df3566a64e1a95ce820e658f976d0afc96f779"
+        && digest(stable) === "6878b42c582d29611876e8d03b2e129cb0a17753d291d1b859fa54a751e7023e",
+        "pi508_withdrawal_identity");
+      require("./validate_pi508_existing_installations").validatePromotion(root, predecessor, policy, stable);
+      require("./validate_pi507_existing_installations").validatePromotion(root, stable, policy);
+      return;
+    }
     requireProof(predecessor?.build === 506, "pi507_predecessor");
     require("./validate_pi507_existing_installations").validatePromotion(root, stable, policy, predecessor);
     return;
