@@ -6,7 +6,7 @@ const cp=require("node:child_process");
 const {DOMAIN,ERRORS,hash,fingerprint,validateEvidence,validateRepository} = require("../scripts/validate_pi_live_qualification");
 const {ONBOARDING_DOMAIN,validateOnboardingEvidence} = require("../scripts/validate_pi_live_qualification");
 const {privateKey,publicKey} = crypto.generateKeyPairSync("ed25519");
-const policy = {trusted_keys:{fixture:publicKey.export({type:"spki",format:"pem"})},required_lab_role:"owned-rtl-bench"};
+const policy = {trusted_keys:{fixture:publicKey.export({type:"spki",format:"pem"})},registered_benches: {"owned-rtl-bench":"rtl_sdr","owned-rsp1b-bench":"existing_ka9q_rsp1b"}, required_lab_role:"owned-rtl-bench"};
 const h = v => hash(String(v)), at = n => new Date(Date.UTC(2026,9,15,12,0,n)).toISOString();
 const expected = {version:"2.3.80",build:293,source_commit:"a".repeat(40),application_sha256:h("application"),updater_version:"1.0.83",updater_sha256:h("updater"),installer_sha256:h("installer"),installer_bytes:100};
 function phase(offset, boot) {

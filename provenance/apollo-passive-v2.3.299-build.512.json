@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.299-build.512",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "c0b9e4ffbcbd357b3aa6a7257b034fc5da562fca"
+  },
+  "release": {
+    "version": "2.3.299",
+    "build": 512,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.299-build.512-linux-arm64.zip",
+    "byte_size": 24213366,
+    "sha256": "e3e26c738cb2ff136c7dfa964a449dbb5b24e70b246bed5b3fc2444815230443",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/c0b9e4ffbcbd357b3aa6a7257b034fc5da562fca",
+      "Authorization https://github.com/gdowkpc/apollo/pull/1313",
+      "Existing Pi updates and the new installer. Signed 511 to 512 dashboard upgrade, RF reception, reboot, authenticated check-in and rollback passed on RSP1B. RTL-SDR hardware and live observation delivery remain unverified. Fresh-card installation has not been tested for Build 512.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.299-build.512.dashboard-update.json"
+    ]
+  }
+}

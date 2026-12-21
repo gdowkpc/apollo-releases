@@ -77,9 +77,8 @@ function validateBench(p, policy, keyId, approval = policy.dashboard_updater_ben
     && typeof keyId === "string" && approval.key_id === keyId && approval.lab_role === p.lab_role
     && exact(receiver, ["service_profile", "upgrade_sha256", "reboot_sha256", "rollback_sha256"])
     && receiver.service_profile === approval.service_profile && p.registered_before_install === true, "bench_approval");
-  const rtl = p.lab_role === "owned-rtl-bench" && receiver.service_profile === "rtl_sdr";
-  const rsp = p.lab_role === "owned-rsp1b-bench" && receiver.service_profile === "existing_ka9q_rsp1b";
-  requireProof(rtl || rsp, "bench_profile");
+  requireProof(policy.registered_benches?.[p.lab_role] === receiver.service_profile
+    && /^owned-[a-z0-9-]+-bench$/.test(p.lab_role) && /^[a-z0-9_]+$/.test(receiver.service_profile), "bench_profile");
   requireProof(sha(approval.receiver_sha256) && receiver.upgrade_sha256 === approval.receiver_sha256
     && receiver.reboot_sha256 === approval.receiver_sha256
     && receiver.rollback_sha256 === approval.receiver_sha256, "bench_receiver");
@@ -127,13 +126,14 @@ function assertPayload(p, stable, predecessor, policy, now = Date.now(), schema 
   const rsp508 = !changing && stable.build === 508 && p?.lab_role === "owned-rsp1b-bench";
   if (changing) fields.push("updater_change");
   const rsp509 = !changing && stable.build === 509 && p?.lab_role === "owned-rsp1b-bench";
-  if (changing || rsp508 || rsp509) fields.push("receiver", "registered_before_install");
-  requireProof(exact(p, fields) && p.schema_version === schema && (changing || rsp508 || rsp509 || p.lab_role === policy.required_lab_role), "payload");
+  const approved = stable.build >= 512;
+  if (approved || changing || rsp508 || rsp509) fields.push("receiver", "registered_before_install");
+  requireProof(exact(p, fields) && p.schema_version === schema && (approved || changing || rsp508 || rsp509 || p.lab_role === policy.required_lab_role), "payload");
   requireProof(validIdentity(p.target) && canonical(p.target) === canonical(identity(stable)), "target");
   requireProof(validIdentity(p.predecessor) && p.predecessor.build < p.target.build
     && newerVersion(p.target.version, p.predecessor.version)
     && (changing || p.predecessor.minimum_pi_updater_version === stable.minimum_pi_updater_version), "predecessor_or_updater_changed");
-  if (changing) validateBench(p, policy, keyId);
+  if (approved || changing) validateBench(p, policy, keyId);
   if (changing) validateChange(p, policy);
   if (rsp508) {
     validateBench(p, policy, keyId, {
@@ -225,7 +225,12 @@ function validatedScope(root, stable, policy, predecessor) {
       + "-updater." + stable.minimum_pi_updater_version + ".json";
     const relative = "installers/" + name;
     const record = readJson(root, relative);
-    const existing511 = require("./validate_pi511_existing_installations");
+    const current = require("./validate_pi512_owner_exception");
+  if (relative === current.RECORD) {
+    current.validatePromotion(root, stable, policy, predecessor);
+    return current.SCOPE;
+  }
+  const existing511 = require("./validate_pi511_existing_installations");
     if (relative === existing511.RECORD) {
       existing511.validatePromotion(root, stable, policy, predecessor);
       return existing511.SCOPE;
@@ -273,6 +278,11 @@ function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
   const policy = readJson(root, "policy/pi-live-qualification.json");
+  if (stable.build === 512) {
+    requireProof(predecessor?.build === 511, "pi512_predecessor");
+    require("./validate_pi512_owner_exception").validatePromotion(root, stable, policy, predecessor);
+    return;
+  }
   if (stable.build === 511) {
     requireProof(predecessor?.build === 509, "pi511_predecessor");
     require("./validate_pi511_existing_installations").validatePromotion(root, stable, policy, predecessor);

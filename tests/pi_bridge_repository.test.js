@@ -14,7 +14,7 @@ function write(root,name,p){fs.mkdirSync(path.dirname(path.join(root,name)),{rec
 function phase(offset,boot){return {started_at:at(offset),completed_at:at(offset+180),boot_fingerprint:h(boot),checkin:{received_at:at(offset+50),event_fingerprint:h("checkin"+boot)},report:null,
   samples:[30,90,150].map((s,i)=>({at:at(offset+s),accepted_captures:10+i,errors:Object.fromEntries(ERRORS.map(k=>[k,0])),windows:[0,1].map(index=>({index,sweeps:10+i,sampled_at:at(offset+s-1)}))}))};}
 function fixture(root){
-  const policy={allowed_qualification_scopes:["live_rf","installer_onboarding","dashboard_bridge_compatibility"],trusted_keys:{fixture:publicKey.export({type:"spki",format:"pem"})},required_lab_role:"owned-rtl-bench",held_installer_sha256_lf:{},held_stable_fingerprint:"0".repeat(64)};
+  const policy={allowed_qualification_scopes:["live_rf","installer_onboarding","dashboard_bridge_compatibility"],trusted_keys:{fixture:publicKey.export({type:"spki",format:"pem"})},registered_benches: {"owned-rtl-bench":"rtl_sdr","owned-rsp1b-bench":"existing_ka9q_rsp1b"}, required_lab_role:"owned-rtl-bench",held_installer_sha256_lf:{},held_stable_fingerprint:"0".repeat(64)};
   write(root,"policy/pi-live-qualification.json",policy);
   const normal={schema_version:"apollo-pi-onboarding-qualification-v1",release:{...release,agent_sha256:h("agent")},lab:{role:"owned-rtl-bench",receiver_kind:"rtl_sdr",registered_before_install:true},
     started_at:at(0),completed_at:at(600),backend:{host:"www.repeaterbook.com",authority_revision:2,client_binding_verified:true},
