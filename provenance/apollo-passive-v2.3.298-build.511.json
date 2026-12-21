@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.298-build.511",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "759b0040af2e37e499ebe59eb4d36e0b7211c459"
+  },
+  "release": {
+    "version": "2.3.298",
+    "build": 511,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.298-build.511-linux-arm64.zip",
+    "byte_size": 24212590,
+    "sha256": "84e94d555124dbdb954fc1e4c9005b31c4cc4a8d37da3f7f1446dc45acf9c761",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/759b0040af2e37e499ebe59eb4d36e0b7211c459",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1308",
+      "Existing installations only. RSP1B timer upgrades from 499 and 509, reboot, authenticated check-in and forced rollback passed with staged delivery. The complete ZIP was checked separately. RTL-SDR, receiver swaps, live reports and fresh installs remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.298-build.511.dashboard-update.json"
+    ]
+  }
+}
