@@ -1,5 +1,9 @@
 # Mandatory Pi publication gate
 
+From Build 512 onward, any supported physical receiver on an approved, registered owner bench may qualify a Pi release. Record the tested profile and bind the same receiver to upgrade, RF progress, reboot and rollback evidence. Keep signature, authentication, state preservation and fresh-card checks. Limit hardware claims to the equipment tested. This supersedes earlier model-specific prerequisites. Configure the role and service profile in `registered_benches` and pin dashboard evidence per target.
+
+Existing Pi updates and the new installer. Signed 511 to 512 dashboard upgrade, RF reception, reboot, authenticated check-in and rollback passed on RSP1B. RTL-SDR hardware and live observation delivery remain unverified. Fresh-card installation has not been tested for Build 512.
+
 New Pi installer records use `apollo-pi-installer-distribution-v2` and include
 `live_qualification: {path, sha256}`. The path must be
 `qualifications/<installer-tag>.live.json`. The required provenance CI check

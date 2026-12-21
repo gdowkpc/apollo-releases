@@ -10,7 +10,7 @@ const { DOMAIN, SCHEMA, SCOPE, checkPromotionBase, updateEvidencePath, validateA
   require("../scripts/validate_pi_dashboard_application_update");
 
 const { publicKey, privateKey } = generateKeyPairSync("ed25519");
-const policy = { allowed_qualification_scopes: [SCOPE], required_lab_role: "owned-rtl-bench",
+const policy = { allowed_qualification_scopes: [SCOPE], registered_benches: {"owned-rtl-bench":"rtl_sdr","owned-rsp1b-bench":"existing_ka9q_rsp1b"}, required_lab_role: "owned-rtl-bench",
   trusted_keys: { test: publicKey.export({ type: "spki", format: "pem" }) } };
 const hex = value => value.repeat(64);
 const at = minute => "2026-12-05T01:" + String(minute).padStart(2, "0") + ":00Z";

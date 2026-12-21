@@ -1,5 +1,9 @@
 # Pi application-only dashboard releases
 
+From Build 512 onward, any supported physical receiver on an approved, registered owner bench may qualify a Pi release. Record the tested profile and bind the same receiver to upgrade, RF progress, reboot and rollback evidence. Keep signature, authentication, state preservation and fresh-card checks. Limit hardware claims to the equipment tested. This supersedes earlier model-specific prerequisites. Configure the role and service profile in `registered_benches` and pin dashboard evidence per target.
+
+Existing Pi updates and the new installer. Signed 511 to 512 dashboard upgrade, RF reception, reboot, authenticated check-in and rollback passed on RSP1B. RTL-SDR hardware and live observation delivery remain unverified. Fresh-card installation has not been tested for Build 512.
+
 Use this qualification scope for a Pi application update that keeps the current
 minimum updater version. The public installer and image are published
 independently. Changes to the updater requirement, complete installer, or

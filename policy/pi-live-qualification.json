@@ -33,6 +33,12 @@
       "lab_role": "owned-rsp1b-bench",
       "service_profile": "existing_ka9q_rsp1b",
       "receiver_sha256": "92696612fcb488149dd3a9761347e9072d260fcbc2afe6d6cfb7f24f7c25e6fb"
+    },
+    "qualifications/apollo-passive-v2.3.299-build.512.dashboard-update.json": {
+      "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+      "lab_role": "owned-rsp1b-bench",
+      "service_profile": "existing_ka9q_rsp1b",
+      "receiver_sha256": "088c3cebf67ddb7ba33958fca230302d05a4a758299d53c720ecd49b1f3c3a66"
     }
   },
   "installer_maintenance_revisions": {
@@ -84,5 +90,9 @@
       "updater_record_path": "installers/apollo-pi-installer-v2.3.244-build.457-updater.1.0.129.json",
       "updater_record_sha256_lf": "a46892c2ef882648180c63ec83cfd4564b950a6cf67ec227f4b88ab731ae802d"
     }
+  },
+  "registered_benches": {
+    "owned-rtl-bench": "rtl_sdr",
+    "owned-rsp1b-bench": "existing_ka9q_rsp1b"
   }
 }

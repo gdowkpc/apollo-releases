@@ -96,7 +96,8 @@ function validateSignedEvidence(envelope, expected, policy, now, onboarding) {
   for (const key of ["version", "build", "source_commit", "application_sha256", "updater_version", "updater_sha256", "installer_sha256", "installer_bytes"])
     requireGate(p.release[key] === expected[key], "artifact_mismatch_" + key);
   requireGate(hex(p.release.agent_sha256) && exact(p.lab, ["role", "receiver_kind", "registered_before_install"])
-    && p.lab.role === policy.required_lab_role && p.lab.receiver_kind === "rtl_sdr" && p.lab.registered_before_install === true, "owned_registered_lab");
+    && typeof p.lab.receiver_kind === "string" && Object.hasOwn(policy.registered_benches || {}, p.lab.role)
+    && policy.registered_benches[p.lab.role] === p.lab.receiver_kind && p.lab.registered_before_install === true, "owned_registered_lab");
   requireGate(exact(p.backend, ["host", "authority_revision", "client_binding_verified"])
     && p.backend.host === "www.repeaterbook.com" && integer(p.backend.authority_revision)
     && p.backend.authority_revision > 0 && p.backend.client_binding_verified === true, "backend");
@@ -131,6 +132,8 @@ function expectedRelease(record) {
 function validateRecord(record, relative, root, policy) {
   const clean508 = require("./validate_pi508_clean_exception");
   if (relative === clean508.RECORD) return clean508.validateRecord(record, relative, root, policy);
+  const current = require("./validate_pi512_owner_exception");
+  if (relative === current.RECORD) return current.validateRecord(record, relative, root, policy);
   const existing511 = require("./validate_pi511_existing_installations");
   if (relative === existing511.RECORD) return existing511.validateRecord(record, relative, root, policy);
   const existing509 = require("./validate_pi509_existing_installations");
@@ -222,13 +225,15 @@ function exactBuild443UpdateOnlyException(stable, root) {
 }
 function validateRepository(root = ROOT) {
   const policy = JSON.parse(read(root,"policy/pi-live-qualification.json"));
-  requireGate(policy.required_lab_role === "owned-rtl-bench" && Object.keys(policy.trusted_keys || {}).length > 0, "trust_policy");
+  requireGate(Object.keys(policy.registered_benches || {}).length > 0 && Object.keys(policy.trusted_keys || {}).length > 0, "trust_policy");
   const records = fs.readdirSync(path.join(root,"installers")).filter(n => n.endsWith(".json"));
   requireGate(Object.keys(policy.held_installer_sha256_lf || {}).every(n => records.includes(n.replace(/^installers\//,""))), "historical_record_missing");
   const validated = records.map(n => ({...validateRecord(JSON.parse(read(root,`installers/${n}`)),`installers/${n}`,root,policy),relative:`installers/${n}`}));
   const bridges = validateBridgeRepository(root,policy,validated);
   const stable = JSON.parse(read(root,"stable/apollo-passive-receive-linux-arm64.json"));
-  if (stable.build === 511) {
+  if (stable.build === 512) {
+    require("./validate_pi512_owner_exception").validatePromotion(root, stable, policy);
+  } else if (stable.build === 511) {
     require("./validate_pi511_existing_installations").validatePromotion(root, stable, policy);
   } else if (stable.build === 509) {
     require("./validate_pi509_existing_installations").validatePromotion(root, stable, policy);

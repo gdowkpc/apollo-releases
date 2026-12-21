@@ -11,7 +11,7 @@ function repository(root) {
     fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, bytes); return {path: name, sha256: C.hash(bytes)};
   }
   Object.assign(f.policy, {allowed_qualification_scopes: ["installer_onboarding", "dashboard_bridge_compatibility"],
-    required_lab_role: "owned-rtl-bench", held_installer_sha256_lf: {}, held_stable_fingerprint: "0".repeat(64)});
+    registered_benches: {"owned-rtl-bench":"rtl_sdr","owned-rsp1b-bench":"existing_ka9q_rsp1b"}, required_lab_role: "owned-rtl-bench", held_installer_sha256_lf: {}, held_stable_fingerprint: "0".repeat(64)});
   write("policy/pi-live-qualification.json", f.policy);
   const phase = (offset, boot) => ({started_at: at(offset), completed_at: at(offset + 180), boot_fingerprint: h(boot),
     checkin: {received_at: at(offset + 30), event_fingerprint: h("checkin" + boot)}, report: null,
