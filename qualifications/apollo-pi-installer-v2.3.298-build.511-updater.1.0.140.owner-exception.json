@@ -1,0 +1,75 @@
+{
+  "schema_version": "apollo-pi511-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.138",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.296",
+    "build": 509,
+    "source_commit": "2e28c31ce873383f1dc82fad1582d4ab7769d145",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.296-build.509",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.296-build.509/ApolloPassiveReceive-2.3.296-build.509-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.296-build.509-linux-arm64.zip",
+    "byte_size": 24209986,
+    "sha256": "1cd19d8da2b04d06f32f6fb4c5035503ab57b54964ca5962cc0435f1b30f9100",
+    "short_release_notes": "Build 509 gives the RTL-SDR recovery service more time to restart during updates. Tested on RSP1B. RTL-SDR hardware verification is pending. Updater 1.0.138 is unchanged.",
+    "published_at": "2026-12-20T19:25:33Z"
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.140",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.298",
+    "build": 511,
+    "source_commit": "759b0040af2e37e499ebe59eb4d36e0b7211c459",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.298-build.511",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.298-build.511/ApolloPassiveReceive-2.3.298-build.511-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.298-build.511-linux-arm64.zip",
+    "byte_size": 24212590,
+    "sha256": "84e94d555124dbdb954fc1e4c9005b31c4cc4a8d37da3f7f1446dc45acf9c761",
+    "short_release_notes": "Detect the connected receiver at update time and improve automatic recovery."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.298-build.511.dashboard-update.json",
+    "sha256": "d2939b947842f4e729a634729eacd5b0e2615bbbcb92a1051989554408f54944"
+  },
+  "new_install_listing_build": 508,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "Existing installations only. RSP1B timer upgrades from 499 and 509, reboot, authenticated check-in and forced rollback passed with staged delivery. The complete ZIP was checked separately. RTL-SDR, receiver swaps, live reports and fresh installs remain unverified.",
+  "release_notes": "Existing Pi dashboard updates only. Signed updater 1.0.140 accompanies Build 511. Keep using Build 508 revision 2 for new installations. No fresh-card qualification for 511.",
+  "rtl_sdr_verified": false,
+  "bench": {
+    "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+    "lab_role": "owned-rsp1b-bench",
+    "service_profile": "existing_ka9q_rsp1b",
+    "receiver_sha256": "92696612fcb488149dd3a9761347e9072d260fcbc2afe6d6cfb7f24f7c25e6fb"
+  },
+  "updater_change": {
+    "updater": {
+      "version": "1.0.140",
+      "unchanged_asset_hashes": {
+        "ApolloUniversalPiUpdater-1.0.140-linux-arm64.zip": {
+          "sha256": "a5881894c54abf84819ea497396695800a8b275c41770280364fe8c966104b9a",
+          "bytes": 349065
+        },
+        "ApolloUniversalPiUpdater-1.0.140.authority.json": {
+          "sha256": "c63e1988a4d92e4c54ba93fa49719d900d776f5ab4c9e5b5667f60f59776bfc3",
+          "bytes": 1171
+        },
+        "ApolloUniversalPiUpdater-1.0.140.controller-capsule.json": {
+          "sha256": "85146526f07309026013b7cb7f6ea8d9574175efbfbc3e19ba8befad2d17a0ce",
+          "bytes": 6657
+        }
+      }
+    },
+    "installer_bytes": 386493,
+    "installer_sha256": "cd88589b787247b7a790f45f42475cfb02a25d2d530223c2450b9445c6b63a74",
+    "replacement_receipt_sha256": "2c1c72174bacf87bf2c4095890e9ee8538797dde40ae2246189e04d80b6ca35a"
+  },
+  "transport_fixture_sha256": "39ce09da7dd85b29fc89e808ff6ebe1590f89bcecc992c6fb8404cc60f34b3f8"
+}

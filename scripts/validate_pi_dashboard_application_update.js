@@ -225,6 +225,11 @@ function validatedScope(root, stable, policy, predecessor) {
       + "-updater." + stable.minimum_pi_updater_version + ".json";
     const relative = "installers/" + name;
     const record = readJson(root, relative);
+    const existing511 = require("./validate_pi511_existing_installations");
+    if (relative === existing511.RECORD) {
+      existing511.validatePromotion(root, stable, policy, predecessor);
+      return existing511.SCOPE;
+    }
     if (existing499.matches(relative, record)) {
       // The signed comparison above checks the actual promotion base. The
       // publisher also checks the frozen 480 predecessor and installer bytes.
@@ -268,6 +273,11 @@ function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
   const policy = readJson(root, "policy/pi-live-qualification.json");
+  if (stable.build === 511) {
+    requireProof(predecessor?.build === 509, "pi511_predecessor");
+    require("./validate_pi511_existing_installations").validatePromotion(root, stable, policy, predecessor);
+    return;
+  }
   if (stable.build === 509) {
     requireProof(predecessor?.build === 507, "pi509_predecessor");
     require("./validate_pi509_existing_installations").validatePromotion(root, stable, policy, predecessor);
