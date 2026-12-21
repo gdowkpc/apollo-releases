@@ -1,17 +1,17 @@
 {
   "schema_version": "apollo-stable-release-v2",
-  "minimum_pi_updater_version": "1.0.138",
+  "minimum_pi_updater_version": "1.0.140",
   "product_id": "apollo-passive-receive",
   "platform": "linux",
   "architecture": "arm64",
-  "version": "2.3.296",
-  "build": 509,
-  "source_commit": "2e28c31ce873383f1dc82fad1582d4ab7769d145",
-  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.296-build.509",
-  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.296-build.509/ApolloPassiveReceive-2.3.296-build.509-linux-arm64.zip",
-  "artifact_filename": "ApolloPassiveReceive-2.3.296-build.509-linux-arm64.zip",
-  "byte_size": 24209986,
-  "sha256": "1cd19d8da2b04d06f32f6fb4c5035503ab57b54964ca5962cc0435f1b30f9100",
-  "short_release_notes": "Build 509 gives the RTL-SDR recovery service more time to restart during updates. Tested on RSP1B. RTL-SDR hardware verification is pending. Updater 1.0.138 is unchanged.",
-  "published_at": "2026-12-20T19:25:33Z"
+  "version": "2.3.298",
+  "build": 511,
+  "source_commit": "759b0040af2e37e499ebe59eb4d36e0b7211c459",
+  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.298-build.511",
+  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.298-build.511/ApolloPassiveReceive-2.3.298-build.511-linux-arm64.zip",
+  "artifact_filename": "ApolloPassiveReceive-2.3.298-build.511-linux-arm64.zip",
+  "byte_size": 24212590,
+  "sha256": "84e94d555124dbdb954fc1e4c9005b31c4cc4a8d37da3f7f1446dc45acf9c761",
+  "short_release_notes": "Detect the connected receiver at update time and improve automatic recovery.",
+  "published_at": "2026-12-21T19:44:02Z"
 }
