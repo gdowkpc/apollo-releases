@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.301-build.514",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "93ff7c2422dd2f853f792979ac737ea6fb1d9d64"
+  },
+  "release": {
+    "version": "2.3.301",
+    "build": 514,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.301-build.514-linux-arm64.zip",
+    "byte_size": 24218995,
+    "sha256": "5c7171d4a5c901895a2449a3ccc1040fb879ae155a0296024175fbb65143cf8f",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/93ff7c2422dd2f853f792979ac737ea6fb1d9d64",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1321",
+      "The automatic dashboard timer on an owned RSP1B Pi upgraded 513 to 514 with a signed private target and unchanged updater 1.0.141. Scanning, physical reboot, authenticated check-in and independent forced rollback to 513 passed with protected state preserved. RTL-SDR faults were simulated. Physical RTL-SDR recovery, live observation delivery and fresh installation remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.301-build.514.dashboard-update.json"
+    ]
+  }
+}
