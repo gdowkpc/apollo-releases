@@ -225,6 +225,11 @@ function validatedScope(root, stable, policy, predecessor) {
       + "-updater." + stable.minimum_pi_updater_version + ".json";
     const relative = "installers/" + name;
     const record = readJson(root, relative);
+    const existing514 = require("./validate_pi514_existing_installations");
+    if (relative === existing514.RECORD) {
+      existing514.validatePromotion(root, stable, policy, predecessor);
+      return existing514.SCOPE;
+    }
     const existing513 = require("./validate_pi513_existing_installations");
     if (relative === existing513.RECORD) {
       existing513.validatePromotion(root, stable, policy, predecessor);
@@ -283,6 +288,11 @@ function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
   const policy = readJson(root, "policy/pi-live-qualification.json");
+  if (stable.build === 514) {
+    requireProof(predecessor?.build === 513, "pi514_predecessor");
+    require("./validate_pi514_existing_installations").validatePromotion(root, stable, policy, predecessor);
+    return;
+  }
   if (stable.build === 513) {
     requireProof(predecessor?.build === 512, "pi513_predecessor");
     require("./validate_pi513_existing_installations").validatePromotion(root, stable, policy, predecessor);
