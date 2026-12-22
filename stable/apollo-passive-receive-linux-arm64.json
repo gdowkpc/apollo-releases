@@ -1,17 +1,17 @@
 {
   "schema_version": "apollo-stable-release-v2",
-  "minimum_pi_updater_version": "1.0.140",
+  "minimum_pi_updater_version": "1.0.141",
   "product_id": "apollo-passive-receive",
   "platform": "linux",
   "architecture": "arm64",
-  "version": "2.3.299",
-  "build": 512,
-  "source_commit": "c0b9e4ffbcbd357b3aa6a7257b034fc5da562fca",
-  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.299-build.512",
-  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.299-build.512/ApolloPassiveReceive-2.3.299-build.512-linux-arm64.zip",
-  "artifact_filename": "ApolloPassiveReceive-2.3.299-build.512-linux-arm64.zip",
-  "byte_size": 24213366,
-  "sha256": "e3e26c738cb2ff136c7dfa964a449dbb5b24e70b246bed5b3fc2444815230443",
-  "short_release_notes": "When no receiver is configured, Apollo detects and tests a single supported receiver. Fresh-card installation has not been tested for Build 512.",
-  "published_at": "2026-12-21T23:20:24Z"
+  "version": "2.3.300",
+  "build": 513,
+  "source_commit": "13154c7598440d91549f8688a6215fbe1616a41e",
+  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.300-build.513",
+  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.300-build.513/ApolloPassiveReceive-2.3.300-build.513-linux-arm64.zip",
+  "artifact_filename": "ApolloPassiveReceive-2.3.300-build.513-linux-arm64.zip",
+  "byte_size": 24214922,
+  "sha256": "68df027aa7d94f0c8f27f6b383dbf2311da2db4ab99bab46d52d2eb54f967925",
+  "short_release_notes": "Verifies restored installations after interrupted rollback and protects receiver settings. Fresh-card installation has not been tested for Build 513.",
+  "published_at": "2026-12-22T07:29:16Z"
 }
