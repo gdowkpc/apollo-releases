@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.305-build.518",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "3ff9882bffa688abf58ca9c5d47be11bf8536e2f"
+  },
+  "release": {
+    "version": "2.3.305",
+    "build": 518,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.305-build.518-linux-arm64.zip",
+    "byte_size": 24223794,
+    "sha256": "a0de4ebdf5ff961080c9f786a195de22316ecb0d0d4ba30cf018740a233ea254",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/3ff9882bffa688abf58ca9c5d47be11bf8536e2f",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1331",
+      "The stock Build 516 dashboard timer requested the signed 518 package once on the RSP1B bench using a private feed and a simulated prior 516 scan failure. Scanning, physical reboot, authenticated check-in and forced rollback passed with protected state and updater 1.0.141 preserved. Physical RTL-SDR and Airspy operation, live observation delivery and fresh installation remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.305-build.518.dashboard-update.json"
+    ]
+  }
+}
