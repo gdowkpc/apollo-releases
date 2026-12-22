@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.300-build.513",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "13154c7598440d91549f8688a6215fbe1616a41e"
+  },
+  "release": {
+    "version": "2.3.300",
+    "build": 513,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.300-build.513-linux-arm64.zip",
+    "byte_size": 24214922,
+    "sha256": "68df027aa7d94f0c8f27f6b383dbf2311da2db4ab99bab46d52d2eb54f967925",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/13154c7598440d91549f8688a6215fbe1616a41e",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1316",
+      "Existing Pi updates only. RSP1B timer upgrades from 499 and 512 used a staged installer and signed private target. Physical reboot, authenticated check-in and forced rollback passed from both baselines. The 499 trial used simulated failed 512 history and an interrupted predecessor transfer. A separate 512 timer trial recovered an interrupted installer ZIP over loopback. Physical Airspy and RTL-SDR recovery, live observation delivery and fresh installation remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.300-build.513.dashboard-update.json"
+    ]
+  }
+}
