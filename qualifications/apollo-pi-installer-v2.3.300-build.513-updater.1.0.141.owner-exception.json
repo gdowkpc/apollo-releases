@@ -1,0 +1,75 @@
+{
+  "schema_version": "apollo-pi513-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.140",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.299",
+    "build": 512,
+    "source_commit": "c0b9e4ffbcbd357b3aa6a7257b034fc5da562fca",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.299-build.512",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.299-build.512/ApolloPassiveReceive-2.3.299-build.512-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.299-build.512-linux-arm64.zip",
+    "byte_size": 24213366,
+    "sha256": "e3e26c738cb2ff136c7dfa964a449dbb5b24e70b246bed5b3fc2444815230443",
+    "short_release_notes": "When no receiver is configured, Apollo detects and tests a single supported receiver. Fresh-card installation has not been tested for Build 512.",
+    "published_at": "2026-12-21T23:20:24Z"
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.141",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.300",
+    "build": 513,
+    "source_commit": "13154c7598440d91549f8688a6215fbe1616a41e",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.300-build.513",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.300-build.513/ApolloPassiveReceive-2.3.300-build.513-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.300-build.513-linux-arm64.zip",
+    "byte_size": 24214922,
+    "sha256": "68df027aa7d94f0c8f27f6b383dbf2311da2db4ab99bab46d52d2eb54f967925",
+    "short_release_notes": "Verifies restored installations after interrupted rollback and protects receiver settings. Fresh-card installation has not been tested for Build 513."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.300-build.513.dashboard-update.json",
+    "sha256": "a65fb7b9b14c1467b5baf012e9504ef622f77141ab2416f61c997aea5bd76e62"
+  },
+  "new_install_listing_unchanged": true,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "Existing Pi updates only. RSP1B timer upgrades from 499 and 512 used a staged installer and signed private target. Physical reboot, authenticated check-in and forced rollback passed from both baselines. The 499 trial used simulated failed 512 history and an interrupted predecessor transfer. A separate 512 timer trial recovered an interrupted installer ZIP over loopback. Physical Airspy and RTL-SDR recovery, live observation delivery and fresh installation remain unverified.",
+  "release_notes": "Existing Pi updates only. Build 513 and signed updater 1.0.141 verify the previous signed installation before clearing an incomplete rollback. Unexpected changes remain blocked. Keep the existing new-install download. Fresh-card installation has not been tested for Build 513.",
+  "rtl_sdr_verified": false,
+  "airspy_hardware_verified": false,
+  "bench": {
+    "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+    "lab_role": "owned-rsp1b-bench",
+    "service_profile": "existing_ka9q_rsp1b",
+    "receiver_sha256": "f10e71ddd43e56cd1220a41367dc6d5e5b516db090f3e40e24a1b4d4fb70f7e5"
+  },
+  "updater_change": {
+    "updater": {
+      "version": "1.0.141",
+      "unchanged_asset_hashes": {
+        "ApolloUniversalPiUpdater-1.0.141-linux-arm64.zip": {
+          "sha256": "bf32b18646bcc00f2e5078b267783ed471688dbc0f1bb10adb4186c547e09e6b",
+          "bytes": 350367
+        },
+        "ApolloUniversalPiUpdater-1.0.141.authority.json": {
+          "sha256": "6a22f10ce4bea733dae9a5e783d305c6cc4c5b8fededd9a1daa03e4360277292",
+          "bytes": 1171
+        },
+        "ApolloUniversalPiUpdater-1.0.141.controller-capsule.json": {
+          "sha256": "f8995bcdaa22c8da3b56d0d05093fa356308c69247e3487c2d1fe324c33c1159",
+          "bytes": 6657
+        }
+      }
+    },
+    "installer_bytes": 387785,
+    "installer_sha256": "a1ce48b1a14126fd868aa37d85aea430e2727b969d83fd1c9e215d11daec4484",
+    "replacement_receipt_sha256": "352b4b2e4f2eb40ed5cae0c543ab4a526416496b7e4eab9e43a9a1d2d80270fc"
+  }
+}
