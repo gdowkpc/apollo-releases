@@ -1,0 +1,53 @@
+{
+  "schema_version": "apollo-pi515-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.141",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.301",
+    "build": 514,
+    "source_commit": "93ff7c2422dd2f853f792979ac737ea6fb1d9d64",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.301-build.514",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.301-build.514/ApolloPassiveReceive-2.3.301-build.514-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.301-build.514-linux-arm64.zip",
+    "byte_size": 24218995,
+    "sha256": "5c7171d4a5c901895a2449a3ccc1040fb879ae155a0296024175fbb65143cf8f",
+    "short_release_notes": "Improves RTL-SDR recovery when scanning stalls, checks for fresh radio samples during updates and adds diagnostic details.",
+    "published_at": "2026-12-22T16:51:01Z"
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.141",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.302",
+    "build": 515,
+    "source_commit": "f1264ca7ceab976adc7e5349f959ed233f5e4e71",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.302-build.515",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.302-build.515/ApolloPassiveReceive-2.3.302-build.515-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.302-build.515-linux-arm64.zip",
+    "byte_size": 24219103,
+    "sha256": "6c254d4ee1034235d9e8c5d07eb546c75eca0fd287e88b35aabebda6823443f9",
+    "short_release_notes": "Scheduled Pi checks now refresh the update feed even after a recent manual check. Fresh-card installation has not been tested for Build 515."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.302-build.515.dashboard-update.json",
+    "sha256": "207ec285dbeef23cb02434b92d7b913a22dbcd26f4a8c6980df11d2b4dfc55b4"
+  },
+  "new_install_listing_unchanged": true,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "The stock dashboard timer on the RSP1B bench requested the signed 515 package once from each of 499 and 514 using private feed fixtures. Both trials passed scanning, physical reboot, authenticated check-in and forced rollback with protected state preserved. The 514 trial retained updater 1.0.141. The 499 trial installed it. Airspy, RTL-SDR, live observation delivery and fresh installation remain unverified.",
+  "release_notes": "Existing Pi updates only. Scheduled Pi checks now refresh the update feed even after a recent manual check. Fresh-card installation has not been tested for Build 515.",
+  "rtl_sdr_verified": false,
+  "airspy_hardware_verified": false,
+  "bench": {
+    "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+    "lab_role": "owned-rsp1b-bench",
+    "service_profile": "existing_ka9q_rsp1b",
+    "receiver_sha256": "b8fa86a50bb6d16b366ae2e46e76c90524d862cd4a66ca93b0afe733a7cf28ca"
+  }
+}
