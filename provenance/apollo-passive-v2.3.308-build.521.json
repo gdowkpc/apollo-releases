@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.308-build.521",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "69589a64018c07312063516cfb4c5ba36e1c6885"
+  },
+  "release": {
+    "version": "2.3.308",
+    "build": 521,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.308-build.521-linux-arm64.zip",
+    "byte_size": 24232693,
+    "sha256": "a800647fcefa1547cf37013df81f1a81348168e82cee60c430ed7bb448fd437e",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/69589a64018c07312063516cfb4c5ba36e1c6885",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1344",
+      "Existing Pi updates only. Isolated RSP1B trials covered automatic upgrades from stock 520 and from 499 with a simulated incomplete 509 rollback and a failed 520 attempt. Both verified scanning, a physical reboot, authenticated check-in and forced rollback with protected state preserved. Physical Airspy and RTL-SDR recovery, observation delivery and fresh installations remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.308-build.521.dashboard-update.json"
+    ]
+  }
+}
