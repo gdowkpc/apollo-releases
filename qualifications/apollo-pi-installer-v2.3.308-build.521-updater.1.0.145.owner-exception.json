@@ -1,0 +1,75 @@
+{
+  "schema_version": "apollo-pi521-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.144",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.307",
+    "build": 520,
+    "source_commit": "4e63aabc2cf689f86bffa8ea67283a91b892ab36",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.307-build.520",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.307-build.520/ApolloPassiveReceive-2.3.307-build.520-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.307-build.520-linux-arm64.zip",
+    "byte_size": 24227452,
+    "sha256": "cb43b048372260129e6f0a34384545a6e67265ea76248f91d98a8f84d15befc1",
+    "short_release_notes": "Improves RTL-SDR tuning and retries stalled scan windows. Keeps diagnostic details after a failed update.",
+    "published_at": "2026-12-23T05:59:45Z"
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.145",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.308",
+    "build": 521,
+    "source_commit": "69589a64018c07312063516cfb4c5ba36e1c6885",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.308-build.521",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.308-build.521/ApolloPassiveReceive-2.3.308-build.521-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.308-build.521-linux-arm64.zip",
+    "byte_size": 24232693,
+    "sha256": "a800647fcefa1547cf37013df81f1a81348168e82cee60c430ed7bb448fd437e",
+    "short_release_notes": "Retries some failed RTL-SDR starts, shows stalled scans and reporting status more clearly, and repairs specific interrupted Airspy rollbacks."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.308-build.521.dashboard-update.json",
+    "sha256": "df9205e6aeb1ca2cb267e11ac08fce5ce198c6bb7b36dc7bd61a38256e049b22"
+  },
+  "new_install_listing_unchanged": true,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "Existing Pi updates only. Isolated RSP1B trials covered automatic upgrades from stock 520 and from 499 with a simulated incomplete 509 rollback and a failed 520 attempt. Both verified scanning, a physical reboot, authenticated check-in and forced rollback with protected state preserved. Physical Airspy and RTL-SDR recovery, observation delivery and fresh installations remain unverified.",
+  "release_notes": "Existing Pi updates only. Retries some failed RTL-SDR starts, shows stalled scans and reporting status more clearly, and repairs specific interrupted Airspy rollbacks. Fresh-card installation has not been tested for Build 521.",
+  "rtl_sdr_verified": false,
+  "airspy_hardware_verified": false,
+  "bench": {
+    "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+    "lab_role": "owned-rsp1b-bench",
+    "service_profile": "existing_ka9q_rsp1b",
+    "receiver_sha256": "81cd44f097f943e82e9ac295130ab5535ca264aff9e9d4d9dfd7a773d0304c46"
+  },
+  "updater_change": {
+    "updater": {
+      "version": "1.0.145",
+      "unchanged_asset_hashes": {
+        "ApolloUniversalPiUpdater-1.0.145-linux-arm64.zip": {
+          "sha256": "55b7db32fea58ae255ec57c8a2beb77c3fbf6a9d791d09fd56653a77fe140a0c",
+          "bytes": 353665
+        },
+        "ApolloUniversalPiUpdater-1.0.145.authority.json": {
+          "sha256": "1b758197fdd2b2fb655976ab6f39448a4e2fc7db6997bb97fc95168acfeff819",
+          "bytes": 1171
+        },
+        "ApolloUniversalPiUpdater-1.0.145.controller-capsule.json": {
+          "sha256": "cab5faf7b2686a3e3bb2592ab4b3de3dbb167e896a8473545edd4c0d3a884bc6",
+          "bytes": 6657
+        }
+      }
+    },
+    "installer_bytes": 391014,
+    "installer_sha256": "92afc64f2a54aa88b2b141f54d165de8bde8210cb610122f9dd1e955e3741f14",
+    "replacement_receipt_sha256": "60cfeb64c50260eafcf2dfd7e06089930f3673a8d1ec22e6e865a9c0ca461c42"
+  }
+}
