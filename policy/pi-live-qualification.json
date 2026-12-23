@@ -75,6 +75,12 @@
       "lab_role": "owned-rsp1b-bench",
       "service_profile": "existing_ka9q_rsp1b",
       "receiver_sha256": "7a178316a980d4b1927936703861071cdf57b192ed87ec583575760ec0baac9e"
+    },
+    "qualifications/apollo-passive-v2.3.307-build.520.dashboard-update.json": {
+      "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+      "lab_role": "owned-rsp1b-bench",
+      "service_profile": "existing_ka9q_rsp1b",
+      "receiver_sha256": "fb96bbb021e54130fe2f4d84bab3359d0e5744b91e656766c50170245c7d7120"
     }
   },
   "installer_maintenance_revisions": {
