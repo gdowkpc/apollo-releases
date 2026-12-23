@@ -1,17 +1,17 @@
 {
   "schema_version": "apollo-stable-release-v2",
-  "minimum_pi_updater_version": "1.0.141",
+  "minimum_pi_updater_version": "1.0.143",
   "product_id": "apollo-passive-receive",
   "platform": "linux",
   "architecture": "arm64",
-  "version": "2.3.305",
-  "build": 518,
-  "source_commit": "3ff9882bffa688abf58ca9c5d47be11bf8536e2f",
-  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.305-build.518",
-  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.305-build.518/ApolloPassiveReceive-2.3.305-build.518-linux-arm64.zip",
-  "artifact_filename": "ApolloPassiveReceive-2.3.305-build.518-linux-arm64.zip",
-  "byte_size": 24223794,
-  "sha256": "a0de4ebdf5ff961080c9f786a195de22316ecb0d0d4ba30cf018740a233ea254",
-  "short_release_notes": "Improves RTL-SDR scan recovery when sample counters disappear or stalls move between channels. Retains scan details for failed updates.",
-  "published_at": "2026-12-22T23:03:03Z"
+  "version": "2.3.306",
+  "build": 519,
+  "source_commit": "f125292315d1313e901e370e28ea3e676edd379b",
+  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.306-build.519",
+  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.306-build.519/ApolloPassiveReceive-2.3.306-build.519-linux-arm64.zip",
+  "artifact_filename": "ApolloPassiveReceive-2.3.306-build.519-linux-arm64.zip",
+  "byte_size": 24223780,
+  "sha256": "acfc1dc55b08387f79129a8ca64e717a5859136aefb6bc6cd7f769eb2d4ebbc2",
+  "short_release_notes": "Repairs automatic updates after an interrupted rollback when the prior installation matches its signed records. Physical Airspy recovery and fresh installation remain unverified.",
+  "published_at": "2026-12-23T01:20:57Z"
 }
