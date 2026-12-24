@@ -1,17 +1,17 @@
 {
   "schema_version": "apollo-stable-release-v2",
-  "minimum_pi_updater_version": "1.0.145",
+  "minimum_pi_updater_version": "1.0.147",
   "product_id": "apollo-passive-receive",
   "platform": "linux",
   "architecture": "arm64",
-  "version": "2.3.308",
-  "build": 521,
-  "source_commit": "69589a64018c07312063516cfb4c5ba36e1c6885",
-  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.308-build.521",
-  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.308-build.521/ApolloPassiveReceive-2.3.308-build.521-linux-arm64.zip",
-  "artifact_filename": "ApolloPassiveReceive-2.3.308-build.521-linux-arm64.zip",
-  "byte_size": 24232693,
-  "sha256": "a800647fcefa1547cf37013df81f1a81348168e82cee60c430ed7bb448fd437e",
-  "short_release_notes": "Retries some failed RTL-SDR starts, shows stalled scans and reporting status more clearly, and repairs specific interrupted Airspy rollbacks.",
-  "published_at": "2026-12-23T21:12:55Z"
+  "version": "2.3.310",
+  "build": 523,
+  "source_commit": "5e8e8c168ce96b66a75e50b23a4e373f950c6cff",
+  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.310-build.523",
+  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.310-build.523/ApolloPassiveReceive-2.3.310-build.523-linux-arm64.zip",
+  "artifact_filename": "ApolloPassiveReceive-2.3.310-build.523-linux-arm64.zip",
+  "byte_size": 24241022,
+  "sha256": "5140a206ad5614f553fc307b2775b6ee61866145167ff664d1efb530b223f093",
+  "short_release_notes": "Retries interrupted updater downloads after extended outages and repairs verified Apollo service files left by an incomplete rollback.",
+  "published_at": "2026-12-24T16:22:06Z"
 }

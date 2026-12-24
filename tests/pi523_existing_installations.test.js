@@ -40,3 +40,24 @@ test("523 rejects changed signed evidence, fresh claims and transport bytes", ()
   assert.throws(() => live.validateRecord(altered, gate.RECORD, root, policy));
   assert.throws(() => dashboard.validateDashboardUpdate(root, target, policy, { ...decision.predecessor, build: 516 }));
 });
+
+test("523 feed activation requires the exact 521 predecessor and signed target", t => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const tmp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "pi523-feed-"));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  for (const file of ["policy/pi-live-qualification.json", gate.RECORD, record.owner_exception.path,
+    decision.dashboard_qualification.path, ...[decision.predecessor, target].map(
+      item => "provenance/apollo-passive-v" + item.version + "-build." + item.build + ".json")]) {
+    fs.mkdirSync(path.dirname(path.join(tmp, file)), { recursive: true });
+    fs.copyFileSync(path.join(root, file), path.join(tmp, file));
+  }
+  fs.mkdirSync(path.join(tmp, "stable"));
+  const feed = path.join(tmp, "stable/apollo-passive-receive-linux-arm64.json");
+  fs.writeFileSync(feed, JSON.stringify(target));
+  dashboard.checkPromotionBase(tmp, decision.predecessor);
+  assert.throws(() => dashboard.checkPromotionBase(tmp, { ...decision.predecessor, build: 520 }));
+  assert.throws(() => dashboard.checkPromotionBase(tmp, { ...decision.predecessor, sha256: "0".repeat(64) }));
+  fs.writeFileSync(feed, JSON.stringify({ ...target, sha256: "0".repeat(64) }));
+  assert.throws(() => dashboard.checkPromotionBase(tmp, decision.predecessor));
+});
