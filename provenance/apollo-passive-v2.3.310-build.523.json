@@ -1,0 +1,35 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.310-build.523",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "5e8e8c168ce96b66a75e50b23a4e373f950c6cff"
+  },
+  "release": {
+    "version": "2.3.310",
+    "build": 523,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.310-build.523-linux-arm64.zip",
+    "byte_size": 24241022,
+    "sha256": "5140a206ad5614f553fc307b2775b6ee61866145167ff664d1efb530b223f093",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/5e8e8c168ce96b66a75e50b23a4e373f950c6cff",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1352",
+      "Existing Pi updates only. The RSP1B bench used staged signed files from 499, 520 and 521. All three passed automatic installation, physical reboot, authenticated check-in, scan progress and forced application rollback with protected files and the empty queue preserved. The 499 trial simulated an interrupted 509 rollback and a 48-hour outage with accelerated time. Physical Airspy and RTL-SDR recovery, live observation delivery and fresh installation remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.310-build.523.dashboard-update.json"
+    ]
+  }
+}
