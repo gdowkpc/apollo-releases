@@ -1,0 +1,36 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.314-build.527",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "4f30f66bba20f7c04da8f201292363e7116ab6dd"
+  },
+  "release": {
+    "version": "2.3.314",
+    "build": 527,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.314-build.527-linux-arm64.zip",
+    "byte_size": 24251616,
+    "sha256": "77f65a7d1f8fb72fd94cec985c37522436bd872d0c21e0f444f69a46d78361e0",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/4f30f66bba20f7c04da8f201292363e7116ab6dd",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1374",
+      "Existing Pi updates only. The RSP1B bench upgraded from 523 to 527 on one automatic attempt using the full staged ZIP. Scanning advanced after a physical reboot, the server acknowledged the node, and a forced failure in a second copy restored 523 with scanning. Protected files and the empty queue were preserved.",
+      "A separate 499 trial simulated earlier rollback damage and used a guest restart. Physical Airspy and RTL-SDR recovery, live observation delivery, public delivery and fresh installation remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.314-build.527.dashboard-update.json"
+    ]
+  }
+}
