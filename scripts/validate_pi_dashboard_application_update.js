@@ -333,6 +333,11 @@ function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
   const policy = readJson(root, "policy/pi-live-qualification.json");
+  if (stable.build === 530) {
+    requireProof(predecessor?.build === 523, "pi530_predecessor");
+    require("./validate_pi530_existing_installations").validatePromotion(root, stable, policy, predecessor);
+    return;
+  }
   if (stable.build === 523) {
     requireProof(predecessor?.build === 521, "pi523_predecessor");
     require("./validate_pi523_existing_installations").validatePromotion(root, stable, policy, predecessor);
