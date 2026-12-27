@@ -225,6 +225,11 @@ function validatedScope(root, stable, policy, predecessor) {
       + "-updater." + stable.minimum_pi_updater_version + ".json";
     const relative = "installers/" + name;
     const record = readJson(root, relative);
+    const existing530 = require("./validate_pi530_existing_installations");
+    if (relative === existing530.RECORD) {
+      existing530.validatePromotion(root, stable, policy, predecessor);
+      return existing530.SCOPE;
+    }
     const existing527 = require("./validate_pi527_existing_installations");
     if (relative === existing527.RECORD) {
       existing527.validatePromotion(root, stable, policy, predecessor);

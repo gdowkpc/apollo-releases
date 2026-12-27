@@ -1,0 +1,36 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.317-build.530",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "be8b84e6eef39a890e9f1c02e844f8f9b0a1addf"
+  },
+  "release": {
+    "version": "2.3.317",
+    "build": 530,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.317-build.530-linux-arm64.zip",
+    "byte_size": 24264775,
+    "sha256": "dcbfc7a39abd34b04ec4e7c1630e0a3754764c4c7f48d230e3a26d37dc2a3947",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/be8b84e6eef39a890e9f1c02e844f8f9b0a1addf",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1385",
+      "Existing Pi updates only. The stock Build 523 timer installed 530 in one attempt with the full staged dashboard ZIP and signed updater 1.0.155. The isolated guest sampled all nine windows across seven saved bands twice before and twice after one physical RSP1B bench reboot. RepeaterBook acknowledged the restarted guest.",
+      "A forced failure in a second guest restored 523 with scanning. Seven protected paths matched and the empty queue stayed empty. A separate 499 trial recovered from simulated prior rollback damage and used a guest restart. Physical RTL-SDR and Airspy, live observation delivery, public delivery and fresh installation of 530 remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.317-build.530.dashboard-update.json"
+    ]
+  }
+}
