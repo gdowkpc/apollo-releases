@@ -132,6 +132,8 @@ function expectedRelease(record) {
 function validateRecord(record, relative, root, policy) {
   const clean508 = require("./validate_pi508_clean_exception");
   if (relative === clean508.RECORD) return clean508.validateRecord(record, relative, root, policy);
+  const existing530 = require("./validate_pi530_existing_installations");
+  if (relative === existing530.RECORD) return existing530.validateRecord(record, relative, root, policy);
   const existing527 = require("./validate_pi527_existing_installations");
   if (relative === existing527.RECORD) return existing527.validateRecord(record, relative, root, policy);
   const existing523 = require("./validate_pi523_existing_installations");
