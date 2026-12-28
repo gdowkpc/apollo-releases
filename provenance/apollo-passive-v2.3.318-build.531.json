@@ -1,0 +1,36 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.318-build.531",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "f68df4dbc9c6f48790de1a4e0ef13ff7d0d07a5d"
+  },
+  "release": {
+    "version": "2.3.318",
+    "build": 531,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.318-build.531-linux-arm64.zip",
+    "byte_size": 24265184,
+    "sha256": "994614c9d13114c65306e59098cb9f7e731e6b0060b98cb4e4b5ad30b5458436",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/f68df4dbc9c6f48790de1a4e0ef13ff7d0d07a5d",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1391",
+      "Existing Pi updates only. The stock 530 dashboard installed 531 and updater 1.0.156 on its first automatic attempt using the complete staged ZIP. All nine RSP1B scan windows advanced twice before and after the physical reboot. The restarted guest authenticated with RepeaterBook.",
+      "A forced failure restored 530 and scanning. Seven protected files and the empty queue were preserved. A separate 520 trial used a guest restart. Physical RTL-SDR and Airspy recovery, live reporting, public delivery and fresh installation remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.318-build.531.dashboard-update.json"
+    ]
+  }
+}
