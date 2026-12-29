@@ -8,7 +8,7 @@ const dashboard = require("../scripts/validate_pi_dashboard_application_update")
 const policy = require("../policy/pi-live-qualification.json");
 const record = require("../" + gate.RECORD);
 const decision = require("../" + record.owner_exception.path);
-const target = { ...decision.target, published_at: "2026-12-29T01:00:00Z" };
+const target = { ...decision.target, published_at: "2026-12-29T00:45:55Z" };
 test("537 accepts only the signed 530 transition and cannot authorize fresh installs", () => {
   assert.equal(live.validateRecord(record, gate.RECORD, root, policy).scope, gate.SCOPE);
   assert.ok(dashboard.validateDashboardUpdate(root, target, policy, decision.predecessor));
@@ -49,4 +49,25 @@ test("537 rejects a different application, a stale publication or a modified pre
   assert.throws(() => validate({ ...target, sha256: "f".repeat(64) }, decision.predecessor), /_target/);
   assert.throws(() => validate({ ...target, published_at: decision.predecessor.published_at }, decision.predecessor), /_publication_time/);
   assert.throws(() => validate(target, { ...decision.predecessor, version: "2.3.0" }), /_predecessor/);
+});
+
+test("537 feed activation requires the exact 530 predecessor and signed target", t => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const tmp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "pi537-feed-"));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  for (const file of ["policy/pi-live-qualification.json", gate.RECORD, record.owner_exception.path,
+    decision.dashboard_qualification.path, ...[decision.predecessor, target].map(
+      item => "provenance/apollo-passive-v" + item.version + "-build." + item.build + ".json")]) {
+    fs.mkdirSync(path.dirname(path.join(tmp, file)), { recursive: true });
+    fs.copyFileSync(path.join(root, file), path.join(tmp, file));
+  }
+  fs.mkdirSync(path.join(tmp, "stable"));
+  const feed = path.join(tmp, "stable/apollo-passive-receive-linux-arm64.json");
+  fs.writeFileSync(feed, JSON.stringify(target));
+  dashboard.checkPromotionBase(tmp, decision.predecessor);
+  assert.throws(() => dashboard.checkPromotionBase(tmp, { ...decision.predecessor, build: 521 }));
+  assert.throws(() => dashboard.checkPromotionBase(tmp, { ...decision.predecessor, sha256: "0".repeat(64) }));
+  fs.writeFileSync(feed, JSON.stringify({ ...target, sha256: "0".repeat(64) }));
+  assert.throws(() => dashboard.checkPromotionBase(tmp, decision.predecessor));
 });
