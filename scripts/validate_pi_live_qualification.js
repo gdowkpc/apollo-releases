@@ -255,7 +255,9 @@ function validateRepository(root = ROOT) {
   const validated = records.map(n => ({...validateRecord(JSON.parse(read(root,`installers/${n}`)),`installers/${n}`,root,policy),relative:`installers/${n}`}));
   const bridges = validateBridgeRepository(root,policy,validated);
   const stable = JSON.parse(read(root,"stable/apollo-passive-receive-linux-arm64.json"));
-  if (stable.build === 530) {
+  if (stable.build === 537) {
+    require("./validate_pi537_existing_installations").validatePromotion(root, stable, policy);
+  } else if (stable.build === 530) {
     require("./validate_pi530_existing_installations").validatePromotion(root, stable, policy);
   } else if (stable.build === 523) {
     require("./validate_pi523_existing_installations").validatePromotion(root, stable, policy);
