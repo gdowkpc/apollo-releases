@@ -1,0 +1,38 @@
+{
+  "schema_version": "apollo-pi-installer-owner-exception-v1",
+  "publication_status": "owner_authorized_exception",
+  "release_tag": "apollo-pi-installer-v2.3.324-build.537-updater.1.0.157",
+  "target": {
+    "version": "2.3.324",
+    "build": 537,
+    "source_commit": "c5b7bd8239e8f2f5575541376665ff361776fd6f",
+    "sha256": "2e3827675cb14fe95a1fba27233326d0505a969853fa0478c703a310d95b4d32"
+  },
+  "updater": {
+    "version": "1.0.157",
+    "unchanged_asset_hashes": {
+      "ApolloUniversalPiUpdater-1.0.157-linux-arm64.zip": {
+        "bytes": 395010,
+        "sha256": "13db8d184916e1aeca55ef4525d26de0c35b92a4e90f9e47e4b9653cbba18db5"
+      },
+      "ApolloUniversalPiUpdater-1.0.157.authority.json": {
+        "bytes": 1171,
+        "sha256": "421894da0a11eb8ea22526b6b229f2464fdd577e096b36cb12dd98ffb110cbd6"
+      },
+      "ApolloUniversalPiUpdater-1.0.157.controller-capsule.json": {
+        "bytes": 6657,
+        "sha256": "d145529086eabfe95f8a9affc5cadf0b68554b2f9aa083fa10b2d25af62f6717"
+      }
+    }
+  },
+  "installer": {
+    "filename": "Apollo-Pi-Installer-2.3.324-build.537-updater.1.0.157-linux-arm64.zip",
+    "bytes": 391027,
+    "sha256": "2e83e50d16ee137536c9b5100193f1d4640a5714e61f1e6a1525f0956d49831a"
+  },
+  "qualification_scope": "owner_release_exception",
+  "owner_exception": {
+    "path": "qualifications/apollo-pi-installer-v2.3.324-build.537-updater.1.0.157.owner-exception.json",
+    "sha256": "b196c9589b00fece9c3cc2b8d721967de8d83b9c57dc38154d11f0825b7612d8"
+  }
+}

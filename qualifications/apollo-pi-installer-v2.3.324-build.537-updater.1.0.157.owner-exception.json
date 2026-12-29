@@ -1,0 +1,75 @@
+{
+  "schema_version": "apollo-pi537-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.155",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.317",
+    "build": 530,
+    "source_commit": "be8b84e6eef39a890e9f1c02e844f8f9b0a1addf",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.317-build.530",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.317-build.530/ApolloPassiveReceive-2.3.317-build.530-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.317-build.530-linux-arm64.zip",
+    "byte_size": 24264775,
+    "sha256": "dcbfc7a39abd34b04ec4e7c1630e0a3754764c4c7f48d230e3a26d37dc2a3947",
+    "short_release_notes": "Adds 70 cm alongside 2 m for eligible default scan plans, preserves custom settings, and improves recovery from interrupted updates and stalled RTL-SDR scans. Fresh installation has not been tested on Build 530.",
+    "published_at": "2026-12-27T17:21:12Z"
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.157",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.324",
+    "build": 537,
+    "source_commit": "c5b7bd8239e8f2f5575541376665ff361776fd6f",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.324-build.537",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.324-build.537/ApolloPassiveReceive-2.3.324-build.537-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.324-build.537-linux-arm64.zip",
+    "byte_size": 24274922,
+    "sha256": "2e3827675cb14fe95a1fba27233326d0505a969853fa0478c703a310d95b4d32",
+    "short_release_notes": "Restarts stalled receiver services automatically and preserves pending stop requests. Existing Pi installations only. Fresh-card installation has not been tested."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.324-build.537.dashboard-update.json",
+    "sha256": "cc8a14d024fab8d69f4945e6bd36e8c5fc0aaac707a45698bc087d5630bd4f9a"
+  },
+  "new_install_listing_unchanged": true,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "Existing Pi updates only. The stock 530 timer installed 537 and updater 1.0.157 on the first attempt with the full staged ZIP. All nine RSP1B windows advanced twice before and after the physical reboot. RepeaterBook acknowledged the restarted guest. A forced failure restored 530 and scanning. Seven protected files and the pending queue were unchanged. Physical RTL-SDR and Airspy recovery, live reporting, public delivery and fresh installation remain unverified.",
+  "release_notes": "Restarts stalled receiver services automatically and preserves pending stop requests. Existing Pi installations only. Fresh-card installation has not been tested.",
+  "rtl_sdr_verified": false,
+  "airspy_hardware_verified": false,
+  "bench": {
+    "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+    "lab_role": "owned-rsp1b-bench",
+    "service_profile": "existing_ka9q_rsp1b",
+    "receiver_sha256": "1659664e245c25f31a69b0931619c286bc92d89d2ee71f8b5f5016419cc19dcb"
+  },
+  "updater_change": {
+    "updater": {
+      "version": "1.0.157",
+      "unchanged_asset_hashes": {
+        "ApolloUniversalPiUpdater-1.0.157-linux-arm64.zip": {
+          "bytes": 395010,
+          "sha256": "13db8d184916e1aeca55ef4525d26de0c35b92a4e90f9e47e4b9653cbba18db5"
+        },
+        "ApolloUniversalPiUpdater-1.0.157.authority.json": {
+          "bytes": 1171,
+          "sha256": "421894da0a11eb8ea22526b6b229f2464fdd577e096b36cb12dd98ffb110cbd6"
+        },
+        "ApolloUniversalPiUpdater-1.0.157.controller-capsule.json": {
+          "bytes": 6657,
+          "sha256": "d145529086eabfe95f8a9affc5cadf0b68554b2f9aa083fa10b2d25af62f6717"
+        }
+      }
+    },
+    "installer_bytes": 391027,
+    "installer_sha256": "2e83e50d16ee137536c9b5100193f1d4640a5714e61f1e6a1525f0956d49831a",
+    "replacement_receipt_sha256": "4b34b544db09eec08308e2283d36370fb475374c111960b1e5694ec4c956cec7"
+  }
+}
