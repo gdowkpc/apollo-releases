@@ -1,17 +1,17 @@
 {
   "schema_version": "apollo-stable-release-v2",
-  "minimum_pi_updater_version": "1.0.157",
+  "minimum_pi_updater_version": "1.0.158",
   "product_id": "apollo-passive-receive",
   "platform": "linux",
   "architecture": "arm64",
-  "version": "2.3.324",
-  "build": 537,
-  "source_commit": "c5b7bd8239e8f2f5575541376665ff361776fd6f",
-  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.324-build.537",
-  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.324-build.537/ApolloPassiveReceive-2.3.324-build.537-linux-arm64.zip",
-  "artifact_filename": "ApolloPassiveReceive-2.3.324-build.537-linux-arm64.zip",
-  "byte_size": 24274922,
-  "sha256": "2e3827675cb14fe95a1fba27233326d0505a969853fa0478c703a310d95b4d32",
-  "short_release_notes": "Restarts stalled receiver services automatically and preserves pending stop requests. Existing Pi installations only. Fresh-card installation has not been tested.",
-  "published_at": "2026-12-29T00:45:55Z"
+  "version": "2.3.325",
+  "build": 538,
+  "source_commit": "b2924f7978c6048f4b00dd3952597f028678e2e6",
+  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.325-build.538",
+  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.325-build.538/ApolloPassiveReceive-2.3.325-build.538-linux-arm64.zip",
+  "artifact_filename": "ApolloPassiveReceive-2.3.325-build.538-linux-arm64.zip",
+  "byte_size": 24281468,
+  "sha256": "185251ce03413209b2a17ea18264185c72d12572e0651fe190ccd6b3fb8e9cb0",
+  "short_release_notes": "Keeps receiver recovery separate from application rollback and preserves owner scan preferences. Existing Pi installations only. Fresh-card installation has not been tested.",
+  "published_at": "2026-12-29T15:31:05Z"
 }
