@@ -1,0 +1,54 @@
+{
+  "schema_version": "apollo-pi542-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.159",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.328",
+    "build": 541,
+    "source_commit": "eb38da34c70cffa30cdcac34d6a042bcbd8fd140",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.328-build.541",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.328-build.541/ApolloPassiveReceive-2.3.328-build.541-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.328-build.541-linux-arm64.zip",
+    "byte_size": 24289839,
+    "sha256": "d4d7964dd40cec3d210dfb6cdaf60bf6a7bb87dfd58a18b5f4702cf2546ca66e",
+    "short_release_notes": "Retries audio capture during long signals and keeps verified samples across scan windows. Adds owner-authorized recovery diagnostics. Existing Pi updates only. Fresh-card installation has not been tested.",
+    "published_at": "2026-12-30T03:25:30Z"
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.159",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.329",
+    "build": 542,
+    "source_commit": "c7ffa75441f5538e50137a55d4ade9623d52fc23",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.329-build.542",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.329-build.542/ApolloPassiveReceive-2.3.329-build.542-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.329-build.542-linux-arm64.zip",
+    "byte_size": 24291609,
+    "sha256": "940b202afeb535da5529193feac91340010df5bfe1362c4f7ce3d92c622ac4b3",
+    "short_release_notes": "Keeps paired RTL-SDR observations within one scan window. Fresh-card installation has not been tested for Build 542."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.329-build.542.dashboard-update.json",
+    "sha256": "b7bdc1518933099f446f41433f7ae347ec775572bb39a0625914ad0e3799cbcc"
+  },
+  "new_install_listing_unchanged": true,
+  "new_install_listing_build": 512,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": true,
+  "scope": "Existing Pi dashboards only. The stock 541 timer installed 542 on an isolated RSP1B guest on its first attempt. All nine windows advanced twice before and after a controlled physical host reboot. The restored guest checked in at 16:00:46 UTC on December 30, 2026. Forced rollback restored 541 and scanning. Seven protected files and the queue were preserved. A separate isolated 542 guest sent one 2 m and five 70 cm observations with temporary audio consent. Both queues drained and reporting was switched off. Physical RTL-SDR and Airspy behavior, fresh installation and public delivery remain unverified.",
+  "release_notes": "Existing Pi updates only. Keeps paired RTL-SDR observations within one scan window. Fresh-card installation has not been tested for Build 542.",
+  "rtl_sdr_verified": false,
+  "airspy_hardware_verified": false,
+  "bench": {
+    "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+    "lab_role": "owned-rsp1b-bench",
+    "service_profile": "existing_ka9q_rsp1b",
+    "receiver_sha256": "357b0ba37121a3e540500476226df66f76b21e67bd5940da4fb9cd5f10ac493d"
+  }
+}
