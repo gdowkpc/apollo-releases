@@ -1,0 +1,36 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.329-build.542",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "c7ffa75441f5538e50137a55d4ade9623d52fc23"
+  },
+  "release": {
+    "version": "2.3.329",
+    "build": 542,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.329-build.542-linux-arm64.zip",
+    "byte_size": 24291609,
+    "sha256": "940b202afeb535da5529193feac91340010df5bfe1362c4f7ce3d92c622ac4b3",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/c7ffa75441f5538e50137a55d4ade9623d52fc23",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1420",
+      "Existing Pi dashboards only. The stock 541 timer installed 542 on an isolated RSP1B guest on its first attempt. All nine windows advanced twice before and after a controlled physical host reboot. The restored guest checked in at 16:00:46 UTC on December 30, 2026. Forced rollback restored 541 and scanning. Seven protected files and the queue were preserved.",
+      "A separate isolated 542 guest sent one 2 m and five 70 cm observations with temporary audio consent. Both queues drained and reporting was switched off. Physical RTL-SDR and Airspy behavior, fresh installation and public delivery remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.329-build.542.dashboard-update.json"
+    ]
+  }
+}
