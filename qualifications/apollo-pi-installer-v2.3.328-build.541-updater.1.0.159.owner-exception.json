@@ -1,0 +1,75 @@
+{
+  "schema_version": "apollo-pi541-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.158",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.325",
+    "build": 538,
+    "source_commit": "b2924f7978c6048f4b00dd3952597f028678e2e6",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.325-build.538",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.325-build.538/ApolloPassiveReceive-2.3.325-build.538-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.325-build.538-linux-arm64.zip",
+    "byte_size": 24281468,
+    "sha256": "185251ce03413209b2a17ea18264185c72d12572e0651fe190ccd6b3fb8e9cb0",
+    "short_release_notes": "Keeps receiver recovery separate from application rollback and preserves owner scan preferences. Existing Pi installations only. Fresh-card installation has not been tested.",
+    "published_at": "2026-12-29T15:31:05Z"
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.159",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.328",
+    "build": 541,
+    "source_commit": "eb38da34c70cffa30cdcac34d6a042bcbd8fd140",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.328-build.541",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.328-build.541/ApolloPassiveReceive-2.3.328-build.541-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.328-build.541-linux-arm64.zip",
+    "byte_size": 24289839,
+    "sha256": "d4d7964dd40cec3d210dfb6cdaf60bf6a7bb87dfd58a18b5f4702cf2546ca66e",
+    "short_release_notes": "Retries audio capture during long signals and keeps verified samples across scan windows. Adds owner-authorized recovery diagnostics. Existing Pi updates only. Fresh-card installation has not been tested."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.328-build.541.dashboard-update.json",
+    "sha256": "086ee56dad7fcb13f0d4b1efdf9f6abe0dda789ee2b7cf04e3d2e37fc3f78e03"
+  },
+  "new_install_listing_unchanged": true,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "Existing Pi updates only. The stock 538 timer installed 541 and updater 1.0.159 on its first attempt with the staged dashboard ZIP. All nine RSP1B windows advanced twice before and after a physical reboot. The server acknowledged the guest on December 30, 2026 at 01:52:57 UTC. A forced activation failure restored 538 and scanning while retaining updater 1.0.159. Seven protected files and the queue were unchanged. Physical RTL-SDR and Airspy recovery, live observation delivery, public delivery and fresh installation remain unverified.",
+  "release_notes": "Retries audio capture during long signals and keeps verified samples across scan windows. Adds owner-authorized recovery diagnostics. Existing Pi updates only. Fresh-card installation has not been tested.",
+  "rtl_sdr_verified": false,
+  "airspy_hardware_verified": false,
+  "bench": {
+    "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+    "lab_role": "owned-rsp1b-bench",
+    "service_profile": "existing_ka9q_rsp1b",
+    "receiver_sha256": "74bd9cfb9cd35eb5e7b48fef08976686ecbf2d1866866996c3d5c652c1963145"
+  },
+  "updater_change": {
+    "updater": {
+      "version": "1.0.159",
+      "unchanged_asset_hashes": {
+        "ApolloUniversalPiUpdater-1.0.159-linux-arm64.zip": {
+          "bytes": 398219,
+          "sha256": "c3b711a158df2eb44ec3ee5f0b4d1eb3e262150a44e7dd624864a4ac79233df1"
+        },
+        "ApolloUniversalPiUpdater-1.0.159.authority.json": {
+          "bytes": 1171,
+          "sha256": "dab2b56ba759afb8c91df26d1a9e66d0953c27fc936f433712a35ace2a0927e1"
+        },
+        "ApolloUniversalPiUpdater-1.0.159.controller-capsule.json": {
+          "bytes": 6657,
+          "sha256": "06ac20f3d604d63be7f86ef57a625e54bc89573ca2d34a6a4fe1e57ab9490474"
+        }
+      }
+    },
+    "installer_bytes": 394203,
+    "installer_sha256": "eb2dcbdb2243d640fdb50a468cdbff1088ddd35c0f9606b0b593f48a8b92d198",
+    "replacement_receipt_sha256": "cab05fdd0275606e29adf340b2f54fadc78fc67868e845ed3d1586d6b66bf445"
+  }
+}
