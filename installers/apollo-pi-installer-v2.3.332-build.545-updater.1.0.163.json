@@ -1,0 +1,38 @@
+{
+  "schema_version": "apollo-pi545-clean-exception-v1",
+  "release_tag": "apollo-pi-installer-v2.3.332-build.545-updater.1.0.163",
+  "qualification_scope": "pi545_clean_install_exception",
+  "target": {
+    "version": "2.3.332",
+    "build": 545,
+    "source_commit": "5bca59e644a5605d12a17da29a4956facb1d3c36",
+    "sha256": "47d6054e64ad084936c460e048aa83be75115f67ca02266a0937f4953e4762dc"
+  },
+  "updater": {
+    "version": "1.0.163",
+    "unchanged_asset_hashes": {
+      "ApolloUniversalPiUpdater-1.0.163-linux-arm64.zip": {
+        "sha256": "c72c1aa7fd059fcf98db337c3359609d9f8ec127d75a28be92bbdabf10da989f",
+        "bytes": 399360
+      },
+      "ApolloUniversalPiUpdater-1.0.163.authority.json": {
+        "sha256": "4787028b8041103a4dacad1bdb0b2de5979607d8c6cd0ec492a35999cb084b41",
+        "bytes": 1171
+      },
+      "ApolloUniversalPiUpdater-1.0.163.controller-capsule.json": {
+        "sha256": "434e34f90a9390c323df74e4bef75f3ee1ee853f4d733798fb6804ad899ffc61",
+        "bytes": 6657
+      }
+    }
+  },
+  "installer": {
+    "filename": "Apollo-Pi-Installer-2.3.332-build.545-updater.1.0.163-linux-arm64.zip",
+    "bytes": 440261,
+    "sha256": "19e1d920b1a7446314a36923a89fe9a74e9932f557eeceed366b8a0982714a80"
+  },
+  "launcher_sha256": "973a842fa9e8c09d19bf2e72938ce92f11b75f092df125d553029ceddd6641eb",
+  "source_tests": "https://github.com/gdowkpc/apollo/actions/runs/53039603462",
+  "signing_run": "https://github.com/gdowkpc/apollo/actions/runs/53046091977",
+  "fresh_install_verified": false,
+  "release_notes": "Fresh-card installation has not been tested for Build 545. Use a spare card and keep your working card intact. This installer includes signed updater 1.0.163 and downloads Build 545 for 64-bit Raspberry Pi OS (Trixie). If Build 512 stopped at pi_clean_target_contract_invalid before setup, keep that card and retry Step 4 with the Airspy connected. Existing working installations should use the dashboard."
+}

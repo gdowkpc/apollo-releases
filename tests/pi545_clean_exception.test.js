@@ -15,7 +15,7 @@ test("545 standalone installer remains separate from dashboard and physical qual
   assert.equal(live.stableInstallerEligible(result), false);
   assert.match(record.release_notes, /Fresh-card installation has not been tested for Build 545/);
   assert.throws(() => validate(record, { ...policy, trusted_keys: {} }), /untrusted_key/);
-  assert.throws(() => clean.validateRecord(record, clean.RECORD.replace("1.0.162", "1.0.161"), root, policy), /clean_path/);
+  assert.throws(() => clean.validateRecord(record, clean.RECORD.replace("1.0.163", "1.0.161"), root, policy), /clean_path/);
   for (const change of [{fresh_install_verified:true}, {qualification_scope:"owner_release_exception"},
     {target:{...record.target,build:546}}, {updater:{...record.updater,version:"1.0.161"}},
     {installer:{...record.installer,sha256:"0".repeat(64)}}, {release_notes:""}]) {
