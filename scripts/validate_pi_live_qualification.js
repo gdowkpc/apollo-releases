@@ -130,6 +130,8 @@ function expectedRelease(record) {
     installer_sha256: record.installer?.sha256, installer_bytes: record.installer?.bytes};
 }
 function validateRecord(record, relative, root, policy) {
+  const clean545 = require("./validate_pi545_clean_exception");
+  if (relative === clean545.RECORD) return clean545.validateRecord(record, relative, root, policy);
   const clean508 = require("./validate_pi508_clean_exception");
   if (relative === clean508.RECORD) return clean508.validateRecord(record, relative, root, policy);
   const existing545 = require("./validate_pi545_existing_installations");
