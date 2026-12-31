@@ -1,0 +1,36 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.332-build.545",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "5bca59e644a5605d12a17da29a4956facb1d3c36"
+  },
+  "release": {
+    "version": "2.3.332",
+    "build": 545,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.332-build.545-linux-arm64.zip",
+    "byte_size": 24294350,
+    "sha256": "47d6054e64ad084936c460e048aa83be75115f67ca02266a0937f4953e4762dc",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/5bca59e644a5605d12a17da29a4956facb1d3c36",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1427",
+      "Existing Pi updates only. The stock 542 timer installed 545 and updater 1.0.161 in one attempt using the staged dashboard ZIP. All nine RSP1B windows advanced twice before and after a controlled physical reboot. The operator restored the isolated guests from verified encrypted backups. The server acknowledged the upgraded guest at 01:44:48 UTC on December 31, 2026.",
+      "Forced activation failure restored 542 and scanning while retaining updater 1.0.161. Seven protected files and the queue were unchanged. Physical RTL-SDR and Airspy recovery, observation uploads, public delivery and fresh installation remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.332-build.545.dashboard-update.json"
+    ]
+  }
+}

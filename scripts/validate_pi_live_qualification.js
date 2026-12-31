@@ -132,6 +132,8 @@ function expectedRelease(record) {
 function validateRecord(record, relative, root, policy) {
   const clean508 = require("./validate_pi508_clean_exception");
   if (relative === clean508.RECORD) return clean508.validateRecord(record, relative, root, policy);
+  const existing545 = require("./validate_pi545_existing_installations");
+  if (relative === existing545.RECORD) return existing545.validateRecord(record, relative, root, policy);
   const existing542 = require("./validate_pi542_existing_installations");
   if (relative === existing542.RECORD) return existing542.validateRecord(record, relative, root, policy);
   const existing541 = require("./validate_pi541_existing_installations");
@@ -261,7 +263,9 @@ function validateRepository(root = ROOT) {
   const validated = records.map(n => ({...validateRecord(JSON.parse(read(root,`installers/${n}`)),`installers/${n}`,root,policy),relative:`installers/${n}`}));
   const bridges = validateBridgeRepository(root,policy,validated);
   const stable = JSON.parse(read(root,"stable/apollo-passive-receive-linux-arm64.json"));
-  if (stable.build === 542) {
+  if (stable.build === 545) {
+    require("./validate_pi545_existing_installations").validatePromotion(root, stable, policy);
+  } else if (stable.build === 542) {
     require("./validate_pi542_existing_installations").validatePromotion(root, stable, policy);
   } else if (stable.build === 541) {
     require("./validate_pi541_existing_installations").validatePromotion(root, stable, policy);
