@@ -1,17 +1,17 @@
 {
   "schema_version": "apollo-stable-release-v2",
-  "minimum_pi_updater_version": "1.0.159",
+  "minimum_pi_updater_version": "1.0.161",
   "product_id": "apollo-passive-receive",
   "platform": "linux",
   "architecture": "arm64",
-  "version": "2.3.329",
-  "build": 542,
-  "source_commit": "c7ffa75441f5538e50137a55d4ade9623d52fc23",
-  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.329-build.542",
-  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.329-build.542/ApolloPassiveReceive-2.3.329-build.542-linux-arm64.zip",
-  "artifact_filename": "ApolloPassiveReceive-2.3.329-build.542-linux-arm64.zip",
-  "byte_size": 24291609,
-  "sha256": "940b202afeb535da5529193feac91340010df5bfe1362c4f7ce3d92c622ac4b3",
-  "short_release_notes": "Keeps paired RTL-SDR observations within one scan window. Fresh-card installation has not been tested for Build 542.",
-  "published_at": "2026-12-30T16:42:14Z"
+  "version": "2.3.332",
+  "build": 545,
+  "source_commit": "5bca59e644a5605d12a17da29a4956facb1d3c36",
+  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.332-build.545",
+  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.332-build.545/ApolloPassiveReceive-2.3.332-build.545-linux-arm64.zip",
+  "artifact_filename": "ApolloPassiveReceive-2.3.332-build.545-linux-arm64.zip",
+  "byte_size": 24294350,
+  "sha256": "47d6054e64ad084936c460e048aa83be75115f67ca02266a0937f4953e4762dc",
+  "short_release_notes": "Improves recovery from stalled scanning and receiver changes. Preserves reporting choices during receiver setup. Existing Pi updates only. Fresh-card installation has not been tested.",
+  "published_at": "2026-12-31T02:28:22Z"
 }
