@@ -225,6 +225,11 @@ function validatedScope(root, stable, policy, predecessor) {
       + "-updater." + stable.minimum_pi_updater_version + ".json";
     const relative = "installers/" + name;
     const record = readJson(root, relative);
+    const existing547 = require("./validate_pi547_existing_installations");
+    if (relative === existing547.RECORD) {
+      existing547.validatePromotion(root, stable, policy, predecessor);
+      return existing547.SCOPE;
+    }
     const existing545 = require("./validate_pi545_existing_installations");
     if (relative === existing545.RECORD) {
       existing545.validatePromotion(root, stable, policy, predecessor);
@@ -353,6 +358,11 @@ function checkPromotionBase(root, predecessor) {
   const stable = readJson(root, STABLE);
   if (canonical(stable) === canonical(predecessor)) return;
   const policy = readJson(root, "policy/pi-live-qualification.json");
+  if (stable.build === 547) {
+    requireProof(predecessor?.build === 545, "pi547_predecessor");
+    require("./validate_pi547_existing_installations").validatePromotion(root, stable, policy, predecessor);
+    return;
+  }
   if (stable.build === 545) {
     requireProof(predecessor?.build === 542, "pi545_predecessor");
     require("./validate_pi545_existing_installations").validatePromotion(root, stable, policy, predecessor);
