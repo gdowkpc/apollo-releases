@@ -1,17 +1,17 @@
 {
   "schema_version": "apollo-stable-release-v2",
-  "minimum_pi_updater_version": "1.0.161",
+  "minimum_pi_updater_version": "1.0.164",
   "product_id": "apollo-passive-receive",
   "platform": "linux",
   "architecture": "arm64",
-  "version": "2.3.332",
-  "build": 545,
-  "source_commit": "5bca59e644a5605d12a17da29a4956facb1d3c36",
-  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.332-build.545",
-  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.332-build.545/ApolloPassiveReceive-2.3.332-build.545-linux-arm64.zip",
-  "artifact_filename": "ApolloPassiveReceive-2.3.332-build.545-linux-arm64.zip",
-  "byte_size": 24294350,
-  "sha256": "47d6054e64ad084936c460e048aa83be75115f67ca02266a0937f4953e4762dc",
-  "short_release_notes": "Improves recovery from stalled scanning and receiver changes. Preserves reporting choices during receiver setup. Existing Pi updates only. Fresh-card installation has not been tested.",
-  "published_at": "2026-12-31T02:28:22Z"
+  "version": "2.3.334",
+  "build": 547,
+  "source_commit": "6949bcdc9f3a6e2c39be102b605a7bb1a2093c2f",
+  "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.334-build.547",
+  "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.334-build.547/ApolloPassiveReceive-2.3.334-build.547-linux-arm64.zip",
+  "artifact_filename": "ApolloPassiveReceive-2.3.334-build.547-linux-arm64.zip",
+  "byte_size": 24298920,
+  "sha256": "c6b21d8a275fb5f6161fed052f1166094cfc91c17967431d6d057a384288fae0",
+  "short_release_notes": "Restores access to Airspy setup and location controls and retries pending reporting setup when the selected receiver returns. Existing installations only. Fresh-card installation has not been tested.",
+  "published_at": "2027-01-01T14:53:58Z"
 }
