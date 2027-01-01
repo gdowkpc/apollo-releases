@@ -1,0 +1,75 @@
+{
+  "schema_version": "apollo-pi547-existing-installations-v1",
+  "predecessor": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.161",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.332",
+    "build": 545,
+    "source_commit": "5bca59e644a5605d12a17da29a4956facb1d3c36",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.332-build.545",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.332-build.545/ApolloPassiveReceive-2.3.332-build.545-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.332-build.545-linux-arm64.zip",
+    "byte_size": 24294350,
+    "sha256": "47d6054e64ad084936c460e048aa83be75115f67ca02266a0937f4953e4762dc",
+    "short_release_notes": "Improves recovery from stalled scanning and receiver changes. Preserves reporting choices during receiver setup. Existing Pi updates only. Fresh-card installation has not been tested.",
+    "published_at": "2026-12-31T02:28:22Z"
+  },
+  "target": {
+    "schema_version": "apollo-stable-release-v2",
+    "minimum_pi_updater_version": "1.0.164",
+    "product_id": "apollo-passive-receive",
+    "platform": "linux",
+    "architecture": "arm64",
+    "version": "2.3.334",
+    "build": 547,
+    "source_commit": "6949bcdc9f3a6e2c39be102b605a7bb1a2093c2f",
+    "release_page_url": "https://github.com/gdowkpc/apollo-releases/releases/tag/apollo-passive-v2.3.334-build.547",
+    "artifact_download_url": "https://github.com/gdowkpc/apollo-releases/releases/download/apollo-passive-v2.3.334-build.547/ApolloPassiveReceive-2.3.334-build.547-linux-arm64.zip",
+    "artifact_filename": "ApolloPassiveReceive-2.3.334-build.547-linux-arm64.zip",
+    "byte_size": 24298920,
+    "sha256": "c6b21d8a275fb5f6161fed052f1166094cfc91c17967431d6d057a384288fae0",
+    "short_release_notes": "Restores access to Airspy setup and location controls and retries pending reporting setup when the selected receiver returns. Existing installations only. Fresh-card installation has not been tested."
+  },
+  "dashboard_qualification": {
+    "path": "qualifications/apollo-passive-v2.3.334-build.547.dashboard-update.json",
+    "sha256": "a11c451f361d808115a660b81c47151084df6483cb9d841dfacb170cba2f2384"
+  },
+  "new_install_listing_unchanged": true,
+  "fresh_install_verified": false,
+  "observation_delivery_verified": false,
+  "scope": "Existing Pi upgrades only. The 545 timer installed 547 with updater 1.0.164 on the first attempt. The isolated RSP1B guest checked in after a physical reboot and recovered automatically from a radio stall in 277 seconds. All nine windows advanced twice after recovery. Forced rollback restored 545 and preserved protected files and the queue. Physical Airspy and RTL-SDR recovery, live observation uploads, public delivery and fresh installation remain unverified.",
+  "release_notes": "Restores access to Airspy setup and location controls and retries pending reporting setup when the selected receiver returns. Existing installations only. Fresh-card installation has not been tested.",
+  "rtl_sdr_verified": false,
+  "airspy_hardware_verified": false,
+  "bench": {
+    "key_id": "owned-rtl-lab-3bf54ad6d4986de4",
+    "lab_role": "owned-rsp1b-bench",
+    "service_profile": "existing_ka9q_rsp1b",
+    "receiver_sha256": "ff5dd75251ecf574db890ca0df4e9b840a08a563d01a19b657fc0656978b8e0e"
+  },
+  "updater_change": {
+    "updater": {
+      "version": "1.0.164",
+      "unchanged_asset_hashes": {
+        "ApolloUniversalPiUpdater-1.0.164-linux-arm64.zip": {
+          "bytes": 399767,
+          "sha256": "7d264a223ed73ec1c193f304d693bfbfb0fd2b651c3d2d236a5909e147fbf3c0"
+        },
+        "ApolloUniversalPiUpdater-1.0.164.authority.json": {
+          "bytes": 1171,
+          "sha256": "f434b8e71299f300c38d3c2f1a34e002cf01da87e59c44fca7a8f3aa666f65ca"
+        },
+        "ApolloUniversalPiUpdater-1.0.164.controller-capsule.json": {
+          "bytes": 6657,
+          "sha256": "3968e3912a1580ccebcce7ab988b36f94bb1bf19a114eb8f74f1d882e3a718ce"
+        }
+      }
+    },
+    "installer_bytes": 395748,
+    "installer_sha256": "4e5e2b2e33acb7991a6dffcacd35cd07aabcd04a95c347f666fb8a05bd497429",
+    "replacement_receipt_sha256": "5513a75cc00e016fc77b6556759070d1f274a38dad6263e5bd1b951be4300390"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "apollo-github-release-provenance-v1",
+  "release_repository": {
+    "full_name": "gdowkpc/apollo-releases",
+    "repository_id": 1334398301,
+    "owner_login": "gdowkpc",
+    "owner_id": 3979668
+  },
+  "release_tag": "apollo-passive-v2.3.334-build.547",
+  "source": {
+    "repository": "gdowkpc/apollo",
+    "commit": "6949bcdc9f3a6e2c39be102b605a7bb1a2093c2f"
+  },
+  "release": {
+    "version": "2.3.334",
+    "build": 547,
+    "platform": "linux",
+    "architecture": "arm64"
+  },
+  "package": {
+    "filename": "ApolloPassiveReceive-2.3.334-build.547-linux-arm64.zip",
+    "byte_size": 24298920,
+    "sha256": "c6b21d8a275fb5f6161fed052f1166094cfc91c17967431d6d057a384288fae0",
+    "package_type": "portable_zip"
+  },
+  "qualification": {
+    "status": "qualified",
+    "evidence_references": [
+      "Source https://github.com/gdowkpc/apollo/commit/6949bcdc9f3a6e2c39be102b605a7bb1a2093c2f",
+      "Private RSP1B authorization https://github.com/gdowkpc/apollo/pull/1441",
+      "Existing Pi upgrades only. The 545 timer installed 547 with updater 1.0.164 on the first attempt. The isolated RSP1B guest checked in after a physical reboot and recovered automatically from a radio stall in 277 seconds. All nine windows advanced twice after recovery. Forced rollback restored 545 and preserved protected files and the queue.",
+      "Physical Airspy and RTL-SDR recovery, live observation uploads, public delivery and fresh installation remain unverified.",
+      "Signed dashboard qualification qualifications/apollo-passive-v2.3.334-build.547.dashboard-update.json"
+    ]
+  }
+}
